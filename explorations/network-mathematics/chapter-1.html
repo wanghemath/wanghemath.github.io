@@ -7,9 +7,9 @@
 <meta name="author" content="He Wang">
 <meta name="description" content="How much of a growing simplicial complex can we recover from its attachment history? We apply a clique-counting recurrence to recover every face count from the attachment sizes alone. Two simulated complexes on 25 vertices each have 40 edges. One contains 16 triangles, while the other contains 17 triangles and a tetrahedron. One attachment to a three-vertex clique accounts for the extra triangle and the tetrahedron.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 2 28H30L16 3 16 19 2 28 M16 19 30 28' fill='none' stroke='%23192e43' stroke-width='2'/%3E%3Ccircle cx='16' cy='19' r='4' fill='%23883625'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../styles.css?v=9a38455de9">
+<link rel="stylesheet" href="../styles.css?v=815a941d15">
 <script defer src="../navigation.js"></script>
-<script defer src="../experiments.js?v=286f6cd728"></script>
+<script defer src="../experiments.js?v=5dc611fe4f"></script>
 </head>
 <body data-page="chapter-1.html" data-chapter="1">
 <a class="skip" href="#main">Skip to text</a>
@@ -51,15 +51,15 @@
  </section>
  <section class="reading">
   <h2 class="section-title" id="methods"><span>2.</span> Clique attachment</h2>
-  <p>In the model of Krapivsky and Lucas <a class="cite" href="#ref-1" aria-label="Reference 1, §I" title="P. L. Krapivsky and M. Lucas. Random recursive simplicial complexes">[1, §I]</a>, a newcomer chooses uniformly among all nonempty faces with at most <i>m</i> vertices. Equivalently, it chooses a clique, a set of mutually adjacent vertices. Each attachment adds the simplex on the newcomer and the selected vertices, together with all its faces. For a clique of size <i>r</i>, their one-step rule <a class="cite" href="#ref-1" aria-label="Reference 1, Appendix C, p. 18" title="P. L. Krapivsky and M. Lucas. Random recursive simplicial complexes">[1, Appendix C, p. 18]</a> gives the following increase in the number of triangles.</p>
+  <p>In the model of Krapivsky and Lucas <a class="cite" href="#ref-1" aria-label="Reference 1, §I" title="P. L. Krapivsky and M. Lucas. Random recursive simplicial complexes">[1, §I]</a>, a newcomer chooses uniformly among all nonempty faces with at most <i>m</i> vertices. Equivalently, it chooses uniformly from all cliques with 1 to <i>m</i> vertices. A clique is a set of mutually adjacent vertices. The choice is uniform over individual faces, so the different sizes need not be equally likely. Each attachment adds the simplex on the newcomer and the selected vertices, together with all its faces. For a clique of size <i>r</i>, their one-step rule <a class="cite" href="#ref-1" aria-label="Reference 1, Appendix C, p. 18" title="P. L. Krapivsky and M. Lucas. Random recursive simplicial complexes">[1, Appendix C, p. 18]</a> gives the following increase in the number of triangles.</p>
   <div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="The number of new triangles is r choose two, equal to half the product of r and the quantity r minus one."><mrow><mi mathvariant="normal">Δ</mi><msub><mi>f</mi><mn>2</mn></msub><mo>=</mo><mrow><mo>(</mo><mfrac linethickness="0"><mi>r</mi><mn>2</mn></mfrac><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mi>r</mi><mo>(</mo><mi>r</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></mfrac></mrow></math><span class="eqno">(1.1)</span></div>
   <p>The vertex-deletion recurrence of Hoede and Li <a class="cite" href="#ref-2" aria-label="Reference 2, Cor. 3.3" title="C. Hoede and X. Li. Clique polynomials and independent set polynomials of graphs">[2, Cor. 3.3]</a> gives the same count. In the clique polynomial, the new vertex contributes <i>x</i>(1 + <i>x</i>)<sup><i>r</i></sup>, since each older neighbor can be included or omitted. The coefficient of <i>x</i><sup><i>k</i>+1</sup> counts the new <i>k</i>-faces. Summing these increments gives the following corollary.</p>
   <div class="theorem"><p><b>Corollary.</b> For a complex with <i>n</i> vertices and any <i>k</i> ≥ 1, the number of <i>k</i>-dimensional faces equals the sum, over the <i>n</i> − 1 arrivals, of the numbers of <i>k</i>-element subsets of the chosen cliques.</p></div>
   <div class="proof"><h3><i>Proof.</i> Counting faces by their last vertex</h3><p>Assign each face to its last vertex in the arrival order. A <i>k</i>-face assigned to vertex <i>j</i> contains exactly <i>k</i> older vertices. All of them belong to the clique chosen at that arrival, since subsequent steps never add an edge between two older vertices.</p><p>Conversely, each choice of <i>k</i> vertices from those <i>r</i><sub><i>j</i></sub> vertices forms a <i>k</i>-face with <i>j</i>. This gives a bijection at each step. Summing the counts introduces no duplicates because every face has a unique last vertex.</p></div>
   <details ><summary>The clique complex of the underlying graph</summary><div class="textbody"><p>Initially the one-vertex graph contains every clique as a face. Each new clique consists of the arriving vertex and a subset of its chosen neighbors. The rule fills all such faces and preserves the old ones. Induction gives the equivalence between choosing faces and choosing cliques at every step.</p></div></details>
   <div class="worked"><h3>An alternating sum that never changes</h3>
-   <p>Write <i>V</i>, <i>E</i>, <i>T</i> and <i>Q</i> for the numbers of vertices, edges, triangles and tetrahedra. When the size limit is three, these are all the possible dimensions. A triple attachment adds 1 vertex, 3 edges, 3 triangles and 1 tetrahedron. Its contribution to the alternating sum is 1 − 3 + 3 − 1 = 0. A pair contributes 1 − 2 + 1 = 0, and a singleton contributes 1 − 1 = 0.</p>
-   <p>The founding vertex contributes one. The Euler characteristic therefore satisfies</p>
+   <p>Write <i>V</i>, <i>E</i>, <i>T</i> and <i>Q</i> for the numbers of vertices, edges, triangles and tetrahedra. At size limit three, no face has more than four vertices. A triple attachment adds 1 vertex, 3 edges, 3 triangles and 1 tetrahedron. Its contribution to the alternating sum is 1 − 3 + 3 − 1 = 0. A pair contributes 1 − 2 + 1 = 0, and a singleton contributes 1 − 1 = 0.</p>
+   <p>The founding vertex contributes one. Summing the increments recovers the Euler characteristic identity <a class="cite" href="#ref-1" aria-label="Reference 1, Eq. (2b)" title="P. L. Krapivsky and M. Lucas. Random recursive simplicial complexes">[1, Eq. (2b)]</a> for these three size limits.</p>
    <p class="derivation"><i>V</i> − <i>E</i> + <i>T</i> − <i>Q</i> = 1.</p>
    <p>This also explains why an edge total can be a useful check on a triangle count. For a connected graph the cycle rank is <i>E</i> − <i>V</i> + 1, so here it equals <i>T</i> − <i>Q</i>. The <a href="chapter-7.html#methods">spanning forest argument in Chapter 7</a> derives the graph count.</p>
   </div>
@@ -110,20 +110,22 @@
    <details class="solution"><summary>Worked solution</summary>
     <div class="textbody"><p>Let <i>a</i>, <i>b</i> and <i>c</i> count singleton, pair and triple attachments. Every tetrahedron comes from one triple. Subtract the three triangles made by each triple before counting the pairs.</p>
    <p class="derivation"><i>c</i> = <i>Q</i>, &nbsp; <i>b</i> = <i>T</i> − 3<i>Q</i>, &nbsp; <i>a</i> = <i>V</i> − 1 − <i>b</i> − <i>c</i>.</p>
+   <p>The same inversion follows from the change of variable used for clique counts by Herzog and colleagues <a class="cite" href="#ref-3" aria-label="Reference 3, Thm. 1.1(iv), Eq. (2)" title="J. Herzog, T. Hibi, S. Murai, N. V. Trung and X. Zheng. Kruskal–Katona type theorems for clique complexes arising from chordal and strongly chordal graphs">[3, Thm. 1.1(iv), Eq. (2)]</a>. To see the interpretation here, weight each nonempty clique of size <i>k</i> by (<i>x</i> − 1)<sup><i>k</i>−1</sup>. The founder contributes 1. A newcomer with <i>r</i> older neighbors contributes (1 + (<i>x</i> − 1))<sup><i>r</i></sup> = <i>x</i><sup><i>r</i></sup> by the binomial theorem.</p>
+   <p class="derivation"><i>V</i> + <i>E</i>(<i>x</i> − 1) + <i>T</i>(<i>x</i> − 1)² + <i>Q</i>(<i>x</i> − 1)³ = 1 + <i>ax</i> + <i>bx</i>² + <i>cx</i>³.</p>
    <p>At eight members the two-friend run has four triangles and no tetrahedron, giving (3, 4, 0). The three-friend run has five triangles and one tetrahedron, giving (4, 2, 1). Both histories add 11 edges.</p>
    <p>At ten members, <i>E</i> = 9 + 6 − <i>Q</i>. That gives 15 edges for the two-friend run and 14 for the three-friend run.</p></div>
    </details>
   </section>
   <section class="investigation" id="question-b" tabindex="-1" aria-labelledby="title-b">
    <h3 id="title-b"><span>B.</span> Predict the next attachment</h3>
-   <p>Pause the three-friend run at eight members. If you drew a fresh eligible face uniformly, what would be the chance of making another tetrahedron? How many edges would the next arrival add on average? Compare the prediction with the saved ninth arrival.</p>
+   <p>Pause the three-friend run at eight members. If you drew a fresh eligible face uniformly, what would be the chance of making another tetrahedron? How many edges would the next arrival add on average? Compare the prediction with the saved step from eight to nine members (vertex 8).</p>
    <div class="case-options" hidden>
     <span>Compare in Figure 1</span><div class="case-buttons"><button type="button" data-preset="m=2&amp;n=8">Before · 8</button><button type="button" data-preset="m=2&amp;n=9">After · 9</button></div>
    </div>
    <details class="solution"><summary>Worked solution</summary>
-    <div class="textbody"><p>There are 8 vertices, 11 edges and 5 triangles to choose from. The existing tetrahedron has four vertices, so the limit excludes it. A triangle is drawn with probability 5/24.</p>
+    <div class="textbody"><p>There are 8 vertices, 11 edges and 5 triangles to choose from. The existing tetrahedron has four vertices, so the limit excludes it. The transition probabilities <a class="cite" href="#ref-1" aria-label="Reference 1, §IV.B" title="P. L. Krapivsky and M. Lucas. Random recursive simplicial complexes">[1, §IV.B]</a> are 8/24 for a vertex, 11/24 for an edge and 5/24 for a triangle. Only the last event creates a tetrahedron.</p>
    <p class="derivation">Mean added edges = (8 + 2 × 11 + 3 × 5) / 24 = 15/8.</p>
-   <p>The saved arrival chooses vertices 0 and 1 and adds two edges. Restarting repeats the same draw. The mean describes fresh draws from the frozen state. <a href="chapter-5.html#methods">Chapter 5</a> turns this calculation into a matrix rule.</p></div>
+   <p>In the saved history, vertex 8 chooses the edge joining 0 and 1 and adds two edges. Restarting repeats the same draw. The mean describes fresh draws from the frozen state. <a href="chapter-5.html#methods">Chapter 5</a> turns this calculation into a matrix rule.</p></div>
    </details>
   </section>
   <nav class="explore-links" aria-label="More explorations"><a href="#figure">↑ Interactive figure</a><a href="index.html#explorations">Explore all eight chapters →</a></nav>
@@ -134,6 +136,7 @@
   <ol class="bibliography">
    <li id="ref-1">P. L. Krapivsky and M. Lucas. <a href="https://arxiv.org/abs/2608.26547v2">Random recursive simplicial complexes</a>. Preprint, arXiv:2608.26547v2 [math.CO], 28 November 2026. <a href="https://arxiv.org/pdf/2608.26547v2#page=7">Urn matrix and Table I</a>. <a href="https://arxiv.org/pdf/2608.26547v2#page=18">Appendix C</a>.</li>
    <li id="ref-2">C. Hoede and X. Li. <a href="https://doi.org/10.1016/0012-365X(94)90163-5">Clique polynomials and independent set polynomials of graphs</a>. <em>Discrete Mathematics</em> <b>125</b> (1994), 219–228. <a href="https://ris.utwente.nl/ws/files/32066349/clinique.pdf#page=6">Corollary 3.3</a>.</li>
+   <li id="ref-3">J. Herzog, T. Hibi, S. Murai, N. V. Trung and X. Zheng. <a href="https://arxiv.org/abs/math/0606477v2">Kruskal–Katona type theorems for clique complexes arising from chordal and strongly chordal graphs</a>. Author manuscript, arXiv:math/0606477v2 (2008). <a href="https://arxiv.org/pdf/math/0606477#page=2">Theorem 1.1(iv), equation (2)</a>. Published in <a href="https://doi.org/10.1007/s00493-008-2319-8"><em>Combinatorica</em> <b>28</b> (2008), 315–323</a>.</li>
   </ol>
   <nav class="jump-links" aria-label="Chapter navigation links"><a href="#top">Back to title ↑</a><a href="#figure">Interactive figure</a><a href="index.html">All eight chapters</a></nav>
  </section>

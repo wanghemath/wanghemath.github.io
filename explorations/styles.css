@@ -486,7 +486,7 @@ footer{margin-top:25px}
 }
 
 /* Inline references, the collective bibliography and the chapter source index. */
-a.cite{font-size:.88em;text-underline-offset:.15em;text-decoration-color:#b2bfca;white-space:normal}
+a.cite{display:inline-block;max-width:100%;font-size:.88em;text-underline-offset:.15em;text-decoration-color:#b2bfca;white-space:normal}
 a.cite:hover,.bibliography a:hover{color:var(--accent);text-decoration-color:currentColor}
 .source-use{display:inline-block;color:var(--sub);font-size:.9em;margin-left:.18em}
 .reading p.sources-link{font-size:16px;margin:6px 0 10px}
@@ -666,4 +666,3 @@ a.cite:hover,.bibliography a:hover{color:var(--accent);text-decoration-color:cur
  .solution summary,.recap summary{list-style:none;font-size:11pt}
  .manuscript .reading p.derivation{font-size:12pt}
 }
-

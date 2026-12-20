@@ -7,9 +7,9 @@
 <meta name="author" content="He Wang">
 <meta name="description" content="Can degree identify the member whose removal disconnects a social network? We test every single-vertex deletion in the unweighted karate club graph and relate the resulting component counts to first resonance in its right-angled Artin group. Removing member 0 leaves three components, with 167 of the 528 surviving pairs disconnected. Removing member 33, who has the highest degree, leaves the graph connected. The corresponding generic resonance depths are two and zero.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 2 28H30L16 3 16 19 2 28 M16 19 30 28' fill='none' stroke='%23192e43' stroke-width='2'/%3E%3Ccircle cx='16' cy='19' r='4' fill='%23883625'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../styles.css?v=9a38455de9">
+<link rel="stylesheet" href="../styles.css?v=815a941d15">
 <script defer src="../navigation.js"></script>
-<script defer src="../experiments.js?v=286f6cd728"></script>
+<script defer src="../experiments.js?v=5dc611fe4f"></script>
 </head>
 <body data-page="chapter-4.html" data-chapter="4">
 <a class="skip" href="#main">Skip to text</a>
@@ -60,7 +60,7 @@
   <div class="worked"><h3>Two independent classes after deleting member 0</h3>
    <p>Set <i>a</i>₀ = 0 and every other coordinate to 1. The edge constraints make <i>b</i> constant on each of the three components and force <i>b</i>₀ = 0. Write the three values as <i>u</i>, <i>v</i> and <i>w</i>, starting with the largest component. Subtracting <i>u</i> times <i>a</i> gives a representative with values</p>
    <p class="derivation">(0, <i>v</i> − <i>u</i>, <i>w</i> − <i>u</i>).</p>
-   <p>Two explicit basis vectors are the indicator of the five-member component and the indicator of the isolated member 11. Each satisfies the edge equations. Once the first component has value zero, no further common shift is possible. This is the two-dimensional quotient in (4.1).</p>
+   <p>The indicator vectors of the five-member component and of the singleton {11} represent a basis for the quotient. Each satisfies the edge equations. Once the first component has value zero, no further common shift is possible. This is the two-dimensional quotient in (4.1).</p>
   </div>
  </section>
  <section id="figure" tabindex="-1" class="plate-section" aria-labelledby="exp-title">
@@ -90,7 +90,7 @@
  <section class="reading">
   <h2 id="results" class="section-title"><span>4.</span> One cut vertex in 34 deletions</h2>
   <p>We restored the original graph before each deletion and traversed every remaining component. Member 0 was the only cut vertex. Member 11 lost its sole neighbor, and members 4, 5, 6, 10 and 16 formed a separate group. The other 27 remained connected.</p><table class="results-table"><caption><b>Table 1.</b> Deletion of the two club leaders.</caption><thead><tr><th scope="col">Member</th><th scope="col">Degree</th><th scope="col">Component sizes</th><th scope="col">Depth</th></tr></thead><tbody><tr><th scope="row">0</th><td>16</td><td>27, 5, 1</td><td>2</td></tr><tr><th scope="row">33</th><td>17</td><td>33</td><td>0</td></tr></tbody></table><p>Each pair in different components contributes once to the loss of connectivity. For member 0 this gives 27 × 5 + 27 × 1 + 5 × 1 = 167 pairs, or 31.6% of the 528 possible pairs among 33 survivors. Deleting any other member separates no surviving pair.</p>
-  <p>A second way to obtain 167 is to count surviving pairs that still have a path. The group of 27 contributes 27 × 26 / 2 = 351 pairs, the group of five contributes 10, and the singleton contributes none. Subtracting 361 from 528 counts each lost connection once.</p>
+  <p>A second way to obtain 167 is to count surviving pairs that still have a path. The group of 27 contributes 27 × 26 / 2 = 351 pairs, the group of five contributes 10, and the singleton contributes none. Krackhardt’s connectedness is therefore 361/528 <a class="cite" href="#ref-8" aria-label="Reference 8, p. 96" title="D. Krackhardt. Graph theoretical dimensions of informal organizations">[8, p. 96]</a>. Its complement, Borgatti’s fragmentation, is 167/528 <a class="cite" href="#ref-6" aria-label="Reference 6, Eqs. (3)–(4)" title="S. P. Borgatti. Identifying sets of key players in a social network">[6, Eqs. (3)–(4)]</a>.</p>
  </section>
  <section class="reading">
   <h2 class="section-title" id="conclusion"><span>5.</span> Conclusion</h2>
@@ -107,9 +107,10 @@
     <span>Compare in Figure 1</span><div class="case-buttons"><button type="button" data-preset="remove=1">Remove 0</button><button type="button" data-preset="remove=0">Restore the club</button></div>
    </div>
    <details class="solution"><summary>Worked solution</summary>
-    <div class="textbody"><p>An edge joining components of sizes <i>r</i> and <i>s</i> restores all <i>rs</i> pairs between them. It also forces two component ratios to agree. These are the consequences for the graph with that additional tie.</p>
+    <div class="textbody"><p>An edge between components of sizes <i>r</i> and <i>s</i> reconnects <i>rs</i> pairs. Each of the <i>r</i> members can now reach each of the <i>s</i> members. This is the change in the connected-pair count in <a class="cite" href="#ref-6" aria-label="Reference 6, Eq. (4)" title="S. P. Borgatti. Identifying sets of key players in a social network">[6, Eq. (4)]</a>.</p>
+   <p>To compute depth, add the proposed tie to the original 34-vertex graph. Keep <i>a</i>₀ = 0 and every other coordinate nonzero. In (4.1) we then delete 0 from this modified graph. The extra edge forces the two component ratios to agree, leaving two components and depth one.</p>
    <table class="results-table"><caption>One new tie after member 0 leaves</caption><thead><tr><th>Tie</th><th>Sizes</th><th>Restored</th><th>Still apart</th></tr></thead><tbody><tr><td>1–4</td><td>32, 1</td><td>135</td><td>32</td></tr><tr><td>1–11</td><td>28, 5</td><td>27</td><td>140</td></tr><tr><td>4–11</td><td>27, 6</td><td>5</td><td>162</td></tr></tbody></table>
-   <p>All three choices give depth one. The edge 1–4 maximizes restored pairs. The edge 1–11 gives the singleton access to all 27 members of the largest group.</p></div>
+   <p>The edge 1–4 maximizes restored pairs. The edge 1–11 gives the singleton access to all 27 members of the largest group.</p></div>
    </details>
   </section>
   <section class="investigation" id="question-b" tabindex="-1" aria-labelledby="title-b">
@@ -119,8 +120,12 @@
     <span>Compare in Figure 1</span><div class="case-buttons"><button type="button" data-preset="remove=6">Remove 5</button><button type="button" data-preset="remove=7">Remove 6</button><button type="button" data-preset="remove=1">Remove 0</button><button type="button" data-preset="remove=12">Remove 11</button></div>
    </div>
    <details class="solution"><summary>Worked solution</summary>
-    <div class="textbody"><p>Member 16 connects only to 5 and 6. Each connects to 0. With both gone, 16 is isolated and the other 31 survivors form one component. The edges to 0 force <i>b</i>₅ = <i>b</i>₆ = 0. Two component ratios minus one common shift give depth one.</p>
-   <p>Deleting 0 and 11 leaves components of 27 and five. The coordinate <i>b</i>₀ is still forced to vanish. Member 11 has only neighbor 0, so its sole equation reduces to 0 = 0. The extra free coordinate <i>b</i>₁₁ gives depth 2 + 1 − 1 = 2. This is the extra term in the support formula <a class="cite" href="#ref-5" aria-label="Reference 5, p. 452, Eq. (22)" title="S. Papadima and A. I. Suciu. Toric complexes and Artin kernels">[5, p. 452, Eq. (22)]</a>.</p></div>
+    <div class="textbody"><p>After removing 5, the path 16–6–0 remains. After removing 6, use 16–5–0.</p>
+   <p>For more than one zero coordinate, let <i>W</i> be the nonempty support of <i>a</i>. Let <i>c</i> count components of the subgraph induced by <i>W</i> and <i>u</i> count vertices outside <i>W</i> with no neighbor in <i>W</i>. Then <a class="cite" href="#ref-5" aria-label="Reference 5, Prop. 3.6, Eq. (22)" title="S. Papadima and A. I. Suciu. Toric complexes and Artin kernels">[5, Prop. 3.6, Eq. (22)]</a> gives</p>
+   <p class="derivation">depth(<i>a</i>) = <i>c</i> − 1 + <i>u</i>.</p>
+   <p>There is one ratio per component and one common shift to remove. Outside <i>W</i>, any edge into <i>W</i> forces the outside coordinate of <i>b</i> to vanish. Edges with both ends outside <i>W</i> impose no condition. This leaves exactly <i>u</i> free coordinates.</p>
+   <p>Member 16 connects only to 5 and 6. With both gone, 16 is isolated and the other 31 survivors form one component. The edges to 0 force <i>b</i>₅ = <i>b</i>₆ = 0. Two component ratios minus one common shift give depth one.</p>
+   <p>Deleting 0 and 11 leaves components of 27 and five. The coordinate <i>b</i>₀ is still forced to vanish. Member 11 has only neighbor 0, so its sole equation reduces to 0 = 0. The extra free coordinate <i>b</i>₁₁ gives depth 2 + 1 − 1 = 2. The two examples have the same component count but different values of <i>u</i>.</p></div>
    </details>
   </section>
   <nav class="explore-links" aria-label="More explorations"><a href="#figure">↑ Interactive figure</a><a href="index.html#explorations">Explore all eight chapters →</a></nav>
@@ -136,6 +141,7 @@
    <li id="ref-5">S. Papadima and A. I. Suciu. <a href="https://doi.org/10.1016/j.aim.2008.09.008">Toric complexes and Artin kernels</a>. <em>Advances in Mathematics</em> <b>220</b> (2009), 441–477. <a href="https://arxiv.org/pdf/0801.3626#page=10">Proposition 3.6 and (22)</a>.</li>
    <li id="ref-6">S. P. Borgatti. <a href="https://doi.org/10.1007/s10588-006-7084-x">Identifying sets of key players in a social network</a>. <em>Computational &amp; Mathematical Organization Theory</em> <b>12</b> (2006), 21–34.</li>
    <li id="ref-7">R. Charney and M. W. Davis. <a href="https://people.math.osu.edu/davis.12/finitekpi1.pdf#page=11">Finite <i>K</i>(π, 1)s for Artin groups</a>. In <em>Prospects in Topology</em>, Annals of Mathematics Studies <b>138</b>, Princeton University Press (1995), 110–124.</li>
+   <li id="ref-8">D. Krackhardt. <a href="https://www.heinz.cmu.edu/faculty-research/profiles/krackhardt-davidm/_files/1994-graph-theoretical-dimensions-of-informal-organizations.pdf#page=8">Graph theoretical dimensions of informal organizations</a>. In K. M. Carley and M. J. Prietula, eds., <em>Computational Organizational Theory</em>. Lawrence Erlbaum Associates (1994), 89–111. See “Connectedness,” p. 96.</li>
   </ol>
   <nav class="jump-links" aria-label="Chapter navigation links"><a href="#top">Back to title ↑</a><a href="#figure">Interactive figure</a><a href="index.html">All eight chapters</a></nav>
  </section>

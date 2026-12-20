@@ -361,30 +361,36 @@ function four(){
  measure('Connected pairs: '+pairs.join(' + ')+(sizes.length>1?' = '+(528-separated):''),'Components: '+sizes.join(' + '))
  paint(G,i=>[teal,orange,gold][id[i]],v);out('Component sizes <b>'+sizes.join(' + ')+'</b>'+(v<0?'<br>All 34 members connected.':'<br>Degree '+G.a[v].length+' · Depth <b>'+(sizes.length-1)+'</b><br>'+(sizes.length>1?'Cut vertex':'Alternative paths remain.')+'<br>Separated pairs <b>'+separated+' / 528</b>'))};refresh()
 }
+function rate(count,population,places=4){
+ const unit=10**places
+ return (Math.round(count*unit/population)/unit).toFixed(places)
+}
 let seed=44
 function five(){
  connectFigure()
  seed=44
  action=()=>{seed+=71;refresh()}
  $('originalRuns').onclick=()=>{seed=44;refresh()}
- refresh=()=>{let m=val('m'),n=val('n'),[l,r,a]=urns[m-2],p=[],e=[],colors=[],ends=[],tips=[],b=[[1]];for(let j=1;j<=m;j++)b.push(range(j+1).map(k=>(b[j-1][k]||0)+(b[j-1][k-1]||0)))
+ refresh=()=>{let m=val('m'),n=val('n'),[l,r,a]=urns[m-2],p=[],e=[],colors=[],totals=[],tips=[],b=[[1]];for(let j=1;j<=m;j++)b.push(range(j+1).map(k=>(b[j-1][k]||0)+(b[j-1][k-1]||0)))
  for(let s=0;s<3;s++){let state=seed+1253*s,c=Array(m+1).fill(0);c[0]=1;let next=10,prev=-1;
  for(let i=2;i<=n;i++){state=(Math.imul(state,1664525)+1013904223)>>>0;let u=state/4294967296*(c.reduce((x,y)=>x+y)-c[m]),j=0;while(u>=c[j]&&j<m-1)u-=c[j++];b[j+1].forEach((v,k)=>c[k]+=v);
  if(i==next||i==n){if(prev>=0)e.push([prev,p.length]);prev=p.length;p.push([Math.log(i),-c[1]/i,c[2]/i]);colors.push([teal,orange,gold][s]);
- tips.push('Run '+'ABC'[s]+' · '+i+' members\n'+fmt(c[1]/i)+' edges per member\n'+fmt(c[2]/i)+' triangles per member');next=Math.ceil(i*1.15)}}
- ends.push(c[1]/n)}
- const totals=ends.map(x=>Math.round(x*n))
- measure('Edges A / B / C: '+totals.join(' / ')+' · Range '+(Math.max(...totals)-Math.min(...totals))+' edges',
-   'Spread per member: '+((Math.max(...totals)-Math.min(...totals))/n).toFixed(4))
+ tips.push('Run '+'ABC'[s]+' · '+i+' members\n'+rate(c[1],i)+' edges per member\n'+rate(c[2],i)+' triangles per member');next=Math.ceil(i*1.15)}}
+ totals.push(c[1])}
+ // Form differences before division. Use one rounding rule for exact half units.
+ const gap=Math.max(...totals)-Math.min(...totals)
+ const spread=rate(gap,n)
+ measure('Edges A / B / C: '+totals.join(' / ')+' · Range '+gap+(gap===1?' edge':' edges'),
+   'Spread per member: '+spread)
  for(let k=0;k<3;k++){let x=p.map(v=>v[k]),lo=Math.min(...x),hi=Math.max(...x);p.forEach(v=>v[k]=2*(v[k]-lo)/(hi-lo||1)-1)}
- paint({p,e,colors,tips,hide:true,size:4},i=>colors[i]);$('nVal').textContent=n;$('mVal').textContent=m;out('λ₁ = '+fmt(l)+' · ρ = <b>'+fmt(r)+'</b><br>'+(r>.5?'Above ½ · amplified early variation':'Below ½ · square-root scale')+'<hr>Seeds '+[seed,seed+1253,seed+2506].join(', ')+'<br>Edges per member, runs A / B / C<br>'+ends.map(x=>x.toFixed(4)).join(' / ')+'<br><b>Spread (max − min) '+(Math.max(...ends)-Math.min(...ends)).toFixed(4)+'</b><br>Long-run target '+fmt(a[1]))
+ paint({p,e,colors,tips,hide:true,size:4},i=>colors[i]);$('nVal').textContent=n;$('mVal').textContent=m;out('λ₁ = '+fmt(l)+' · ρ = <b>'+fmt(r)+'</b><br>'+(r>.5?'Above ½ · amplified early variation':'Below ½ · square-root scale')+'<hr>Seeds '+[seed,seed+1253,seed+2506].join(', ')+'<br>Edges per member, runs A / B / C<br>'+totals.map(x=>rate(x,n)).join(' / ')+'<br><b>Spread (max − min) '+spread+'</b><br>Long-run target '+fmt(a[1]))
  $('more').innerHTML='<svg viewBox="0 0 320 118" role="img" aria-label="Eigenvalue ratios from m 2 to 9"><path d="M12 47H308" stroke="#455" stroke-dasharray="3 3"/><text x="2" y="43" font-size="11">½</text>'+urns.map((v,i)=>'<rect x="'+(22+37*i)+'" y="'+(97-100*v[1])+'" width="21" height="'+100*v[1]+'" fill="'+(m==i+2?'#182941':i<4?'#48799e':'#ae5c45')+'"/><text x="'+(29+i*37)+'" y="113" font-size="12">'+(i+2)+'</text>').join('')+'</svg><div class="plot-label">Figure 2. Eigenvalue ratio by <i>m</i></div>'};refresh()
 }
 function six(){
  connectFigure()
  let h=range(34).map(i=>i==0?0:i==33?1:.5)
  for(let k=0;k<800;k++)h=h.map((x,i)=>i==0||i==33?x:G.a[i].reduce((s,j)=>s+h[j],0)/G.a[i].length)
- hit=i=>set('member',i);refresh=()=>{let m=val('method'),j=val('member'),check=$('check').checked,pr=m==2?y:m==1?h.map(s=>+(s>.5000000001)):embedding.map(v=>+(v[0]>0)),bad=range(34).filter(i=>i>0&&i<33&&pr[i]!=y[i])
+ hit=i=>set('member',i);refresh=()=>{let m=val('method'),j=val('member'),check=$('check').checked,pr=m==2?y:m==1?h.map(s=>+(s>0.5)):embedding.map(v=>+(v[0]>0)),bad=range(34).filter(i=>i>0&&i<33&&pr[i]!=y[i])
  const same=G.a[j].filter(v=>pr[v]===pr[j]).length,other=G.a[j].length-same
  const delta=same-other
  measure('Neighbors on same side / opposite side: '+same+' / '+other+
