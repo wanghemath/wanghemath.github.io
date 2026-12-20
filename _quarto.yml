@@ -19,6 +19,8 @@ website:
         text: Talks
       - href: resources.qmd
         text: Resources
+      - href: https://wanghemath.github.io/explorations/
+        text: Mathematical Explorations
       - href: cv.qmd
         text: CV
     right:

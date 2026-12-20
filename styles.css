@@ -511,6 +511,14 @@ code {
    Responsive behavior
    ------------------------------------------------------------ */
 
+/* Keep the full title and navigation on one line above the mobile breakpoint. */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .navbar-nav .nav-link {
+    padding-left: clamp(0.35rem, 5vw - 2.6rem, 1rem) !important;
+    padding-right: clamp(0.35rem, 5vw - 2.6rem, 1rem) !important;
+  }
+}
+
 @media (max-width: 991px) {
   #quarto-margin-sidebar {
     display: none;
