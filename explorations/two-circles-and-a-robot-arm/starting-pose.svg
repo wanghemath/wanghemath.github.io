@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 114" width="236" height="114" role="img" aria-labelledby="title">
+ <title id="title">A robot arm poised where two circles touch</title>
+ <g stroke-width="2.1" stroke-dasharray="4 3">
+  <circle cx="82" cy="52" r="36" fill="#eaf6f3" stroke="#09615f"/>
+  <circle cx="154" cy="52" r="36" fill="#fdf0e9" stroke="#ad4823"/>
+ </g>
+ <path d="M76 16l10-5v10z" fill="#09615f"/>
+ <path d="M148 16l10-5v10z" fill="#ad4823"/>
+ <path d="M149 52h10m-5-5v10" stroke="#ad4823" stroke-width="1.8"/>
+ <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <path d="M82 52L140 94.66146 118 52" stroke="#fffefa" stroke-width="10"/>
+  <path d="M82 52L140 94.66146" stroke="#20364b" stroke-width="6.8"/>
+  <path d="M140 94.66146L118 52" stroke="#506d81" stroke-width="6.8"/>
+ </g>
+ <g stroke="#20364b" fill="#fffefa" stroke-width="2.4">
+  <circle cx="82" cy="52" r="7.5"/>
+  <circle cx="140" cy="94.66146" r="6.5"/>
+  <circle cx="118" cy="52" r="6.5" fill="#efa939"/>
+ </g>
+ <g fill="#20364b">
+  <circle cx="82" cy="52" r="2.7"/>
+  <circle cx="140" cy="94.66146" r="2"/>
+  <circle cx="118" cy="52" r="1.8"/>
+ </g>
+</svg>
