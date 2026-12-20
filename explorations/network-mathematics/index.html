@@ -7,9 +7,9 @@
 <meta name="author" content="He Wang">
 <meta name="description" content="How much of a network’s history can we recover from its structure? We count faces as a network grows, use group cohomology to compare neighborhoods, and examine how a social club split in two. We then turn handwritten digits into graphs and ask whether counting loops helps distinguish zeros from eights. Each of the eight chapters includes an interactive figure and a numerical example.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 2 28H30L16 3 16 19 2 28 M16 19 30 28' fill='none' stroke='%23192e43' stroke-width='2'/%3E%3Ccircle cx='16' cy='19' r='4' fill='%23883625'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../styles.css?v=89f548bfae">
+<link rel="stylesheet" href="../styles.css?v=9a38455de9">
 <script defer src="../navigation.js"></script>
-<script defer src="../experiments.js"></script>
+<script defer src="../experiments.js?v=286f6cd728"></script>
 </head>
 <body data-page="index.html" data-chapter="0">
 <a class="skip" href="#main">Skip to text</a>
@@ -43,6 +43,7 @@
   <p class="pubdate">Published <time datetime="2026-12-19">December 19, 2026</time></p>
  </div>
  <p class="abstract"><i>Abstract.</i> How much of a network’s history can we recover from its structure? We count faces as a network grows, use group cohomology to compare neighborhoods, and examine how a social club split in two. We then turn handwritten digits into graphs and ask whether counting loops helps distinguish zeros from eights. Each of the eight chapters includes an interactive figure and a numerical example.</p>
+ <nav class="overview-nav" aria-label="Article sections"><a href="#toc-title">Chapters</a><a href="#explorations">Further explorations</a><a href="references.html">Data and methods</a></nav>
  <div class="frontgrid">
   <section class="contents" aria-labelledby="toc-title">
    <h2 id="toc-title">Chapters</h2>
@@ -64,9 +65,24 @@
   </section>
   <div class="plate"><figure id="f0"></figure>
    <p class="caption"><b>Figure 1.</b> Zachary’s karate club. The 34 vertices represent members and the 78 edges represent social ties. Colors show which club each member joined after the split <span class="cite"><a href="references.html#ref-3">[3]</a> <a href="references.html#ref-4">[4]</a></span>.</p>
+   <p class="guide"><i>Reading the network.</i> Locate member 11 and follow the single edge to 0. If 0 leaves, 11 is isolated. Would removing the most connected member, 33, have the same effect? Test the two deletions in <a href="chapter-4.html#figure">Chapter 4</a>.</p>
    <noscript>Enable JavaScript to explore the graph. All eight chapters can be read without it.</noscript>
   </div>
  </div>
+ <section class="exploration-index" aria-labelledby="explorations">
+  <h2 id="explorations">Further explorations</h2>
+  <p>Each chapter offers two questions with worked solutions. Make a prediction, then choose an example to load its settings in the interactive figure. You can switch between cases above the figure and return to the question to check your reasoning.</p>
+  <ol>
+   <li><a href="chapter-1.html#explorations"><span>1</span><span>Can we recover how the network grew?</span></a></li>
+   <li><a href="chapter-2.html#explorations"><span>2</span><span>When do different words represent the same group element?</span></a></li>
+   <li><a href="chapter-3.html#explorations"><span>3</span><span>What does a fifth Betti number count?</span></a></li>
+   <li><a href="chapter-4.html#explorations"><span>4</span><span>Which single new tie would restore the most connections?</span></a></li>
+   <li><a href="chapter-5.html#explorations"><span>5</span><span>Can the predicted ordering of two spreads reverse?</span></a></li>
+   <li><a href="chapter-6.html#explorations"><span>6</span><span>Can a better prediction cut more ties?</span></a></li>
+   <li><a href="chapter-7.html#explorations"><span>7</span><span>Can identical loop counts hide different lifetimes?</span></a></li>
+   <li><a href="chapter-8.html#explorations"><span>8</span><span>Can accuracy stay fixed while individual predictions change?</span></a></li>
+  </ol>
+ </section>
 </article>
 </main>
 <footer><span><a href="https://wanghemath.github.io/" rel="author">He Wang</a> &nbsp; · &nbsp; <a href="index.html"><i>Network Mathematics</i></a></span><a href="../index.html#collections">Article collections</a></footer>

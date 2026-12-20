@@ -7,9 +7,9 @@
 <meta name="author" content="He Wang">
 <meta name="description" content="Do degree and local clustering capture the arrangement of ties within an ego network? We computed the Betti numbers of the right-angled Artin group associated with each of the 34 ego networks in Zachary’s karate club. Members 5 and 30 both have degree four and clustering coefficient one half. Their third Betti numbers differ because only one neighborhood contains a triangle among the four neighbors. The full Betti vectors yield 20 distinct profiles across the club.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 2 28H30L16 3 16 19 2 28 M16 19 30 28' fill='none' stroke='%23192e43' stroke-width='2'/%3E%3Ccircle cx='16' cy='19' r='4' fill='%23883625'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../styles.css?v=9a38455de9">
 <script defer src="../navigation.js"></script>
-<script defer src="../experiments.js"></script>
+<script defer src="../experiments.js?v=286f6cd728"></script>
 </head>
 <body data-page="chapter-3.html" data-chapter="3">
 <a class="skip" href="#main">Skip to text</a>
@@ -41,12 +41,13 @@
   <h1 id="chapter-title">Betti Numbers of Neighborhoods with Equal Clustering</h1>
   <p class="abstract"><i>Summary.</i> Do degree and local clustering capture the arrangement of ties within an ego network? We computed the Betti numbers of the right-angled Artin group associated with each of the 34 ego networks in Zachary’s karate club. Members 5 and 30 both have degree four and clustering coefficient one half. Their third Betti numbers differ because only one neighborhood contains a triangle among the four neighbors. The full Betti vectors yield 20 distinct profiles across the club.</p>
   <nav aria-label="In this chapter" class="jump-links reading">
-   <a href="#figure">Interactive figure ↓</a><a href="#results">Results</a><a href="#references">References</a>
+   <a href="#figure">Interactive figure ↓</a><a href="#results">Results</a><a href="#explorations">Further explorations</a><a href="#references">References</a>
   </nav>
  </div>
  <section class="reading">
   <h2 class="section-title" id="introduction"><span>1.</span> Introduction</h2>
   <p>A vertex with four neighbors has six possible ties among those neighbors. Three such ties can form a path through all four neighbors or a triangle that leaves one neighbor isolated. Both have local clustering coefficient 3/6, the fraction of possible ties among neighbors that actually occur <a class="cite" href="#ref-1" aria-label="Reference 1, Fig. 2" title="D. J. Watts and S. H. Strogatz. Collective dynamics of ‘small-world’ networks">[1, Fig. 2]</a>. Which algebraic invariant first separates them?</p><p>For each vertex <i>v</i> we study the graph induced by <i>v</i> and its neighbors. We use the Betti numbers of its right-angled Artin group, taken over the rationals. The position of a clique relative to the central vertex explains which structural information enters each coefficient.</p>
+  <p>Keep the center and the neighbors separate in the drawing. Every neighbor is connected to the center by construction. If you cover the center with a finger, you can see exactly which of the remaining edges enter the numerator of the clustering coefficient.</p>
  </section>
  <section class="reading">
   <h2 class="section-title" id="methods"><span>2.</span> Clique counts and group cohomology</h2>
@@ -56,20 +57,32 @@
   <div class="theorem"><p><b>Neighborhood formula.</b> If <i>v</i> has degree <i>d</i> and its neighbors induce <i>e</i> edges and <i>t</i> triangles, then the first three group Betti numbers of its ego network are <i>d</i> + 1, <i>d</i> + <i>e</i>, and <i>e</i> + <i>t</i>, respectively.</p></div>
   <div class="proof"><h3><i>Proof.</i> Partitioning cliques by the central vertex</h3><p>In the cubical complex <a class="cite" href="#ref-5" aria-label="Reference 5, Prop. 3.2.1" title="R. Charney and M. W. Davis. Finite K(π, 1)s for Artin groups">[5, Prop. 3.2.1]</a>, each clique of size <i>k</i> contributes one <i>k</i>-cell. The opposite faces of each cubical cell have the same image with opposite boundary signs. The cellular differentials therefore vanish. Since this complex is a classifying space for the group, counting the cells gives the group Betti numbers.</p><p>There are <i>d</i> + 1 vertices and <i>d</i> edges incident to the center, together with <i>e</i> other edges. Each of those <i>e</i> edges forms a triangle with the center. The remaining <i>t</i> triangles avoid the center. Counting the two classes gives the third coefficient.</p></div>
   
+  <div class="worked"><h3>Recovering the neighbor graph’s clique counts</h3>
+   <p>Let <i>Q</i>(<i>t</i>) count cliques among just the neighbors by size, including the empty clique. Each such clique can be used as it stands or enlarged by adding the center. These choices exhaust the cliques of the ego network, in disjoint pairs. The counting rule in §2 gives</p>
+   <p class="derivation"><i>P</i>(<i>t</i>) = (1 + <i>t</i>)<i>Q</i>(<i>t</i>).</p>
+   <p>For member 30 the four neighbors contribute four singletons, three edges and one triangle. Multiplying 1 + 4<i>t</i> + 3<i>t</i>² + <i>t</i>³ by 1 + <i>t</i> gives 1 + 5<i>t</i> + 7<i>t</i>² + 4<i>t</i>³ + <i>t</i>⁴. Setting <i>t</i> = −1 gives a check on every reported vector. Remember the constant term 1.</p>
+  </div>
  </section>
- <section id="figure" class="plate-section" aria-labelledby="exp-title">
+ <section id="figure" tabindex="-1" class="plate-section" aria-labelledby="exp-title">
   <h2 class="section-title" id="exp-title"><span>3.</span> Ego networks of equal degree</h2>
   <noscript>Enable JavaScript to use this interactive figure. The results and table follow below.</noscript>
+  <div id="trial" class="trial" hidden>
+   <div class="trial-header"><b id="trialName"></b><a id="trialReturn" href="#explorations">Back to question ↓</a></div>
+   <div id="trialChoices" class="case-buttons"></div>
+   <output id="trialResult" aria-live="polite" aria-atomic="true"></output>
+  </div>
   <div class="lab">
    <div class="plate">
     <figure id="f0" aria-describedby="description"><div class="legend"><span><i style="background:#a56a09"></i>Selected member</span> <span><i style="background:#225480"></i>Friend</span> <span><i style="background:#677887"></i>Outside</span></div></figure>
     <p class="caption" id="description"><b>Figure 1.</b> The subgraph induced by a vertex and its neighbors. Shading identifies the triangles in this subgraph.</p>
+    <p class="guide"><i>Reading the figure.</i> Read the degrees within the neighbor graph after excluding the gold center. Their sum counts each tie twice. A zero in that list means that a neighbor knows the center but none of the other neighbors.</p>
    </div>
    <section class="controls" aria-label="Experiment">
     <h3>Parameters</h3>
     <label class="choice"><span>Member</span><select id="ego"><option value="0" >0</option><option value="1" >1</option><option value="2" >2</option><option value="3" >3</option><option value="4" >4</option><option value="5" selected>5</option><option value="6" >6</option><option value="7" >7</option><option value="8" >8</option><option value="9" >9</option><option value="10" >10</option><option value="11" >11</option><option value="12" >12</option><option value="13" >13</option><option value="14" >14</option><option value="15" >15</option><option value="16" >16</option><option value="17" >17</option><option value="18" >18</option><option value="19" >19</option><option value="20" >20</option><option value="21" >21</option><option value="22" >22</option><option value="23" >23</option><option value="24" >24</option><option value="25" >25</option><option value="26" >26</option><option value="27" >27</option><option value="28" >28</option><option value="29" >29</option><option value="30" >30</option><option value="31" >31</option><option value="32" >32</option><option value="33" >33</option></select></label><button onclick="set('ego',5)">Member 5</button><button type="button" data-preset="ego=30">Member 30</button><button onclick="set('ego',7)">Member 7</button><p>Choose a dot to switch members. Shaded triangles lie inside the selected neighborhood.</p>
     <h3 class="results-title">Results</h3>
     <output id="result" aria-live="polite"></output>
+    <div id="metric" class="metric"></div>
     <div id="more"></div>
    </section>
   </div>
@@ -77,11 +90,42 @@
  <section class="reading">
   <h2 id="results" class="section-title"><span>4.</span> A path and a triangle at the same density</h2>
   <p>The neighbors of member 5 form the path 10–0–6–16. Among the neighbors of member 30, vertices 8, 32, and 33 form a triangle, and vertex 1 is isolated. In both cases three of the six possible neighbor pairs are adjacent. Member 7 supplies a comparison with all six pairs adjacent.</p><table class="results-table"><caption><b>Table 1.</b> Group Betti numbers for three ego networks of degree four.</caption><thead><tr><th scope="col">Member</th><th scope="col">Clustering</th><th scope="col"><i>b</i>₁</th><th scope="col"><i>b</i>₂</th><th scope="col"><i>b</i>₃</th><th scope="col"><i>b</i>₄</th><th scope="col"><i>b</i>₅</th></tr></thead><tbody><tr><th scope="row">5</th><td>0.50</td><td>5</td><td>7</td><td>3</td><td>0</td><td>0</td></tr><tr><th scope="row">30</th><td>0.50</td><td>5</td><td>7</td><td>4</td><td>1</td><td>0</td></tr><tr><th scope="row">7</th><td>1.00</td><td>5</td><td>10</td><td>10</td><td>5</td><td>1</td></tr></tbody></table><p>Across the 34 ego networks we found 11 distinct degrees, 19 distinct pairs of first and second Betti numbers, and 20 distinct full vectors. The only pair of coefficients that split into multiple profiles was (5, 7). Members 5 and 6 share one profile, and member 30 has the other.</p>
+  <p>Members 5 and 30 give degree lists (2, 2, 1, 1) and (2, 2, 2, 0) among the neighbors. Both lists sum to six. The second forces the three nonisolated vertices to be mutually adjacent. Its extra triangle also extends to a four-clique through the center, explaining the simultaneous changes in <i>b</i>₃ and <i>b</i>₄.</p>
  </section>
  <section class="reading">
   <h2 class="section-title" id="conclusion"><span>5.</span> Conclusion</h2>
   <p>At fixed degree the second Betti number records the same edge information as local clustering. The third detects triangles among neighbors. Its additional discrimination here is concentrated in one group of three vertices, and the counts alone do not identify the individuals involved in any clique.</p>
-  <details><summary><i>Further investigation.</i> Clustering at fixed degree</summary><div class="textbody"><p>Compare members 5 and 7. Hold degree fixed and look at the proportion of friend pairs who are linked. Which member has more ties within their circle? Would adding both degree and b₁ give a model new information?</p><p><a href="#figure">Return to the interactive figure</a></p></div></details>
+  <p>Even a full vector can conceal different shapes. On four neighbors, a path and a three-leaf star both have three edges and no triangle. Adjoining the center produces the same group Betti vector in each case, although the largest degree among the neighbors is two in the path and three in the star.</p>
+  <details class="recap"><summary><i>Quick check.</i> Clustering at fixed degree</summary><div class="textbody"><p>Compare members 5 and 7. Hold degree fixed and look at the proportion of friend pairs who are linked. Which member has more ties within their circle? Would adding both degree and b₁ give a model new information?</p><p><i>Answer.</i> Member 7 has six ties among four neighbors, twice the count for member 5. The first Betti number is always the degree plus one. Either value determines the other.</p><p><a href="#figure">Return to the interactive figure</a></p></div></details>
+ </section>
+ <section class="reading explorations" aria-labelledby="explorations">
+  <h2 class="section-title" id="explorations"><span>6.</span> Further explorations</h2>
+  <section class="investigation" id="question-a" tabindex="-1" aria-labelledby="title-a">
+   <h3 id="title-a"><span>A.</span> Add a neighbor without adding a triangle</h3>
+   <p>Compare members 7 and 13. Both connect to the four mutually adjacent members 0, 1, 2 and 3. Member 13 has one additional neighbor, 33. Predict how the last three Betti numbers change when local clustering falls from 1 to 0.6.</p>
+   <div class="case-options" hidden>
+    <span>Compare in Figure 1</span><div class="case-buttons"><button type="button" data-preset="ego=7">Member 7</button><button type="button" data-preset="ego=13">Member 13</button></div>
+   </div>
+   <details class="solution"><summary>Worked solution</summary>
+    <div class="textbody"><p>Member 7 has a complete ego network on five vertices. Every subset is a clique, giving (1 + <i>t</i>)⁵. In the other neighborhood, 33 has no ties to the four shared neighbors. The only extra cliques are the singleton {33} and the edge {13, 33}.</p>
+   <p class="derivation"><i>P</i>₁₃(<i>t</i>) = (1 + <i>t</i>)⁵ + <i>t</i> + <i>t</i>².</p>
+   <p>The vectors are (5, 10, 10, 5, 1) and (6, 11, 10, 5, 1). Both have six ties among neighbors. The denominator in clustering grows from six possible pairs to ten.</p></div>
+   </details>
+  </section>
+  <section class="investigation" id="question-b" tabindex="-1" aria-labelledby="title-b">
+   <h3 id="title-b"><span>B.</span> Count two overlapping cliques</h3>
+   <p>Select member 3. Two complete five-vertex graphs share the core {0, 1, 2, 3}. One includes 7 and the other 13. Use the fact that 7 and 13 have no edge to predict <i>b</i>₅ and <i>b</i>₄. Where does member 12 enter the count?</p>
+   <div class="case-options" hidden>
+    <span>Compare in Figure 1</span><div class="case-buttons"><button type="button" data-preset="ego=3">Member 3</button><button type="button" data-preset="ego=12">Member 12</button></div>
+   </div>
+   <details class="solution"><summary>Worked solution</summary>
+    <div class="textbody"><p>No clique contains both 7 and 13. Each five-clique contains five four-cliques, and exactly one of these, the core, has been counted twice. Thus <i>b</i>₅ = 2 and <i>b</i>₄ = 5 + 5 − 1 = 9.</p>
+   <p>Member 12 connects only to 0 and 3, which are adjacent. A clique containing 12 can include either, both or neither. For the whole ego network of 3, inclusion and exclusion give</p>
+   <p class="derivation"><i>P</i>₃(<i>t</i>) = 2(1 + <i>t</i>)⁵ − (1 + <i>t</i>)⁴ + <i>t</i>(1 + <i>t</i>)².</p>
+   <p>The vector (7, 16, 17, 9, 2) passes the check 1 − 7 + 16 − 17 + 9 − 2 = 0. The <a href="chapter-2.html#question-a">commuting generators in Chapter 2</a> explain why the common core is complete.</p></div>
+   </details>
+  </section>
+  <nav class="explore-links" aria-label="More explorations"><a href="#figure">↑ Interactive figure</a><a href="index.html#explorations">Explore all eight chapters →</a></nav>
  </section>
  <section class="reading">
   <h2 class="refs-title" id="references">References</h2>

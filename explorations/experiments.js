@@ -278,6 +278,12 @@ function connectFigure(){
  paint=view(0,i=>hit?.(i))
  for(const el of document.querySelectorAll('.controls input,.controls select'))el.oninput=()=>refresh()
 }
+// Reuse each experiment's measurements in the controls and the comparison strip.
+function measure(text,summary=''){
+ $('metric').textContent=text
+ $('trialResult').textContent=summary?summary+' · '+text:text
+}
+
 function one(){
  connectFigure()
  let timer
@@ -309,6 +315,9 @@ function one(){
   if(r===3)g.newCell=[...friends,n-1]
   $('nVal').textContent=n
   paint(g,i=>i===n-1?gold:groups(g,i).sizes.length>1?orange:teal)
+  const cycles=g.e.length-n+1
+  measure('Graph cycle rank '+cycles+' · Euler characteristic '+(n-g.e.length+g.tri.length-total),
+    'V = '+n+' · E = '+g.e.length+' · T = '+g.tri.length+' · Q = '+total)
   const update=n===1?'Founding member':'Member '+(n-1)+' joined '+friends.join(', ')+'.<br>Edges +'+r+' · Triangles +'+r*(r-1)/2
   out(update+(r===3?'<br><strong>New tetrahedron · '+g.newCell.join(', ')+'</strong>':'')+
       '<hr>'+g.e.length+(g.e.length===1?' edge':' edges')+' · '+g.tri.length+(g.tri.length===1?' triangle':' triangles')+' · '+total+(total===1?' tetrahedron':' tetrahedra'))
@@ -325,6 +334,10 @@ function two(){
  for(const u of queue)for(const v of G.a[u])if(distances[v]===undefined){
   distances[v]=distances[u]+1;queue.push(v)
  }
+ const internal=G.e.filter(([i,j])=>shared.includes(i)&&shared.includes(j)).length
+ measure(a===b?'Choose two distinct generators to compare their neighbors.':
+   (ok?'Commute':'Do not commute')+' · '+shared.length+(shared.length===1?' common neighbor':' common neighbors')+' · '+internal+(internal===1?' tie':' ties')+' among them',
+   a!==b&&shared.length?'Common to both: '+shared.join(', '):'')
  const detail=a===b?'':'<br>Graph distance <b>'+distances[b]+'</b> · Common neighbors <b>'+shared.length+'</b>'+(shared.length?'<br>'+shared.join(', '):'')
  out('<b><i>x</i><sub>'+a+'</sub><i>x</i><sub>'+b+'</sub>'+(ok?' = ':' ≠ ')+'<i>x</i><sub>'+b+'</sub><i>x</i><sub>'+a+'</sub></b><br>'+(a==b?'Same generator.':ok?'An edge allows the swap.':'No edge. Order matters.')+detail+'<hr>78 commuting pairs · 483 missing edges')};refresh()
 }
@@ -333,18 +346,25 @@ function cliques(g,ids){
 }
 function three(){
  connectFigure()
- hit=i=>set('ego',i);refresh=()=>{let v=val('ego'),a=G.a[v],ids=[v,...a],b=cliques(G,ids),d=a.length,t=b[1]-d;if(b.length<5)b.push(0);paint({...G,tri:G.tri.filter(q=>q.every(i=>ids.includes(i))),faces:true},i=>i==v?gold:a.includes(i)?teal:dim);out('Degree <b>'+d+'</b> · Linked friend pairs <b>'+t+'</b><br>Local clustering '+(d<2?'undefined':fmt(2*t/(d*(d-1))))+'<hr>RAAG Betti numbers starting at b₁<br><b>('+b.join(', ')+')</b><br>Triangles among neighbors · '+(b[2]-t)+'')}
+ hit=i=>set('ego',i);refresh=()=>{let v=val('ego'),a=G.a[v]
+ const degrees=a.map(i=>G.a[i].filter(j=>a.includes(j)).length).sort((x,y)=>y-x)
+ const ids=[v,...a],b=cliques(G,ids),d=a.length,t=b[1]-d;if(b.length<5)b.push(0)
+ measure('Degrees within the neighbor graph: '+degrees.join(', '),'Betti numbers: ('+b.join(', ')+')')
+ paint({...G,tri:G.tri.filter(q=>q.every(i=>ids.includes(i))),faces:true},i=>i==v?gold:a.includes(i)?teal:dim);out('Degree <b>'+d+'</b> · Linked friend pairs <b>'+t+'</b><br>Local clustering '+(d<2?'undefined':fmt(2*t/(d*(d-1))))+'<hr>RAAG Betti numbers starting at b₁<br><b>('+b.join(', ')+')</b><br>Triangles among neighbors · '+(b[2]-t)+'')}
  refresh()
 }
 function four(){
  connectFigure()
  hit=i=>set('remove',i+1);refresh=()=>{let v=val('remove')-1,{id,sizes}=groups(G,v)
  const separated=v<0?0:528-sizes.reduce((sum,s)=>sum+s*(s-1)/2,0)
+ const pairs=sizes.map(s=>s*(s-1)/2)
+ measure('Connected pairs: '+pairs.join(' + ')+(sizes.length>1?' = '+(528-separated):''),'Components: '+sizes.join(' + '))
  paint(G,i=>[teal,orange,gold][id[i]],v);out('Component sizes <b>'+sizes.join(' + ')+'</b>'+(v<0?'<br>All 34 members connected.':'<br>Degree '+G.a[v].length+' · Depth <b>'+(sizes.length-1)+'</b><br>'+(sizes.length>1?'Cut vertex':'Alternative paths remain.')+'<br>Separated pairs <b>'+separated+' / 528</b>'))};refresh()
 }
+let seed=44
 function five(){
  connectFigure()
- let seed=44
+ seed=44
  action=()=>{seed+=71;refresh()}
  $('originalRuns').onclick=()=>{seed=44;refresh()}
  refresh=()=>{let m=val('m'),n=val('n'),[l,r,a]=urns[m-2],p=[],e=[],colors=[],ends=[],tips=[],b=[[1]];for(let j=1;j<=m;j++)b.push(range(j+1).map(k=>(b[j-1][k]||0)+(b[j-1][k-1]||0)))
@@ -353,6 +373,9 @@ function five(){
  if(i==next||i==n){if(prev>=0)e.push([prev,p.length]);prev=p.length;p.push([Math.log(i),-c[1]/i,c[2]/i]);colors.push([teal,orange,gold][s]);
  tips.push('Run '+'ABC'[s]+' · '+i+' members\n'+fmt(c[1]/i)+' edges per member\n'+fmt(c[2]/i)+' triangles per member');next=Math.ceil(i*1.15)}}
  ends.push(c[1]/n)}
+ const totals=ends.map(x=>Math.round(x*n))
+ measure('Edges A / B / C: '+totals.join(' / ')+' · Range '+(Math.max(...totals)-Math.min(...totals))+' edges',
+   'Spread per member: '+((Math.max(...totals)-Math.min(...totals))/n).toFixed(4))
  for(let k=0;k<3;k++){let x=p.map(v=>v[k]),lo=Math.min(...x),hi=Math.max(...x);p.forEach(v=>v[k]=2*(v[k]-lo)/(hi-lo||1)-1)}
  paint({p,e,colors,tips,hide:true,size:4},i=>colors[i]);$('nVal').textContent=n;$('mVal').textContent=m;out('λ₁ = '+fmt(l)+' · ρ = <b>'+fmt(r)+'</b><br>'+(r>.5?'Above ½ · amplified early variation':'Below ½ · square-root scale')+'<hr>Seeds '+[seed,seed+1253,seed+2506].join(', ')+'<br>Edges per member, runs A / B / C<br>'+ends.map(x=>x.toFixed(4)).join(' / ')+'<br><b>Spread (max − min) '+(Math.max(...ends)-Math.min(...ends)).toFixed(4)+'</b><br>Long-run target '+fmt(a[1]))
  $('more').innerHTML='<svg viewBox="0 0 320 118" role="img" aria-label="Eigenvalue ratios from m 2 to 9"><path d="M12 47H308" stroke="#455" stroke-dasharray="3 3"/><text x="2" y="43" font-size="11">½</text>'+urns.map((v,i)=>'<rect x="'+(22+37*i)+'" y="'+(97-100*v[1])+'" width="21" height="'+100*v[1]+'" fill="'+(m==i+2?'#182941':i<4?'#48799e':'#ae5c45')+'"/><text x="'+(29+i*37)+'" y="113" font-size="12">'+(i+2)+'</text>').join('')+'</svg><div class="plot-label">Figure 2. Eigenvalue ratio by <i>m</i></div>'};refresh()
@@ -362,6 +385,10 @@ function six(){
  let h=range(34).map(i=>i==0?0:i==33?1:.5)
  for(let k=0;k<800;k++)h=h.map((x,i)=>i==0||i==33?x:G.a[i].reduce((s,j)=>s+h[j],0)/G.a[i].length)
  hit=i=>set('member',i);refresh=()=>{let m=val('method'),j=val('member'),check=$('check').checked,pr=m==2?y:m==1?h.map(s=>+(s>.5000000001)):embedding.map(v=>+(v[0]>0)),bad=range(34).filter(i=>i>0&&i<33&&pr[i]!=y[i])
+ const same=G.a[j].filter(v=>pr[v]===pr[j]).length,other=G.a[j].length-same
+ const delta=same-other
+ measure('Neighbors on same side / opposite side: '+same+' / '+other+
+  (j===0||j===33?' · Fixed leader':' · Cut change if moved: '+(delta>0?'+':'')+delta),'Propagated score: '+h[j].toFixed(6))
  const cuts=G.e.filter(([u,v])=>pr[u]!==pr[v]).length
  paint({...G,p:val('layout')?embedding:G.p},i=>pr[i]?orange:teal,-1,i=>check&&bad.includes(i)?'#542959':i==j?gold:null);out('Member '+j+' · '+(pr[j]?'Officer':'Instructor')+'<br>Eigenvector score '+fmt(embedding[j][0])+'<br>Propagated score '+fmt(h[j])+'<br>Cut edges <b>'+cuts+'</b><hr>'+(m==2?'Recorded labels · 17 per side':check?'<b>'+(32-bad.length)+'/32 correct</b> excluding leaders<br>Errors at '+bad.join(', '):'Check the box to evaluate.')+'<br>The selected member has a gold ring unless marked as misclassified.')}
  refresh()
@@ -390,6 +417,11 @@ function seven(){
  connectFigure()
  let cache={};refresh=()=>{let d=digits[val('digit')],k=val('k'),g=pixelGraph(d,k),bars=cache[d[0]]??=persistence(d),active=bars.filter(([b,t])=>b<=k&&k<t).length;
  paint({...g,faces:true,size:7,hide:true},i=>g.p[i][2]>.14?gold:teal);$('kVal').textContent=scaleName(k);$('k').setAttribute('aria-valuetext',scaleName(k)+' pixels');$('ink').innerHTML='<div class="row">'+ink(d)+'<span>'+g.p.length+' retained pixels<br>'+g.e.length+' edges · '+g.tri.length+' triangles</span></div>';out('<b>β₀ = '+groups(g,-1).sizes.length+' · β₁ = '+active+'</b><br>Connected components · independent loops')
+ const cycles=g.e.length-g.p.length+groups(g,-1).sizes.length
+ const births=bars.filter(([b])=>b===k).length,deaths=bars.filter(([,t])=>t===k).length
+ const survivors=bars.filter(([b,t])=>b<=1&&t>k).length
+ measure('Cycle rank '+cycles+' − boundary rank '+(cycles-active)+' = '+active+(active===1?' loop':' loops')+
+    ' · Bars starting / ending here: '+births+' / '+deaths+(k>0?' · Still present since radius 1: '+survivors:''))
  let H=40+bars.length*8,X=j=>10+Math.sqrt(scales[j])*72
  $('more').innerHTML='Figure 2. Loop lifetimes in pixels<svg role="img" aria-label="Persistence barcode of the selected digit" viewBox="0 0 320 '+H+'">'+bars.map(([b,t],i)=>'<path stroke="'+(b<=k&&k<t?'#204e74':'#afbcc6')+'" stroke-width="4" d="M'+X(b)+' '+(10+i*8)+'H'+(t==10?307:X(t))+'"/>'+(t==10?'<text x="303" y="'+(14+i*8)+'">›</text>':'')).join('')+'<path d="M'+X(k)+' 0V'+(H-25)+'" stroke="#ac4729" stroke-width="2"/>'+range(5).map(i=>'<text x="'+(6+72*i)+'" y="'+(H-5)+'" font-size="12">'+i+'</text>').join('')+'</svg>'+(bars.length?'The vertical line marks the selected distance.':'No positive-length loops in this range.')}
  refresh()
@@ -441,6 +473,9 @@ function eight(){
  let nn=ranked[i-trainN].slice(0,k),p=nn.filter(j=>digits[j][1]==8).length>k/2?8:0
  if(i==test){near=nn;pred=p}
  cm[digits[i][1]/8][p/8]++;if(p!=digits[i][1])bad.push(i-trainN)}
+ const eights=near.filter(i=>digits[i][1]===8).length
+ measure('Votes for 0 / 8: '+(k-eights)+' / '+eights+' · Nearest images in order: '+near.map(i=>digits[i][0]+' ('+digits[i][1]+')').join(', '),
+    'Actual '+digits[test][1]+' · Predicted '+pred+' · Correct '+(digits.length-trainN-bad.length)+'/'+(digits.length-trainN))
  let N=digits.length-trainN,xyz=z.map(a=>[a[0],-a[2],a[3]])
  function showGroup(ids){
   const container=$('overlap'),key=ids.join(',')
@@ -466,19 +501,58 @@ function init(){
   return
  }
  ;[null,one,two,three,four,five,six,seven,eight][chapter]()
- // Presets let readers reproduce individual examples without resetting the camera.
- for(const el of document.querySelectorAll('[data-preset]')){
-  el.addEventListener('click',()=>{
-   stopPlayback?.()
-   for(const [id,value] of new URLSearchParams(el.dataset.preset)){
-    const control=$(id)
-    if(control.type==='checkbox')control.checked=value==='1'
-    else control.value=value
-   }
-   refresh()
-  })
+ // An exploration reuses the chapter's actual controls, figure and calculations.
+ const strip=$('trial'), choices=$('trialChoices')
+ const parameters=button=>new URLSearchParams(button.dataset.preset)
+ const matches=button=>{
+  if(chapter===5&&seed!==Number(button.dataset.seed))return false
+  for(const [id,value] of parameters(button)){
+   const field=$(id)
+   if((field.type==='checkbox'?String(Number(field.checked)):field.value)!==value)return false
+  }
+  return true
  }
- window.addEventListener('pagehide',()=>{stopPlayback?.();closeViewer?.()})
+ const render=refresh
+ refresh=()=>{
+  render()
+  if(!strip.hidden){
+   for(const button of choices.querySelectorAll('button')){
+    button.setAttribute('aria-pressed',String(matches(button)))
+   }
+  }
+ }
+ function loadExample(button){
+  stopPlayback?.()
+  if(chapter===5&&button.dataset.seed)seed=Number(button.dataset.seed)
+  for(const [id,value] of parameters(button)){
+   const field=$(id)
+   if(field.type==='checkbox')field.checked=value==='1'
+   else field.value=value
+  }
+  refresh()
+ }
+ for(const row of document.querySelectorAll('.case-options'))row.hidden=false
+ document.addEventListener('click',event=>{
+  const button=event.target.closest('button[data-preset]')
+  if(!button)return
+  const exercise=button.closest('.investigation')
+  if(exercise){
+   const back=$('trialReturn')
+   back.href='#'+exercise.id
+   $('trialName').textContent=exercise.querySelector('h3').textContent
+   choices.replaceChildren(...Array.from(exercise.querySelectorAll('button[data-preset]'),el=>el.cloneNode(true)))
+   strip.hidden=false
+  }
+  loadExample(button)
+  if(exercise){
+   const selected=Array.from(choices.children).find(el=>el.getAttribute('aria-pressed')==='true')
+   if(location.hash!=='#figure')location.hash='figure'
+   $('figure').scrollIntoView({block:'start'})
+   selected?.focus({preventScroll:true})
+  }
+ })
+ $('trialReturn').addEventListener('click',()=>{strip.hidden=true})
+  window.addEventListener('pagehide',()=>{stopPlayback?.();closeViewer?.()})
  window.addEventListener('pageshow',e=>{if(e.persisted)refresh()})
 }
 init()

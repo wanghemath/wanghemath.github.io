@@ -7,9 +7,9 @@
 <meta name="author" content="He Wang">
 <meta name="description" content="Can a chain of commuting generators force its endpoints to commute? We answer this question for the standard generators of a right-angled Artin group and examine all 561 unordered pairs of distinct vertices in Zachary’s karate club graph. Exactly 78 pairs commute. Among the remaining 483 pairs, 265 have at least one common neighbor. One pair shares six neighbors, yet its two generators freely generate a subgroup of rank two.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 2 28H30L16 3 16 19 2 28 M16 19 30 28' fill='none' stroke='%23192e43' stroke-width='2'/%3E%3Ccircle cx='16' cy='19' r='4' fill='%23883625'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../styles.css?v=9a38455de9">
 <script defer src="../navigation.js"></script>
-<script defer src="../experiments.js"></script>
+<script defer src="../experiments.js?v=286f6cd728"></script>
 </head>
 <body data-page="chapter-2.html" data-chapter="2">
 <a class="skip" href="#main">Skip to text</a>
@@ -41,12 +41,13 @@
   <h1 id="chapter-title">Commuting Generators in a Social Network</h1>
   <p class="abstract"><i>Summary.</i> Can a chain of commuting generators force its endpoints to commute? We answer this question for the standard generators of a right-angled Artin group and examine all 561 unordered pairs of distinct vertices in Zachary’s karate club graph. Exactly 78 pairs commute. Among the remaining 483 pairs, 265 have at least one common neighbor. One pair shares six neighbors, yet its two generators freely generate a subgroup of rank two.</p>
   <nav aria-label="In this chapter" class="jump-links reading">
-   <a href="#figure">Interactive figure ↓</a><a href="#results">Results</a><a href="#references">References</a>
+   <a href="#figure">Interactive figure ↓</a><a href="#results">Results</a><a href="#explorations">Further explorations</a><a href="#references">References</a>
   </nav>
  </div>
  <section class="reading">
   <h2 class="section-title" id="introduction"><span>1.</span> Introduction</h2>
   <p>Suppose two operations can each exchange order with a third. Whether the first two operations can exchange order with each other depends on which relations the model imposes. A graph offers a precise way to encode these local rules and ask what follows from them.</p><p>We use the 34 members of Zachary’s karate club as labels for group generators <a class="cite" href="#ref-1" aria-label="Reference 1, Fig. 2" title="W. W. Zachary. An information flow model for conflict and fission in small groups">[1, Fig. 2]</a> <a class="cite" href="#ref-2" aria-label="Reference 2" title="NetworkX developers. Zachary’s karate club graph">[2]</a>. Each of the 78 unweighted edges supplies one commuting relation. We compare commutation with shortest-path distance to distinguish the algebraic consequences of a direct edge from those of a path.</p>
+  <p>Take three generators <i>A</i>, <i>B</i> and <i>C</i>, with <i>C</i> commuting with both others. In the word <i>ACB</i> we may slide <i>C</i> all the way to the left or right. Can such moves ever reverse the order of <i>A</i> and <i>B</i>? A short word gives a way to test a claim about an entire group.</p>
  </section>
  <section class="reading">
   <h2 class="section-title" id="methods"><span>2.</span> A group defined by the club graph</h2>
@@ -56,20 +57,31 @@
   <div class="theorem"><p><b>Two-generator case.</b> Two distinct standard generators commute exactly when their vertices are adjacent, and each nonadjacent pair generates a free group of rank two.</p></div>
   <div class="proof"><h3><i>Proof.</i> A retraction onto two generators</h3><p>For adjacent vertices the commuting relation holds by definition. Now let <i>u</i> and <i>v</i> be nonadjacent. Send their generators to the free generators <i>a</i> and <i>b</i> of a free group of rank two and send every other generator to the identity. Each defining relation involves at least one generator sent to the identity, so the assignment defines a homomorphism.</p><p>The map in the reverse direction sending <i>a</i> and <i>b</i> to the two chosen generators is a right inverse and therefore injective. Its image is the subgroup they generate. In the free group the commutator of <i>a</i> and <i>b</i> is a nonempty reduced word, so the two selected generators cannot commute.</p></div>
   <details ><summary>The second lower central quotient</summary><div class="textbody"><p>Duchamp and Krob related the lower central series to a partially commutative Lie algebra <a class="cite" href="#ref-5" aria-label="Reference 5" title="G. Duchamp and D. Krob. The lower central series of the free partially commutative group">[5]</a> and computed its ranks <a class="cite" href="#ref-6" aria-label="Reference 6" title="G. Duchamp and D. Krob. The free partially commutative Lie algebra: Bases and ranks">[6]</a>. The degree-two case also follows from Papadima and Suciu <a class="cite" href="#ref-3" aria-label="Reference 3, Thm. 3.4" title="S. Papadima and A. I. Suciu. Algebraic invariants for right-angled Artin groups">[3, Thm. 3.4]</a>. Each unordered pair supplies one basic commutator in the free group. Each graph edge kills one such basis element. The rank of the second lower central quotient is therefore φ₂ = 561 − 78 = 483.</p></div></details>
+  <div class="worked"><h3>What survives when letters are erased?</h3>
+   <p>Take <i>A</i> = <i>x</i><sub>2</sub>, <i>B</i> = <i>x</i><sub>33</sub> and <i>C</i> = <i>x</i><sub>8</sub>. The club graph has both edges through 8 and no edge between 2 and 33. Sliding <i>C</i> to the right gives <i>ACB</i> = <i>ABC</i>.</p>
+   <p>Now compare <i>ACB</i> with <i>BCA</i>. The retraction in the proof sends <i>C</i> to the identity, leaving <i>ab</i> and <i>ba</i>. These are different reduced words. Erasing letters gives a certificate of inequality even if we allow insertions and cancellations of inverse pairs. Equal images alone would leave the question open.</p>
+  </div>
  </section>
- <section id="figure" class="plate-section" aria-labelledby="exp-title">
+ <section id="figure" tabindex="-1" class="plate-section" aria-labelledby="exp-title">
   <h2 class="section-title" id="exp-title"><span>3.</span> Commutation in the club graph</h2>
   <noscript>Enable JavaScript to use this interactive figure. The results and table follow below.</noscript>
+  <div id="trial" class="trial" hidden>
+   <div class="trial-header"><b id="trialName"></b><a id="trialReturn" href="#explorations">Back to question ↓</a></div>
+   <div id="trialChoices" class="case-buttons"></div>
+   <output id="trialResult" aria-live="polite" aria-atomic="true"></output>
+  </div>
   <div class="lab">
    <div class="plate">
     <figure id="f0" aria-describedby="description"><div class="legend"><span><i style="background:#a56a09"></i>Generator A</span> <span><i style="background:#a5452e"></i>Generator B</span> <span><i style="background:#225480"></i>Other generators</span></div></figure>
     <p class="caption" id="description"><b>Figure 1.</b> Generators of the right-angled Artin group associated with the club graph. An edge records a commutation relation.</p>
+    <p class="guide"><i>Reading the figure.</i> Compare the common neighbors of two distinct generators, then count the ties within that list. Each such tie picks out two intermediate generators that commute with each other as well as with both endpoints.</p>
    </div>
    <section class="controls" aria-label="Experiment">
     <h3>Parameters</h3>
     <label class="choice"><span>Generator A</span><select id="a"><option value="0" selected>0</option><option value="1" >1</option><option value="2" >2</option><option value="3" >3</option><option value="4" >4</option><option value="5" >5</option><option value="6" >6</option><option value="7" >7</option><option value="8" >8</option><option value="9" >9</option><option value="10" >10</option><option value="11" >11</option><option value="12" >12</option><option value="13" >13</option><option value="14" >14</option><option value="15" >15</option><option value="16" >16</option><option value="17" >17</option><option value="18" >18</option><option value="19" >19</option><option value="20" >20</option><option value="21" >21</option><option value="22" >22</option><option value="23" >23</option><option value="24" >24</option><option value="25" >25</option><option value="26" >26</option><option value="27" >27</option><option value="28" >28</option><option value="29" >29</option><option value="30" >30</option><option value="31" >31</option><option value="32" >32</option><option value="33" >33</option></select></label><label class="choice"><span>Generator B</span><select id="b"><option value="0" >0</option><option value="1" selected>1</option><option value="2" >2</option><option value="3" >3</option><option value="4" >4</option><option value="5" >5</option><option value="6" >6</option><option value="7" >7</option><option value="8" >8</option><option value="9" >9</option><option value="10" >10</option><option value="11" >11</option><option value="12" >12</option><option value="13" >13</option><option value="14" >14</option><option value="15" >15</option><option value="16" >16</option><option value="17" >17</option><option value="18" >18</option><option value="19" >19</option><option value="20" >20</option><option value="21" >21</option><option value="22" >22</option><option value="23" >23</option><option value="24" >24</option><option value="25" >25</option><option value="26" >26</option><option value="27" >27</option><option value="28" >28</option><option value="29" >29</option><option value="30" >30</option><option value="31" >31</option><option value="32" >32</option><option value="33" >33</option></select></label><button onclick="set('a',0);set('b',1)">Linked pair</button><button onclick="set('a',0);set('b',33)">Unlinked pair</button><button type="button" data-preset="a=2&amp;b=33">Pair 2 and 33</button><p>Click a vertex to change B.</p>
     <h3 class="results-title">Results</h3>
     <output id="result" aria-live="polite"></output>
+    <div id="metric" class="metric"></div>
     <div id="more"></div>
    </section>
   </div>
@@ -77,11 +89,40 @@
  <section class="reading">
   <h2 id="results" class="section-title"><span>4.</span> Commutation and graph distance</h2>
   <p>We ran a breadth-first search from each vertex and counted each unordered pair once. Distance two accounts for 265 of the 483 noncommuting pairs, or 54.9%. Both generators in each such pair commute with the generator at an intermediate vertex.</p><table class="results-table"><caption><b>Table 1.</b> Unordered pairs of distinct generators by distance.</caption><thead><tr><th scope="col">Distance</th><th scope="col">Pairs</th><th scope="col">Commuting</th><th scope="col">Noncommuting</th></tr></thead><tbody><tr><th scope="row">1</th><td>78</td><td>78</td><td>0</td></tr><tr><th scope="row">2</th><td>265</td><td>0</td><td>265</td></tr><tr><th scope="row">3</th><td>137</td><td>0</td><td>137</td></tr><tr><th scope="row">4</th><td>73</td><td>0</td><td>73</td></tr><tr><th scope="row">5</th><td>8</td><td>0</td><td>8</td></tr></tbody></table><p>The pair 2 and 33 attains the largest number of common neighbors among nonedges. Its six common neighbors are 8, 9, 13, 27, 28, and 32. Selecting any one of these as an intermediate vertex gives two commuting pairs. Selecting the endpoints together gives a nontrivial commutator.</p>
+  <p>An edge can occur without any common neighbor. Member 11 has just one tie, to 0. Conversely, members 2 and 33 have six common neighbors, yet the only edge among those six runs between 8 and 32. The number of ways to walk two steps and the number of legal letter swaps answer different questions.</p>
  </section>
  <section class="reading">
   <h2 class="section-title" id="conclusion"><span>5.</span> Conclusion</h2>
   <p>The commutation relation on the named generators recovers the original edge set. The total number of commuting pairs consequently conveys only the edge count. This interpretation concerns the algebraic encoding of recorded ties and makes no claim about the order in which club members actually performed tasks.</p>
-  <details><summary><i>Further investigation.</i> Common neighbors</summary><div class="textbody"><p>Compare 0 with 1 and 33. Then try 1 and 33. Does having a common friend imply that two actions commute? The graph contains 561 distinct unordered pairs. How many commute?</p><p><a href="#figure">Return to the interactive figure</a></p></div></details>
+  <p>An experiment with longer words can begin by retaining only two letters that fail to commute. If the projected words differ, the original words differ. A second projection onto another pair can distinguish words that the first one sent to the same image.</p>
+  <details class="recap"><summary><i>Quick check.</i> Common neighbors</summary><div class="textbody"><p>Compare 0 with 1 and 33. Then try 1 and 33. Does having a common friend imply that two actions commute? The graph contains 561 distinct unordered pairs. How many commute?</p><p><i>Answer.</i> The pair 0 and 1 commutes. Pairs 0 and 33, and 1 and 33, share four and three neighbors respectively, but neither pair commutes. Exactly 78 of the 561 distinct unordered pairs commute.</p><p><a href="#figure">Return to the interactive figure</a></p></div></details>
+ </section>
+ <section class="reading explorations" aria-labelledby="explorations">
+  <h2 class="section-title" id="explorations"><span>6.</span> Further explorations</h2>
+  <section class="investigation" id="question-a" tabindex="-1" aria-labelledby="title-a">
+   <h3 id="title-a"><span>A.</span> Compare two sets of four common neighbors</h3>
+   <p>Select 0 and 33, then 7 and 13. Both pairs are at distance two, with four common neighbors. In which case can you place all four middle letters in any order without changing their product?</p>
+   <div class="case-options" hidden>
+    <span>Compare in Figure 1</span><div class="case-buttons"><button type="button" data-preset="a=0&amp;b=33">0 and 33</button><button type="button" data-preset="a=7&amp;b=13">7 and 13</button></div>
+   </div>
+   <details class="solution"><summary>Worked solution</summary>
+    <div class="textbody"><p>The common neighbors of 0 and 33 are 8, 13, 19 and 31. They share no edges among themselves. For instance, projecting onto 8 and 13 detects a swap that reverses their order.</p>
+   <p>The common neighbors of 7 and 13 are 0, 1, 2 and 3. All six possible ties occur. Adjacent swaps can therefore realize all 24 orders. The two endpoints still do not commute. The same four vertices form the overlap examined in <a href="chapter-3.html#question-b">Chapter 3</a>.</p></div>
+   </details>
+  </section>
+  <section class="investigation" id="question-b" tabindex="-1" aria-labelledby="title-b">
+   <h3 id="title-b"><span>B.</span> Sort four letters using only legal swaps</h3>
+   <p>Write <i>A</i>, <i>B</i>, <i>C</i>, <i>D</i> for the generators at 4, 5, 6, 10. Check the six pairs. Among the 24 words using each letter once, how many represent <i>ABCD</i>? How many distinct group elements occur?</p>
+   <div class="case-options" hidden>
+    <span>Compare in Figure 1</span><div class="case-buttons"><button type="button" data-preset="a=4&amp;b=5">A and B</button><button type="button" data-preset="a=6&amp;b=10">C and D</button><button type="button" data-preset="a=4&amp;b=6">A and C</button><button type="button" data-preset="a=4&amp;b=10">A and D</button><button type="button" data-preset="a=5&amp;b=6">B and C</button><button type="button" data-preset="a=5&amp;b=10">B and D</button></div>
+   </div>
+   <details class="solution"><summary>Worked solution</summary>
+    <div class="textbody"><p>Either of <i>A</i>, <i>B</i> can cross either of <i>C</i>, <i>D</i>. The order within each pair is fixed. For example, <i>CADB</i> = <i>ACDB</i> = <i>ACBD</i> = <i>ABCD</i>.</p>
+   <p>Choose two of the four positions for <i>A</i> followed by <i>B</i>. Put <i>C</i> followed by <i>D</i> in the remaining positions. These six interleavings all sort to <i>ABCD</i>. Projections onto the two noncommuting pairs distinguish the two choices of order for each pair, giving 2 × 2 = 4 distinct elements.</p>
+   <p>Insert <i>x</i><sub>0</sub> once. It commutes with all four generators and can occupy any of five slots. Each class now has 30 words, and erasing the new letter still distinguishes the four classes.</p></div>
+   </details>
+  </section>
+  <nav class="explore-links" aria-label="More explorations"><a href="#figure">↑ Interactive figure</a><a href="index.html#explorations">Explore all eight chapters →</a></nav>
  </section>
  <section class="reading">
   <h2 class="refs-title" id="references">References</h2>
