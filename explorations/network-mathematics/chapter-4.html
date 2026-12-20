@@ -42,7 +42,7 @@
   <p class="abstract"><i>Summary.</i> Can degree identify the member whose removal disconnects a social network? We test every single-vertex deletion in the unweighted karate club graph and relate the resulting component counts to first resonance in its right-angled Artin group. Removing member 0 leaves three components, with 167 of the 528 surviving pairs disconnected. Removing member 33, who has the highest degree, leaves the graph connected. The corresponding generic resonance depths are two and zero.</p>
   <nav aria-label="In this chapter" class="chapter-route reading">
    <div class="chapter-parts"><a href="#mathematical-background">Mathematical Background</a><a href="#original-explorations">Original Explorations</a><a href="#further-research">Further Research</a></div>
-   <div class="chapter-tools"><a href="#figure">Interactive figure</a><a href="#results">Results</a><a href="#explorations">Worked questions</a><a href="#references">References</a></div>
+   <div class="chapter-tools"><a href="#figure">Interactive figure</a><a href="#results">Results</a><a href="#explorations">Worked questions</a><a href="#research-result">Research note</a><a href="#references">References</a></div>
   </nav>
  </div>
  <section class="reading">
@@ -138,14 +138,34 @@
    <p>Deleting 0 and 11 leaves components of 27 and five. The coordinate <i>b</i>₀ is still forced to vanish. Member 11 has only neighbor 0, so its sole equation reduces to 0 = 0. The extra free coordinate <i>b</i>₁₁ gives depth 2 + 1 − 1 = 2. The two examples have the same component count but different values of <i>u</i>.</p></div>
    </details>
   </section>
-  <nav class="explore-links" aria-label="More explorations"><a href="#figure">↑ Interactive figure</a><a href="#further-research">Further Research ↓</a></nav>
+  <nav class="explore-links" aria-label="More explorations"><a href="#figure">↑ Interactive figure</a><a href="#research-result">Research note ↓</a></nav>
+ </section>
+ <section class="reading" aria-labelledby="research-result">
+  <h3 class="topic" id="research-result">Repairs that no weighted average selects</h3>
+  <p class="scope"><i>Research note 4.</i> One-tie repairs can give arbitrarily many efficient trade-offs between average and worst damage. In the club, five different repairs realize the same compromise missed by every weighted sum.</p>
+  <p class="scope"><i>Prior work and scope.</i> Barbosa, Agra and de Sousa optimize upgrade cost and worst-case pair connectivity <a class="cite" href="#ref-11" aria-label="Reference 11" title="F. Barbosa, A. Agra and A. de Sousa. The minimum cost network upgrade problem with maximum robustness to multiple node failures">[11]</a>. Weighted sums can miss efficient points on nonconvex frontiers <a class="cite" href="#ref-12" aria-label="Reference 12" title="R. T. Marler and J. S. Arora. The weighted sum method for multi-objective optimization: new insights">[12]</a>. Here every repair costs one tie. We derive the entire frontier for a family of graphs using average and worst losses under the same second failure. <a href="references.html#chapter-4">Search scope</a>. Priority remains unverified.</p>
+  <p>After the first departure let the components be A of size a, B of size b and an isolate. A consists of a core that remains connected after any one deletion, plus pₓ leaves attached to each core vertex x. Assume the core has at least three vertices, at least one pₓ is zero, M = max pₓ ≥ 1, b ≥ 2M + 1 and a ≥ b + 2. Let B remain connected after every single deletion.</p>
+  <p>Add one tie across components. For each possible second departure count disconnected unordered pairs among the remaining a + b vertices. A tie disappears with either endpoint. Let W be the largest loss and S their sum. Dividing S by a + b + 1 gives the average. A repair is <i>efficient</i> if none improves one measure without worsening the other.</p>
+  <div class="theorem"><p><b>Proposition 4.</b> The efficient score pairs (W, S) are exactly those obtained by joining a core vertex of load s = pₓ to any vertex of B. Put L = ab + a − 1, D(s) = s(a − 1) − s(s + 1)/2 and let K be the sum for a zero-load endpoint. Then W = L + D(s) and S = K − bs. No intermediate load 0 &lt; s &lt; M minimizes a nonzero nonnegative weighted sum of W and S.</p></div>
+  <div class="proof"><h3><i>Proof.</i> Accounting for the failed endpoint</h3>
+   <p>Before repair, deleting an A vertex with t leaves (take t = 0 for a leaf itself) costs L + D(t). Indeed the base components have sizes a − 1, b, 1, and separating t singletons from the first part adds t(a − 1 − t) + t(t − 1)/2. Deleting in B costs ab + b − 1 and deleting the isolate costs ab.</p>
+   <p>Join x to y in B. If x leaves we pay L + D(s). For every other loss in A the repair saves b(a − 1 − t) pairs. This is at least D(t) since a − 1 − t ≥ (a − 1)/2 and b ≥ 2t. All other failures already cost at most L. This proves the formula for W.</p>
+   <p>For S, sum the potential savings b(a − 1 − t) over A, omitting the failed endpoint x. Relative to a zero-load choice the omitted saving decreases by bs. The savings for departures in B and at the isolate are independent of x and y. Thus S decreases by bs.</p>
+   <p>If the A endpoint is a leaf of u, moving the endpoint from u to that leaf loses b(a − 1) in savings on the leaf’s deletion and gains b on deletion of u. Its sum is K + b(a − 2 − pᵤ) &gt; K. Its worst loss is at least L + D(pᵤ) − b ≥ L, using D(1) = a − 2 ≥ b.</p>
+   <p>A tie to the isolate also has W ≥ L. Delete a core vertex of load M. The saving is at most max(a − 1 − M, b), bounded by D(M). Such a tie saves at most a(a + b − 1) in total, since either endpoint failure cancels it. Write P = ∑ pₓ ≤ a − 3. A zero-load A–B tie saves b[(a − 1)² − P] + ab ≥ b(a − 1)(a − 2) + ab just from A failures and isolate failure. This is larger since b(a − 2) &gt; a. Thus the zero-load option dominates both alternatives.</p>
+   <p>Finally D increases strictly on the available loads and is strictly concave. Hence all displayed pairs are efficient. Every intermediate point lies strictly above the segment joining the extremes at the same S. With positive weight on W at least one endpoint beats it. With weight only on S the largest load wins.</p>
+  </div>
+  <p>Take clique cores with one vertex of each load 0 through M, adding zero-load vertices if needed, and a clique B of size 2M + 1. This gives M − 1 such intermediate scores for every M ≥ 2.</p>
+  <p><b>All 167 club repairs.</b> After deleting 0, the sizes are 27, 5 and 1. The leaves 17 and 21 attach to 1 and leaf 12 to 3. Deleting each vertex in turn verifies the connectivity conditions on the 24-vertex core and on B = {4, 5, 6, 10, 16}. The isolate is 11.</p>
+  <p>For loads 0, 1 and 2 the score pairs are respectively (161, 1319), (186, 1314) and (210, 1309), attained by 110, 5 and 5 repairs. For example, the five ties from 3 to B have worst loss 186. At the same sum 1314 the midpoint of the two extreme scores has worst coordinate 185.5. The midpoint is used only to compare the three scores.</p>
+  <nav class="explore-links" aria-label="Research note links"><a href="references.html#verification">Reproduce the calculations</a><a href="index.html#research-results">All eight results</a><a href="#further-research">Further Research ↓</a></nav>
  </section>
  </section>
  <section class="reading research" aria-labelledby="further-research">
   <h2 class="section-title" id="further-research"><span>4.</span> Further Research</h2>
-  <h3 class="research-question">Which repair holds up best if a second member leaves?</h3>
-  <p><i>Proposed study.</i> After removing 0, consider every possible new tie between different components. For each repair, remove each of the 33 survivors in turn. Restore that member and all incident ties before trying the next deletion. If a repair endpoint leaves, its new tie disappears too.</p>
-  <p>For each repair, record the largest number of disconnected pairs among the 32 remaining members. Compare the repairs that minimize this worst loss with those that immediately reconnect 135 pairs in <a href="#question-a">question A</a>. The immediate gain depends only on the two component sizes. A second deletion can also expose differences between endpoints in the same component.</p>
+  <h3 class="research-question">How does the frontier change with two new ties?</h3>
+  <p><i>Proposed study.</i> Choose two distinct ties across the original components after 0 leaves. Enumerate the 13,861 unordered pairs of repairs, allowing a shared endpoint. Recompute W and S after every possible second departure, deleting both new ties if their common endpoint goes.</p>
+  <p>Compare the efficient scores with those obtainable when both ties must have distinct endpoints. Does an efficient compromise still evade every weighted sum?</p>
   <nav class="explore-links" aria-label="Related sections"><a href="#original-explorations">↑ Original Explorations</a><a href="index.html#explorations">Explore all eight chapters →</a></nav>
  </section>
  <section class="reading">
@@ -162,6 +182,8 @@
    <li id="ref-8">D. Krackhardt. <a href="https://www.heinz.cmu.edu/faculty-research/profiles/krackhardt-davidm/_files/1994-graph-theoretical-dimensions-of-informal-organizations.pdf#page=8">Graph theoretical dimensions of informal organizations</a>. In K. M. Carley and M. J. Prietula, eds., <em>Computational Organizational Theory</em>. Lawrence Erlbaum Associates (1994), 89–111. See “Connectedness,” p. 96.</li>
    <li id="ref-9">D. R. White and F. Harary. <a href="https://doi.org/10.1111/0081-1750.00098">The cohesiveness of blocks in social networks: Node connectivity and conditional density</a>. <em>Sociological Methodology</em> <b>31</b> (2001), 305–359. <a href="https://escholarship.org/content/qt8585j6z4/qt8585j6z4.pdf#page=40">Section IV, pp. 343–345 and Table 4</a>.</li>
    <li id="ref-10">K. J. Sharkey. <a href="https://doi.org/10.1103/PhysRevE.99.012315">Localization of eigenvector centrality in networks with a cut vertex</a>. <em>Physical Review E</em> <b>99</b> (2019), 012315. <a href="https://arxiv.org/pdf/1809.00810#page=4">Section III, the single club network</a>.</li>
+   <li id="ref-11">F. Barbosa, A. Agra and A. de Sousa. <a href="https://doi.org/10.1016/j.cor.2021.105453">The minimum cost network upgrade problem with maximum robustness to multiple node failures</a>. <em>Computers &amp; Operations Research</em> <b>136</b> (2021), 105453.</li>
+   <li id="ref-12">R. T. Marler and J. S. Arora. <a href="https://doi.org/10.1007/s00158-009-0460-7">The weighted sum method for multi-objective optimization: new insights</a>. <em>Structural and Multidisciplinary Optimization</em> <b>41</b> (2010), 853–862.</li>
   </ol>
   <nav class="jump-links" aria-label="Chapter navigation links"><a href="#top">Back to title ↑</a><a href="#figure">Interactive figure</a><a href="index.html">All eight chapters</a></nav>
  </section>

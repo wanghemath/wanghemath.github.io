@@ -43,7 +43,7 @@
   <p class="pubdate">Published <time datetime="2026-12-19">December 19, 2026</time></p>
  </div>
  <p class="abstract"><i>Abstract.</i> How much of a network’s history can we recover from its structure? We count faces as a network grows, use group cohomology to compare neighborhoods, and examine how a social club split in two. We then turn handwritten digits into graphs and ask whether counting loops helps distinguish zeros from eights. Each of the eight chapters includes an interactive figure and a numerical example.</p>
- <nav class="overview-nav" aria-label="Article sections"><a href="#toc-title">Chapters</a><a href="#explorations">Guide to the chapters</a><a href="references.html">Data and methods</a></nav>
+ <nav class="overview-nav" aria-label="Article sections"><a href="#toc-title">Chapters</a><a href="#explorations">Guide to the chapters</a><a href="#research-results">Research notes</a><a href="references.html">Data and methods</a></nav>
  <div class="frontgrid">
   <section class="contents" aria-labelledby="toc-title">
    <h2 id="toc-title">Chapters</h2>
@@ -71,18 +71,18 @@
  </div>
  <section class="chapter-guide" aria-labelledby="explorations">
   <h2 id="explorations">Guide to the chapters</h2>
-  <p><i>Mathematical Background</i> identifies established results and their sources. In <i>Original Explorations</i>, each chapter distinguishes prior work from its own calculations and interactive examples. “Original” describes the presentation and comparisons. The <a href="references.html#literature-review">literature review</a> documents earlier results and the limits of any claim to priority. <i>Further Research</i> proposes a study for each chapter.</p>
+  <p><i>Mathematical Background</i> identifies established results and their sources. In <i>Original Explorations</i>, each chapter distinguishes prior work from its own calculations and interactive examples. The <a href="#research-results">eight research notes</a> give precise statements and proofs. The <a href="references.html#literature-review">literature review</a> documents earlier results and the limits of any claim to priority. <i>Further Research</i> proposes a study for each chapter.</p>
   <div class="guide-head" aria-hidden="true"><span>Mathematical Background</span><span>Original Explorations</span><span>Further Research</span></div>
   <ol>
    <li>
     <div><span class="guide-num">1</span><a href="chapter-1.html#mathematical-background"><span class="guide-label">Mathematical Background</span> Clique attachment and face counts</a></div>
     <a href="chapter-1.html#original-explorations"><span class="guide-label">Original Explorations</span> Can we recover how the network grew?</a>
-    <a href="chapter-1.html#further-research"><span class="guide-label">Further Research</span> How much can vulnerability vary at fixed attachment sizes?</a>
+    <a href="chapter-1.html#further-research"><span class="guide-label">Further Research</span> How likely is a near-extremal loss?</a>
    </li>
    <li>
     <div><span class="guide-num">2</span><a href="chapter-2.html#mathematical-background"><span class="guide-label">Mathematical Background</span> Commutation and retractions</a></div>
     <a href="chapter-2.html#original-explorations"><span class="guide-label">Original Explorations</span> When do different words represent the same group element?</a>
-    <a href="chapter-2.html#further-research"><span class="guide-label">Further Research</span> How many distinct elements arise from four letters?</a>
+    <a href="chapter-2.html#further-research"><span class="guide-label">Further Research</span> When do the number of classes and the collision probability determine the graph?</a>
    </li>
    <li>
     <div><span class="guide-num">3</span><a href="chapter-3.html#mathematical-background"><span class="guide-label">Mathematical Background</span> Cliques and group Betti numbers</a></div>
@@ -92,7 +92,7 @@
    <li>
     <div><span class="guide-num">4</span><a href="chapter-4.html#mathematical-background"><span class="guide-label">Mathematical Background</span> Resonance and connectivity</a></div>
     <a href="chapter-4.html#original-explorations"><span class="guide-label">Original Explorations</span> Which single new tie would restore the most connections?</a>
-    <a href="chapter-4.html#further-research"><span class="guide-label">Further Research</span> Which repair best withstands a second departure?</a>
+    <a href="chapter-4.html#further-research"><span class="guide-label">Further Research</span> How does the frontier change with two new ties?</a>
    </li>
    <li>
     <div><span class="guide-num">5</span><a href="chapter-5.html#mathematical-background"><span class="guide-label">Mathematical Background</span> Urn models and fluctuation scales</a></div>
@@ -102,12 +102,12 @@
    <li>
     <div><span class="guide-num">6</span><a href="chapter-6.html#mathematical-background"><span class="guide-label">Mathematical Background</span> Spectral and harmonic partitions</a></div>
     <a href="chapter-6.html#original-explorations"><span class="guide-label">Original Explorations</span> Can a better prediction cut more ties?</a>
-    <a href="chapter-6.html#further-research"><span class="guide-label">Further Research</span> How much does the choice of labeled members matter?</a>
+    <a href="chapter-6.html#further-research"><span class="guide-label">Further Research</span> Does a small test survive changes in tie strength?</a>
    </li>
    <li>
     <div><span class="guide-num">7</span><a href="chapter-7.html#mathematical-background"><span class="guide-label">Mathematical Background</span> Loop counts and persistence</a></div>
     <a href="chapter-7.html#original-explorations"><span class="guide-label">Original Explorations</span> Can identical loop counts hide different lifetimes?</a>
-    <a href="chapter-7.html#further-research"><span class="guide-label">Further Research</span> Does changing the ink cutoff change which loops survive?</a>
+    <a href="chapter-7.html#further-research"><span class="guide-label">Further Research</span> Can a similar background test predict survival to √5?</a>
    </li>
    <li>
     <div><span class="guide-num">8</span><a href="chapter-8.html#mathematical-background"><span class="guide-label">Mathematical Background</span> Loop features and nearest neighbors</a></div>
@@ -115,6 +115,19 @@
     <a href="chapter-8.html#further-research"><span class="guide-label">Further Research</span> Does a third radius help classify unfamiliar handwriting?</a>
    </li>
   </ol>
+ </section>
+ <section class="chapter-guide" aria-labelledby="research-results">
+  <h2 id="research-results">Eight research notes</h2>
+  <p>Each note follows the worked questions in its chapter. The proofs establish mathematical claims under stated assumptions. The <a href="references.html#literature-review">literature review</a> identifies prior work and explains what remains uncertain about novelty.</p>
+  <p><a href="chapter-1.html#research-result"><b>1. How much damage can one deletion do?</b></a><br>The sequence of attachment sizes determines which component sizes are possible after a deletion. For the saved sequence the least and greatest worst losses are 23 and 254 pairs.</p>
+  <p><a href="chapter-2.html#research-result"><b>2. A sharp bound for collisions between words</b></a><br>A sum over small subgraphs bounds the chance that two random orders agree in the group. A family of trees makes the error bound sharp.</p>
+  <p><a href="chapter-3.html#research-result"><b>3. Reconstructing a neighborhood from two counts per size</b></a><br>When each neighbor lacks at most two ties, clique counts and counts of sets missing one tie determine all induced subgraph counts through the same size.</p>
+  <p><a href="chapter-4.html#research-result"><b>4. Repairs that no weighted average selects</b></a><br>One-tie repairs can give arbitrarily many efficient trade-offs between average and worst damage. In the club, five different repairs realize the same compromise missed by every weighted sum.</p>
+  <p><a href="chapter-5.html#research-result"><b>5. Counting eigenvalues above half the leading one</b></a><br>An explicit bound holds for every matrix size. The third eigenvalue first exceeds half the leading eigenvalue at size 12.</p>
+  <p><a href="chapter-6.html#research-result"><b>6. Four members certify the entire split</b></a><br>For a split with k crossing edges, 2k labels always suffice to test a harmonic prediction and can be necessary. In the club, four members suffice.</p>
+  <p><a href="chapter-7.html#research-result"><b>7. Which gaps carry a loop to radius two?</b></a><br>The ranks from radius 1 to √2 and 2 can be read directly from the background pixels. At 2, exactly the bounded gaps containing a horizontal or vertical pair contribute.</p>
+  <p><a href="chapter-8.html#research-result"><b>8. What every local window and the whole Betti curve can miss</b></a><br>Connected images can agree on every pattern count at any fixed window size and on the entire first Betti curve, yet differ arbitrarily in the number of surviving loops.</p>
+  <p><a href="references.html#verification">Reproduce the calculations →</a></p>
  </section>
 </article>
 </main>

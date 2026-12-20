@@ -42,7 +42,7 @@
   <p class="abstract"><i>Summary.</i> How much of a growing simplicial complex can we recover from its attachment history? We apply a clique-counting recurrence to recover every face count from the attachment sizes alone. Two simulated complexes on 25 vertices each have 40 edges. One contains 16 triangles, while the other contains 17 triangles and a tetrahedron. One attachment to a three-vertex clique accounts for the extra triangle and the tetrahedron.</p>
   <nav aria-label="In this chapter" class="chapter-route reading">
    <div class="chapter-parts"><a href="#mathematical-background">Mathematical Background</a><a href="#original-explorations">Original Explorations</a><a href="#further-research">Further Research</a></div>
-   <div class="chapter-tools"><a href="#figure">Interactive figure</a><a href="#results">Results</a><a href="#explorations">Worked questions</a><a href="#references">References</a></div>
+   <div class="chapter-tools"><a href="#figure">Interactive figure</a><a href="#results">Results</a><a href="#explorations">Worked questions</a><a href="#research-result">Research note</a><a href="#references">References</a></div>
   </nav>
  </div>
  <section class="reading">
@@ -139,14 +139,36 @@
    <p>In the saved history, vertex 8 chooses the edge joining 0 and 1 and adds two edges. Restarting repeats the same draw. The mean describes fresh draws from the frozen state. <a href="chapter-5.html#methods">Chapter 5</a> turns this calculation into a matrix rule.</p></div>
    </details>
   </section>
-  <nav class="explore-links" aria-label="More explorations"><a href="#figure">↑ Interactive figure</a><a href="#further-research">Further Research ↓</a></nav>
+  <nav class="explore-links" aria-label="More explorations"><a href="#figure">↑ Interactive figure</a><a href="#research-result">Research note ↓</a></nav>
+ </section>
+ <section class="reading" aria-labelledby="research-result">
+  <h3 class="topic" id="research-result">How much damage can one deletion do?</h3>
+  <p class="scope"><i>Research note 1.</i> The sequence of attachment sizes determines which component sizes are possible after a deletion. For the saved sequence the least and greatest worst losses are 23 and 254 pairs.</p>
+  <p class="scope"><i>Prior work and scope.</i> Clique counts and connectivity are related through the chordal graph <i>b</i>-vector <a class="cite" href="#ref-7" aria-label="Reference 7, Thm. 1.1" title="L. P. Montejano and L. Núñez-Betancourt. b-vectors of chordal graphs">[7, Thm. 1.1]</a>. The question here retains the chronological order of the clique sizes and asks for the full list of attainable component sizes. The letter <i>b</i> in that source denotes a transform of the clique vector. <a href="references.html#chapter-1">Search scope</a>. Priority remains unverified.</p>
+  <p>Start with the founder. Write r₁,…,rₙ for the successive attachment sizes in any feasible history. Partition the <i>positions</i> into nonempty subsequences, reading each in time order. Call a subsequence admissible if it starts with 1 and each later entry is at most one plus the largest earlier entry in that subsequence.</p>
+  <div class="theorem"><p><b>Proposition 1.</b> Across all histories with this fixed sequence and all single deletions, the possible multisets of surviving component sizes are exactly the multisets of lengths of admissible subsequences in such partitions. Deleting the founder alone realizes every possibility.</p></div>
+  <div class="proof"><h3><i>Proof.</i> Following a component through time</h3>
+   <p>First delete the founder. A newcomer’s surviving older neighbors form a clique, so they lie in a single component. A new component starts exactly when the only older neighbor is the founder. Previously distinct components can never merge.</p>
+   <p>For each component, look at the graph it forms together with the founder. Its clique number is one plus the largest attachment size assigned to it. An arrival of size r makes an (r + 1)-clique, and the latest member of any nonsingleton clique bounds its size. Thus each component gives an admissible subsequence.</p>
+   <p>Conversely, start each new subsequence by attaching to the founder. For any later size r ≥ 2 choose r vertices of a largest clique in that component together with the founder. At least one survives. For a later 1 choose a surviving vertex in the component. This constructs the specified history.</p>
+   <p>Finally suppose the deleted vertex arrived at step t ≥ 1. The t older vertices are connected. Assign the first t entries, <i>including</i> rₜ, to one subsequence. Its length counts the t survivors, and adjoining the deleted vertex gives the entire graph built through step t. This prefix is admissible by the same clique-number argument. Subsequent arrivals follow the preceding component rule, with the deleted vertex playing the founder’s role.</p>
+  </div>
+  <p><b>Sharp extremes for the three-friend run.</b> After a deletion, components of sizes nⱼ separate (24² − ∑ nⱼ²)/2 pairs. For each history take the <i>worst</i> deletion. We can minimize or maximize that number over histories. The two answers are 23 and 254.</p>
+  <div class="proof"><h3><i>Proof.</i> Two extremal histories</h3>
+   <p>There are nine entries equal to 1. The prefix 1, 2, 2, 3 must stay together. Thus there are at most nine parts and one has size at least four. To minimize the sum of squares under these constraints, reserve four vertices for that part and distribute the remaining twenty among eight others. Moving one unit from a larger part to a smaller one decreases the sum of squares whenever the difference exceeds one and the reserved four stay intact. This gives 4, 3, 3, 3, 3, 2, 2, 2, 2 and a loss of 254.</p>
+   <p>The following groups of arrival indices attain it. The first group is (1, 2, 3, 4). The next four are (5, 8, 10), (6, 11, 12), (7, 13, 14) and (9, 16, 17). The remaining groups are (15, 18), (19, 20), (21, 23) and (22, 24).</p>
+   <p>For the lower extreme, the second singleton attachment creates a cut at its parent that later cliques cannot bridge. Every nontrivial separation costs at least 1 × 23 pairs. To attain that bound, keep the initial edge as a core. Attach every clique of size at least two inside the core, enlarging it. The first size 2 makes a triangle, which is available for the only size 3. Deleting any single core vertex leaves the remaining core connected by induction.</p>
+   <p>Use each later singleton as a leaf on a different current core vertex. At its eight attachment times the core has 5, 5, 5, 6, 11, 14, 15 and 15 vertices respectively, so this is possible. At most one leaf is isolated by any deletion.</p>
+  </div>
+  <p><b>Enumerating the gaps.</b> Start with the empty list of pairs (length, largest entry). For each arrival either open a new part if the entry is 1 or update any admissible part. Sort the list and discard duplicates after every step. Future choices depend only on these pairs. At the end, dropping the maxima gives 1,073 distinct size profiles and 154 distinct single-deletion losses. These count possibilities without weighting their probabilities.</p>
+  <nav class="explore-links" aria-label="Research note links"><a href="references.html#verification">Reproduce the calculations</a><a href="index.html#research-results">All eight results</a><a href="#further-research">Further Research ↓</a></nav>
  </section>
  </section>
  <section class="reading research" aria-labelledby="further-research">
   <h2 class="section-title" id="further-research"><span>4.</span> Further Research</h2>
-  <h3 class="research-question">How much can connectivity vary with the same attachment sizes?</h3>
-  <p><i>Proposed study.</i> Take the 24 attachment sizes from the three-friend run in Table 1. Replay them in order, choosing uniformly at each step among the cliques of the required size. The recurrence in §2 guarantees the same face counts after each step, so a size that occurred in the saved run will still be available.</p>
-  <p>At 25 vertices, count the cut vertices in each replay. For each possible deletion, count the pairs it separates, as in <a href="chapter-4.html#results">Chapter 4</a>. Compare the largest loss across replays. Two histories with different losses would show exactly what the face counts fail to predict about vulnerability.</p>
+  <h3 class="research-question">How likely is a near-extremal loss?</h3>
+  <p><i>Proposed study.</i> Replay the 24 attachment sizes in order. At each step choose uniformly among the cliques of the required size. The recurrence in §2 ensures that the number of eligible cliques depends only on the prefix. Estimate the probability that some deletion separates at least 200 pairs.</p>
+  <p>Can the enumeration be weighted to recover this probability exactly? A count of reachable profiles ignores both the number of histories leading to each profile and the dependence among different deletions in one history.</p>
   <nav class="explore-links" aria-label="Related sections"><a href="#original-explorations">↑ Original Explorations</a><a href="index.html#explorations">Explore all eight chapters →</a></nav>
  </section>
  <section class="reading">
@@ -159,6 +181,7 @@
    <li id="ref-4">J. M. Klusowski and Y. Wu. <a href="https://doi.org/10.3150/19-BEJ1147">Estimating the number of connected components in a graph via subgraph sampling</a>. <em>Bernoulli</em> <b>26</b> (2020), 1635–1664. <a href="https://klusowski.princeton.edu/sites/g/files/toruqf5901/files/documents/klusowski2020estimating.pdf#page=12">Section 4.1, Lemmas 1–2, Eq. (8)</a>.</li>
    <li id="ref-5">G. Kirchhoff. <a href="https://doi.org/10.1002/andp.18471481202">Ueber die Auflösung der Gleichungen, auf welche man bei der Untersuchung der linearen Vertheilung galvanischer Ströme geführt wird</a>. <em>Annalen der Physik</em> <b>148</b> (1847), 497–508. <a href="https://sites.math.rutgers.edu/~zeilberg/akherim/kirchoff1847.pdf">Original text, pp. 497–499</a>.</li>
    <li id="ref-6">E. W. McMahon, B. A. Shimkus and J. A. Wolfson. <a href="https://doi.org/10.1016/S0012-365X(02)00500-9">Chordal graphs and the characteristic polynomial</a>. <em>Discrete Mathematics</em> <b>262</b> (2003), 211–219. <a href="https://sites.lafayette.edu/mcmahone/files/2011/06/09ChordalCharPoly.pdf#page=7">Page 217, examples 1 and 4</a>.</li>
+   <li id="ref-7">L. P. Montejano and L. Núñez-Betancourt. <a href="https://doi.org/10.1216/jca.2020.12.539">b-vectors of chordal graphs</a>. <em>Journal of Commutative Algebra</em> <b>12</b> (2020), 539–557. <a href="https://arxiv.org/pdf/1709.00474#page=2">Theorem 1.1</a>.</li>
   </ol>
   <nav class="jump-links" aria-label="Chapter navigation links"><a href="#top">Back to title ↑</a><a href="#figure">Interactive figure</a><a href="index.html">All eight chapters</a></nav>
  </section>
