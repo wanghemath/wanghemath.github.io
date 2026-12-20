@@ -601,13 +601,7 @@ a.cite:hover,.bibliography a:hover{color:var(--accent);text-decoration-color:cur
 .overview-nav,.explore-links{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:4px 25px;font-size:17px}
 .overview-nav{margin:-10px auto 24px}
 .overview-nav a,.explore-links a,.trial-header a,.guide a{text-decoration-color:#9eafbd}
-.exploration-index{padding-top:26px;margin:30px 0 35px;border-top:1px solid var(--line)}
-.exploration-index p{max-width:790px;line-height:1.45;margin:11px 0 19px;text-wrap:pretty}
-.exploration-index ol{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);grid-auto-flow:column;column-gap:5.4vw;list-style:none;padding:0;margin:0}
-.exploration-index li{border-top:1px solid var(--pale)}
-.exploration-index a{display:grid;grid-template-columns:30px 1fr;align-items:baseline;gap:3px;padding:12px 0;font-size:19px;line-height:1.28;text-decoration:none;text-wrap:pretty}
-.exploration-index a:hover,.exploration-index a:focus-visible{text-decoration:underline}
-.exploration-index a span:first-child,.investigation h3 span{color:var(--accent);font-variant-numeric:lining-nums}
+.investigation h3 span{color:var(--accent);font-variant-numeric:lining-nums}
 .guide{color:var(--sub);font-size:17px;line-height:1.42;text-wrap:pretty;margin:11px 0 0}
 .guide i{color:var(--accent);margin-right:3px}
 .worked{margin:24px auto 18px;padding-left:20px;border-left:2px solid #acbccc}
@@ -618,11 +612,10 @@ a.cite:hover,.bibliography a:hover{color:var(--accent);text-decoration-color:cur
 .metric{font-size:14px;color:var(--link);margin-top:10px;border-top:1px solid var(--pale);padding-top:9px;font-variant-numeric:lining-nums tabular-nums;text-wrap:pretty}
 .metric:empty{display:none}
 .explorations{border-top:1px solid var(--line);margin-top:14px}
-.manuscript .explorations h2{margin:22px 0 19px}
 .investigation{margin:0 0 25px;scroll-margin-top:12px}
 .investigation h3 span{padding-right:.25em}
 .investigation p{margin:9px 0 11px}
-.investigation:target h3,.explorations h2:target{color:var(--accent)}
+.investigation:target h3,.explorations .group-title:target{color:var(--accent)}
 .case-options{margin:14px 0 16px}
 .case-options>span{display:block;color:var(--sub);font:600 16px/1.25 var(--book);letter-spacing:.065em;font-variant-caps:all-small-caps;margin-bottom:7px}
 .case-buttons{display:flex;flex-wrap:wrap;gap:7px}
@@ -639,9 +632,6 @@ a.cite:hover,.bibliography a:hover{color:var(--accent);text-decoration-color:cur
 .trial .case-buttons button:not([aria-pressed=true]){background:var(--paper)}
 .trial output{display:block;margin-top:9px;color:var(--ink);font:500 14px/1.5 var(--sans);font-variant-numeric:tabular-nums}
 @media(max-width:760px){
- .exploration-index ol{display:block}
- .exploration-index a{font-size:18px;grid-template-columns:25px 1fr}
- .exploration-index p{font-size:18px}
  .worked{padding-left:13px}
  .worked h3,.investigation h3{font-size:20px}
  .manuscript .reading p.derivation{font-size:18px}
@@ -658,11 +648,69 @@ a.cite:hover,.bibliography a:hover{color:var(--accent);text-decoration-color:cur
 }
 @media print{
  .overview-nav,.case-options,.trial,.explore-links{display:none!important}
- .exploration-index ol{display:block}
- .exploration-index a,.guide,.exploration-index p,.metric{font-size:10pt}
+ .guide,.metric{font-size:10pt}
  .investigation h3,.worked h3{font-size:13pt}
  .investigation details.solution,.reading details.recap{display:block!important}
  .solution::details-content,.recap::details-content{content-visibility:visible!important}
  .solution summary,.recap summary{list-style:none;font-size:11pt}
  .manuscript .reading p.derivation{font-size:12pt}
+}
+
+/* Main sections, article navigation and the three-column chapter guide. */
+.chapter-route{border-top:1px solid var(--pale);border-bottom:1px solid var(--line);padding:13px 0 14px}
+.chapter-parts,.chapter-tools{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:6px clamp(17px,3vw,36px)}
+.chapter-parts{font-size:18px;line-height:1.3;font-weight:600}
+.chapter-tools{margin-top:8px;font-size:16px;line-height:1.3;gap:6px 25px}
+.chapter-route a{display:inline-block;text-align:center;text-decoration:none}
+.chapter-tools a{color:var(--sub);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+.chapter-route a:is(:hover,:focus-visible),.chapter-guide a:is(:hover,:focus-visible){color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.manuscript :is(.background,.original,.research) .section-title{border-top:1px solid var(--line);padding-top:22px;margin:31px 0 12px}
+.manuscript .section-title:target,.manuscript .topic:target,.background:target .section-title,.explorations .group-title:target{color:var(--accent)}
+.manuscript .topic,.manuscript .research-question{font-size:23px;font-weight:600;letter-spacing:-.012em;line-height:1.23;margin:22px 0 9px}
+.manuscript .research-question{margin:13px 0 8px}
+.manuscript .scope>i:first-child,.research p>i:first-child{color:var(--accent);padding-right:.15em}
+.manuscript .plate-section .topic{font-size:24px;font-weight:500;margin:19px 0}
+.manuscript .group-title{margin:16px 0 12px;font-weight:600;font-variant-caps:all-small-caps;letter-spacing:.08em;color:var(--sub)}
+.manuscript .research .explore-links{margin-top:20px}
+.manuscript .research>.section-title{margin-top:24px}
+.chapter-guide{margin:35px auto 0;padding-top:24px;border-top:1px solid var(--line)}
+.chapter-guide>p{max-width:810px;line-height:1.48;margin:10px 0 20px;text-wrap:pretty}
+.chapter-guide ol{list-style:none;padding:0;margin:0}
+.guide-head,.chapter-guide li{display:grid;grid-template-columns:28fr 35fr 37fr;column-gap:clamp(20px,3.5vw,46px);align-items:baseline}
+.guide-head{font-size:18px;line-height:1.25;color:var(--ink);font-weight:600;border-bottom:1px solid var(--line);padding:0 0 9px}
+.guide-head span:first-child{padding-left:31px}
+.chapter-guide li{font-size:18px;line-height:1.32;border-bottom:1px solid var(--pale);padding:13px 0}
+.chapter-guide li:last-child{border-bottom:none}
+.chapter-guide li>div{display:grid;grid-template-columns:31px 1fr;align-items:baseline}
+.guide-num{font-variant-numeric:lining-nums;color:var(--accent);font-size:17px}
+.chapter-guide a{color:var(--link);text-decoration:none;text-wrap:pretty}
+.guide-label{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap}
+@media(max-width:800px){
+ .chapter-parts{font-size:17px;gap:6px 20px}
+ .chapter-tools{gap:7px 16px}
+ .chapter-guide>p{font-size:18px}
+ .guide-head{display:none}
+ .chapter-guide li{display:block;padding:15px 0 16px;border-top:1px solid var(--line);border-bottom:0}
+ .chapter-guide li>a{display:block;margin:9px 0 0 31px}
+ .guide-label{position:static;display:block;clip-path:none;height:auto;width:auto;font-variant-caps:all-small-caps;font-weight:600;font-size:16px;letter-spacing:.06em;white-space:normal;color:var(--sub)}
+ .chapter-guide li>div{align-items:start}
+ .guide-num{font-size:21px;line-height:1.05}
+}
+@media(max-width:640px){
+ .chapter-route{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center;padding:10px 0}
+ .chapter-parts,.chapter-tools{display:grid;grid-template-columns:1fr;gap:2px;margin:0;font-size:16px}
+ .chapter-tools{padding-left:15px;border-left:1px solid var(--pale);font-size:15px}
+ .chapter-route a{text-align:left;padding:4px 0;text-wrap:balance}
+ .manuscript .topic,.manuscript .research-question,.manuscript .plate-section .topic{font-size:21px}
+ .manuscript :is(.background,.original,.research) .section-title{padding-top:17px;margin-top:24px}
+ .manuscript .section-title{font-size:clamp(21px,6vw,24px)}
+ .manuscript .research .explore-links{margin-top:14px}
+}
+@media print{
+ .chapter-route{display:none}
+ .manuscript :is(.background,.original,.research) .section-title{margin:15pt 0 6pt;padding-top:9pt}
+ .manuscript .topic,.manuscript .plate-section .topic,.manuscript .research-question{font-size:13pt;margin:11pt 0 5pt;break-after:avoid}
+ .chapter-guide{margin-top:20pt}
+ .chapter-guide li,.chapter-guide>p,.guide-head,.guide-num{font-size:10pt;break-inside:avoid}
+ .chapter-guide li{padding:6pt 0}
 }

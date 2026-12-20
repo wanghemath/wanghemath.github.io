@@ -7,7 +7,7 @@
 <meta name="author" content="He Wang">
 <meta name="description" content="Can a chain of commuting generators force its endpoints to commute? We answer this question for the standard generators of a right-angled Artin group and examine all 561 unordered pairs of distinct vertices in Zachary’s karate club graph. Exactly 78 pairs commute. Among the remaining 483 pairs, 265 have at least one common neighbor. One pair shares six neighbors, yet its two generators freely generate a subgroup of rank two.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 2 28H30L16 3 16 19 2 28 M16 19 30 28' fill='none' stroke='%23192e43' stroke-width='2'/%3E%3Ccircle cx='16' cy='19' r='4' fill='%23883625'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../styles.css?v=815a941d15">
+<link rel="stylesheet" href="../styles.css?v=b98437d48a">
 <script defer src="../navigation.js"></script>
 <script defer src="../experiments.js?v=5dc611fe4f"></script>
 </head>
@@ -40,8 +40,9 @@
   <div class="kicker"><a href="index.html">Network Mathematics</a> &nbsp; · &nbsp; Chapter 2 of 8</div>
   <h1 id="chapter-title">Commuting Generators in a Social Network</h1>
   <p class="abstract"><i>Summary.</i> Can a chain of commuting generators force its endpoints to commute? We answer this question for the standard generators of a right-angled Artin group and examine all 561 unordered pairs of distinct vertices in Zachary’s karate club graph. Exactly 78 pairs commute. Among the remaining 483 pairs, 265 have at least one common neighbor. One pair shares six neighbors, yet its two generators freely generate a subgroup of rank two.</p>
-  <nav aria-label="In this chapter" class="jump-links reading">
-   <a href="#figure">Interactive figure ↓</a><a href="#results">Results</a><a href="#explorations">Further explorations</a><a href="#references">References</a>
+  <nav aria-label="In this chapter" class="chapter-route reading">
+   <div class="chapter-parts"><a href="#mathematical-background">Mathematical Background</a><a href="#original-explorations">Original Explorations</a><a href="#further-research">Further Research</a></div>
+   <div class="chapter-tools"><a href="#figure">Interactive figure</a><a href="#results">Results</a><a href="#explorations">Worked questions</a><a href="#references">References</a></div>
   </nav>
  </div>
  <section class="reading">
@@ -49,21 +50,30 @@
   <p>Suppose two operations can each exchange order with a third. Whether the first two operations can exchange order with each other depends on which relations the model imposes. A graph offers a precise way to encode these local rules and ask what follows from them.</p><p>We use the 34 members of Zachary’s karate club as labels for group generators <a class="cite" href="#ref-1" aria-label="Reference 1, Fig. 2" title="W. W. Zachary. An information flow model for conflict and fission in small groups">[1, Fig. 2]</a> <a class="cite" href="#ref-2" aria-label="Reference 2" title="NetworkX developers. Zachary’s karate club graph">[2]</a>. Each of the 78 unweighted edges supplies one commuting relation. We compare commutation with shortest-path distance to distinguish the algebraic consequences of a direct edge from those of a path.</p>
   <p>Take three generators <i>A</i>, <i>B</i> and <i>C</i>, with <i>C</i> commuting with both others. In the word <i>ACB</i> we may slide <i>C</i> all the way to the left or right. Can such moves ever reverse the order of <i>A</i> and <i>B</i>? A short word gives a way to test a claim about an entire group.</p>
  </section>
- <section class="reading">
-  <h2 class="section-title" id="methods"><span>2.</span> A group defined by the club graph</h2>
+ <section class="reading background" id="methods" aria-labelledby="mathematical-background">
+  <h2 class="section-title" id="mathematical-background"><span>2.</span> Mathematical Background</h2>
+  <p class="scope"><i>Established results.</i> A right-angled Artin group records a prescribed set of commutations. The retraction onto an induced subgraph <a class="cite" href="#ref-3" aria-label="Reference 3, §3.1" title="S. Papadima and A. I. Suciu. Algebraic invariants for right-angled Artin groups">[3, §3.1]</a> lets us check whether two letters can exchange places even when the surrounding word uses other generators.</p>
+  <h3 class="topic">A group defined by the club graph</h3>
   <p>Let Γ be a finite simple graph. The associated right-angled Artin group has one generator <i>xᵢ</i> per vertex. Its only defining relations are <i>xᵢxⱼ</i> = <i>xⱼxᵢ</i> for edges {<i>i</i>, <i>j</i>} of Γ <a class="cite" href="#ref-3" aria-label="Reference 3, §3.1" title="S. Papadima and A. I. Suciu. Algebraic invariants for right-angled Artin groups">[3, §3.1]</a>. For two generators <i>A</i> and <i>B</i>, multiplying both sides of <i>AB</i> = <i>BA</i> on the right by <i>A</i>⁻¹<i>B</i>⁻¹ gives the commutator test</p>
   <div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="A B equals B A if and only if A B A inverse B inverse equals one."><mrow><mi>A</mi><mi>B</mi><mo>=</mo><mi>B</mi><mi>A</mi><mo>⇔</mo><mi>A</mi><mi>B</mi><msup><mi>A</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><msup><mi>B</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>=</mo><mn>1</mn></mrow></math><span class="eqno">(2.1)</span></div>
-  <p>The proof specializes the retraction onto an induced subgraph <a class="cite" href="#ref-3" aria-label="Reference 3, §3.1" title="S. Papadima and A. I. Suciu. Algebraic invariants for right-angled Artin groups">[3, §3.1]</a> to two vertices. Baudisch’s more general result <a class="cite" href="#ref-4" aria-label="Reference 4" title="A. Baudisch. Subgroups of semifree groups">[4]</a> states that any two noncommuting elements of a right-angled Artin group freely generate a subgroup of rank two.</p><p>We use the NetworkX numbering 0–33. For each unordered pair of distinct vertices we record commutation, shortest-path distance and the number of shared neighbors.</p>
+  <p>The proof specializes the retraction onto an induced subgraph <a class="cite" href="#ref-3" aria-label="Reference 3, §3.1" title="S. Papadima and A. I. Suciu. Algebraic invariants for right-angled Artin groups">[3, §3.1]</a> to two vertices. Baudisch’s more general result <a class="cite" href="#ref-4" aria-label="Reference 4" title="A. Baudisch. Subgroups of semifree groups">[4]</a> states that any two noncommuting elements of a right-angled Artin group freely generate a subgroup of rank two.</p>
   <div class="theorem"><p><b>Two-generator case.</b> Two distinct standard generators commute exactly when their vertices are adjacent, and each nonadjacent pair generates a free group of rank two.</p></div>
   <div class="proof"><h3><i>Proof.</i> A retraction onto two generators</h3><p>For adjacent vertices the commuting relation holds by definition. Now let <i>u</i> and <i>v</i> be nonadjacent. Send their generators to the free generators <i>a</i> and <i>b</i> of a free group of rank two and send every other generator to the identity. Each defining relation involves at least one generator sent to the identity, so the assignment defines a homomorphism.</p><p>The map in the reverse direction sending <i>a</i> and <i>b</i> to the two chosen generators is a right inverse and therefore injective. Its image is the subgroup they generate. In the free group the commutator of <i>a</i> and <i>b</i> is a nonempty reduced word, so the two selected generators cannot commute.</p></div>
-  <details ><summary>The second lower central quotient</summary><div class="textbody"><p>Duchamp and Krob related the lower central series to a partially commutative Lie algebra <a class="cite" href="#ref-5" aria-label="Reference 5" title="G. Duchamp and D. Krob. The lower central series of the free partially commutative group">[5]</a> and computed its ranks <a class="cite" href="#ref-6" aria-label="Reference 6" title="G. Duchamp and D. Krob. The free partially commutative Lie algebra: Bases and ranks">[6]</a>. The degree-two case also follows from Papadima and Suciu <a class="cite" href="#ref-3" aria-label="Reference 3, Thm. 3.4" title="S. Papadima and A. I. Suciu. Algebraic invariants for right-angled Artin groups">[3, Thm. 3.4]</a>. In the free group, the commutators of unordered pairs, taken in a fixed order, give a basis modulo commutators of weight three. In this quotient the commutators are central. Each edge removes one basis element, and conjugating its relation introduces no further relation there. The rank of the second lower central quotient is therefore φ₂ = 561 − 78 = 483.</p></div></details>
+  <details ><summary>The second lower central quotient</summary><div class="textbody"><p>Duchamp and Krob related the lower central series to a partially commutative Lie algebra <a class="cite" href="#ref-5" aria-label="Reference 5" title="G. Duchamp and D. Krob. The lower central series of the free partially commutative group">[5]</a> and computed its ranks <a class="cite" href="#ref-6" aria-label="Reference 6" title="G. Duchamp and D. Krob. The free partially commutative Lie algebra: Bases and ranks">[6]</a>. The degree-two case also follows from Papadima and Suciu <a class="cite" href="#ref-3" aria-label="Reference 3, Thm. 3.4" title="S. Papadima and A. I. Suciu. Algebraic invariants for right-angled Artin groups">[3, Thm. 3.4]</a>. In the free group, the commutators of unordered pairs, taken in a fixed order, give a basis modulo commutators of weight three. In this quotient the commutators are central. Each edge removes one basis element, and conjugating its relation introduces no further relation there. The rank of the second lower central quotient is the number of nonedges. For the club graph this gives φ₂ = 561 − 78 = 483.</p></div></details>
+
+ </section>
+ <section class="original" aria-labelledby="original-explorations">
+  <div class="reading">
+   <h2 class="section-title" id="original-explorations"><span>3.</span> Original Explorations</h2>
+   <p class="scope"><i>Our contribution.</i> We compared the group relations with distances and common neighbors for every pair of club members. We then chose small sets of generators where the possible word orders can be listed in full. For each four-letter example we count how many of the 24 permutations represent the same element.</p>
+   <p>We use the NetworkX numbering 0–33. For each unordered pair of distinct vertices we record commutation, shortest-path distance and the number of shared neighbors.</p>
   <div class="worked"><h3>What survives when letters are erased?</h3>
    <p>Take <i>A</i> = <i>x</i><sub>2</sub>, <i>B</i> = <i>x</i><sub>33</sub> and <i>C</i> = <i>x</i><sub>8</sub>. The club graph has both edges through 8 and no edge between 2 and 33. Sliding <i>C</i> to the right gives <i>ACB</i> = <i>ABC</i>.</p>
    <p>Now compare <i>ACB</i> with <i>BCA</i>. The retraction in the proof sends <i>C</i> to the identity, leaving <i>ab</i> and <i>ba</i>. These are different reduced words. Erasing letters gives a certificate of inequality even if we allow insertions and cancellations of inverse pairs. Equal images alone would leave the question open.</p>
   </div>
- </section>
+  </div>
  <section id="figure" tabindex="-1" class="plate-section" aria-labelledby="exp-title">
-  <h2 class="section-title" id="exp-title"><span>3.</span> Commutation in the club graph</h2>
+  <h3 class="topic" id="exp-title">Commutation in the club graph</h3>
   <noscript>Enable JavaScript to use this interactive figure. The results and table follow below.</noscript>
   <div id="trial" class="trial" hidden>
    <div class="trial-header"><b id="trialName"></b><a id="trialReturn" href="#explorations">Back to question ↓</a></div>
@@ -87,18 +97,18 @@
   </div>
  </section>
  <section class="reading">
-  <h2 id="results" class="section-title"><span>4.</span> Commutation and graph distance</h2>
+  <h3 id="results" class="topic">Commutation and graph distance</h3>
   <p>We ran a breadth-first search from each vertex and counted each unordered pair once. Distance two accounts for 265 of the 483 noncommuting pairs, or 54.9%. Both generators in each such pair commute with the generator at an intermediate vertex.</p><table class="results-table"><caption><b>Table 1.</b> Unordered pairs of distinct generators by distance.</caption><thead><tr><th scope="col">Distance</th><th scope="col">Pairs</th><th scope="col">Commuting</th><th scope="col">Noncommuting</th></tr></thead><tbody><tr><th scope="row">1</th><td>78</td><td>78</td><td>0</td></tr><tr><th scope="row">2</th><td>265</td><td>0</td><td>265</td></tr><tr><th scope="row">3</th><td>137</td><td>0</td><td>137</td></tr><tr><th scope="row">4</th><td>73</td><td>0</td><td>73</td></tr><tr><th scope="row">5</th><td>8</td><td>0</td><td>8</td></tr></tbody></table><p>The pair 2 and 33 attains the largest number of common neighbors among nonedges. Its six common neighbors are 8, 9, 13, 27, 28, and 32. Selecting any one of these as an intermediate vertex gives two commuting pairs. Selecting the endpoints together gives a nontrivial commutator.</p>
   <p>An edge can occur without any common neighbor. Member 11 has just one tie, to 0. Conversely, members 2 and 33 have six common neighbors, yet the only edge among those six runs between 8 and 32. The number of ways to walk two steps and the number of legal letter swaps answer different questions.</p>
  </section>
  <section class="reading">
-  <h2 class="section-title" id="conclusion"><span>5.</span> Conclusion</h2>
+  <h3 class="topic" id="conclusion">Interpretation and limits</h3>
   <p>The commutation relation on the named generators recovers the original edge set. The total number of commuting pairs consequently conveys only the edge count. This interpretation concerns the algebraic encoding of recorded ties and makes no claim about the order in which club members actually performed tasks.</p>
   <p>An experiment with longer words can begin by retaining only two letters that fail to commute. If inverses occur, freely reduce the projections by cancelling adjacent inverse pairs. Different reduced projections prove that the original words represent distinct elements. A second projection onto another pair can distinguish words that the first one sent to the same image.</p>
   <details class="recap"><summary><i>Quick check.</i> Common neighbors</summary><div class="textbody"><p>Compare 0 with 1 and 33. Then try 1 and 33. Does having a common friend imply that two actions commute? The graph contains 561 distinct unordered pairs. How many commute?</p><p><i>Answer.</i> The pair 0 and 1 commutes. Pairs 0 and 33, and 1 and 33, share four and three neighbors respectively, but neither pair commutes. Exactly 78 of the 561 distinct unordered pairs commute.</p><p><a href="#figure">Return to the interactive figure</a></p></div></details>
  </section>
  <section class="reading explorations" aria-labelledby="explorations">
-  <h2 class="section-title" id="explorations"><span>6.</span> Further explorations</h2>
+  <p class="group-title" id="explorations">Worked questions</p>
   <section class="investigation" id="question-a" tabindex="-1" aria-labelledby="title-a">
    <h3 id="title-a"><span>A.</span> Compare two sets of four common neighbors</h3>
    <p>Select 0 and 33, then 7 and 13. Both pairs are at distance two, with four common neighbors. In which case can you place all four middle letters in any order without changing their product?</p>
@@ -123,7 +133,15 @@
    <p>Insert <i>x</i><sub>0</sub> once. It commutes with all four generators and can occupy any of five slots. Each class now has 30 words, and erasing the new letter still distinguishes the four classes.</p></div>
    </details>
   </section>
-  <nav class="explore-links" aria-label="More explorations"><a href="#figure">↑ Interactive figure</a><a href="index.html#explorations">Explore all eight chapters →</a></nav>
+  <nav class="explore-links" aria-label="More explorations"><a href="#figure">↑ Interactive figure</a><a href="#further-research">Further Research ↓</a></nav>
+ </section>
+ </section>
+ <section class="reading research" aria-labelledby="further-research">
+  <h2 class="section-title" id="further-research"><span>4.</span> Further Research</h2>
+  <h3 class="research-question">What can four generators tell us beyond the number of commuting pairs?</h3>
+  <p><i>Proposed study.</i> Consider all 46,376 four-member subsets of this club. For each subset, write the 24 words that use each generator once. Group words that can be related by adjacent commuting swaps, using the projection criterion <a class="cite" href="#ref-7" aria-label="Reference 7, Prop. 1.1" title="R. Cori and D. Perrin. Automates et commutations partielles">[7, Prop. 1.1]</a> to check the grouping.</p>
+  <p>Compare subsets with the same number of edges. Record the number of distinct group elements and the number of words representing each one. Which arrangements of the same number of ties produce the widest range of class sizes? Use <a href="#question-b">question B</a> as a check on the enumeration.</p>
+  <nav class="explore-links" aria-label="Related sections"><a href="#original-explorations">↑ Original Explorations</a><a href="index.html#explorations">Explore all eight chapters →</a></nav>
  </section>
  <section class="reading">
   <h2 class="refs-title" id="references">References</h2>

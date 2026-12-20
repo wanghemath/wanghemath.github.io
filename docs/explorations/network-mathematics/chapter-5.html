@@ -7,7 +7,7 @@
 <meta name="author" content="He Wang">
 <meta name="description" content="How much of a predicted change in fluctuation scale is visible in a small sample of growing complexes? We compute the leading eigenvalues of a generalized Pólya urn and compare three simulated trajectories at each of two attachment limits. Raising the limit from five to six moves the eigenvalue ratio from 0.485 to 0.542. At 5,000 vertices the range of edges per vertex rises from 0.1036 to 0.1604. Both ranges undergo temporary increases as the complexes grow.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 2 28H30L16 3 16 19 2 28 M16 19 30 28' fill='none' stroke='%23192e43' stroke-width='2'/%3E%3Ccircle cx='16' cy='19' r='4' fill='%23883625'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="../styles.css?v=815a941d15">
+<link rel="stylesheet" href="../styles.css?v=b98437d48a">
 <script defer src="../navigation.js"></script>
 <script defer src="../experiments.js?v=5dc611fe4f"></script>
 </head>
@@ -40,8 +40,9 @@
   <div class="kicker"><a href="index.html">Network Mathematics</a> &nbsp; · &nbsp; Chapter 5 of 8</div>
   <h1 id="chapter-title">A Spectral Threshold in Recursive Simplicial Growth</h1>
   <p class="abstract"><i>Summary.</i> How much of a predicted change in fluctuation scale is visible in a small sample of growing complexes? We compute the leading eigenvalues of a generalized Pólya urn and compare three simulated trajectories at each of two attachment limits. Raising the limit from five to six moves the eigenvalue ratio from 0.485 to 0.542. At 5,000 vertices the range of edges per vertex rises from 0.1036 to 0.1604. Both ranges undergo temporary increases as the complexes grow.</p>
-  <nav aria-label="In this chapter" class="jump-links reading">
-   <a href="#figure">Interactive figure ↓</a><a href="#results">Results</a><a href="#explorations">Further explorations</a><a href="#references">References</a>
+  <nav aria-label="In this chapter" class="chapter-route reading">
+   <div class="chapter-parts"><a href="#mathematical-background">Mathematical Background</a><a href="#original-explorations">Original Explorations</a><a href="#further-research">Further Research</a></div>
+   <div class="chapter-tools"><a href="#figure">Interactive figure</a><a href="#results">Results</a><a href="#explorations">Worked questions</a><a href="#references">References</a></div>
   </nav>
  </div>
  <section class="reading">
@@ -49,9 +50,11 @@
   <p>A single attachment changes the choices available to every subsequent arrival. To study this dependence, we begin with one vertex. Each newcomer chooses uniformly among existing nonempty faces with at most <i>m</i> vertices and joins all vertices of the chosen face. We include the resulting simplex and all its faces. A face of dimension <i>m</i> remains in the complex but cannot be drawn.</p><p>Krapivsky and Lucas <a class="cite" href="#ref-1" aria-label="Reference 1, §IV.E" title="P. L. Krapivsky and M. Lucas. Random recursive simplicial complexes">[1, §IV.E]</a> describe a change in the scale of edge-count fluctuations at <i>m</i> = 6. We derive the conditional mean increment and compare the two adjacent cases numerically. The comparison illustrates their asymptotic prediction at finite sizes.</p>
   <p>Imagine drawing a vertex or an edge when those are the only eligible faces. Drawing a vertex creates one new edge. Drawing an edge creates two and makes a triangle. The second outcome also puts more edges into the pool for later draws. This feedback is why the first few choices can still affect a much larger network.</p>
  </section>
- <section class="reading">
-  <h2 class="section-title" id="methods"><span>2.</span> A generalized Pólya urn</h2>
-  <p>We put a token in an urn for each eligible face and use its dimension as its color. A draw returns the selected token to the urn and adds one token per new eligible face. For dimensions 0 ≤ <i>d</i>, <i>k</i> &lt; <i>m</i>, the entry in row <i>d</i> and column <i>k</i> of the replacement matrix is given by their equation (50) <a class="cite" href="#ref-1" aria-label="Reference 1" title="P. L. Krapivsky and M. Lucas. Random recursive simplicial complexes">[1]</a>.</p>
+ <section class="reading background" id="methods" aria-labelledby="mathematical-background">
+  <h2 class="section-title" id="mathematical-background"><span>2.</span> Mathematical Background</h2>
+  <p class="scope"><i>Established results.</i> Krapivsky and Lucas locate the change in fluctuation scale at an attachment limit of six <a class="cite" href="#ref-1" aria-label="Reference 1, §IV.E" title="P. L. Krapivsky and M. Lucas. Random recursive simplicial complexes">[1, §IV.E]</a>. Their prediction concerns the growth of fluctuations across many realizations. A range computed from three runs at a single population measures something different.</p>
+  <h3 class="topic">A generalized Pólya urn</h3>
+  <p>We put a token in an urn for each eligible face and use its dimension as its color. A draw returns the selected token to the urn and adds one token per new eligible face. For dimensions 0 ≤ <i>d</i>, <i>k</i> &lt; <i>m</i>, Krapivsky and Lucas give the entry in row <i>d</i> and column <i>k</i> of the replacement matrix in equation (50) <a class="cite" href="#ref-1" aria-label="Reference 1" title="P. L. Krapivsky and M. Lucas. Random recursive simplicial complexes">[1]</a>.</p>
   <div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Entry d, k of the replacement matrix equals d plus one choose k."><mrow><msub><mi>M</mi><mrow><mi>d</mi><mi>k</mi></mrow></msub><mo>=</mo><mrow><mo>(</mo><mfrac linethickness="0"><mrow><mi>d</mi><mo>+</mo><mn>1</mn></mrow><mi>k</mi></mfrac><mo>)</mo></mrow></mrow></math><span class="eqno">(5.1)</span></div>
   <p>Let ρ = λ₂/λ₁ be the ratio of the second largest eigenvalue of <i>M</i> to the largest. Janson’s limit theorems for generalized urns distinguish the regimes on either side of ½ <a class="cite" href="#ref-2" aria-label="Reference 2, Thms. 3.22, 3.24" title="S. Janson. Functional limit theorems for multitype branching processes and generalized Pólya urns">[2, Thms. 3.22, 3.24]</a>. Let <i>E</i>(<i>N</i>) count edges at population <i>N</i>. The limiting number of edges per vertex, <i>a</i>₁, comes from the leading left eigenvector normalized to have first entry one <a class="cite" href="#ref-1" aria-label="Reference 1, Eq. (51)" title="P. L. Krapivsky and M. Lucas. Random recursive simplicial complexes">[1, Eq. (51)]</a>.</p><p>For the limits shown in Figure 2, Krapivsky and Lucas give a fluctuation scale for <i>E</i>(<i>N</i>) − <i>a</i>₁<i>N</i> of √<i>N</i> when 2 ≤ <i>m</i> ≤ 5 and <i>N</i><sup>ρ</sup> when 6 ≤ <i>m</i> ≤ 9 <a class="cite" href="#ref-1" aria-label="Reference 1, Appendix C" title="P. L. Krapivsky and M. Lucas. Random recursive simplicial complexes">[1, Appendix C]</a>. The conditional mean below follows by averaging the rows of (5.1).</p>
   <div class="theorem"><p><b>Conditional mean.</b> If <i>C</i> is the row vector of eligible face counts by dimension and <i>S</i> is their sum, the conditional mean increment of <i>C</i> in one step is <i>CM</i>/<i>S</i>.</p></div>
@@ -63,8 +66,13 @@
    <p>The first coordinate gives λ = 1 + <i>x</i>. Substitution into the second gives <i>x</i>² = <i>x</i> + 1. The positive solution (1 + √5)/2 ≈ 1.618 is the long-run edge count per vertex in the figure, by the normalization in §2. This recovers the rate derived in <a class="cite" href="#ref-1" aria-label="Reference 1, Eqs. (38)–(39)" title="P. L. Krapivsky and M. Lucas. Random recursive simplicial complexes">[1, Eqs. (38)–(39)]</a>. The two eigenvalues are (3 ± √5)/2, giving a ratio of about 0.146.</p>
   </div>
  </section>
+ <section class="original" aria-labelledby="original-explorations">
+  <div class="reading">
+   <h2 class="section-title" id="original-explorations"><span>3.</span> Original Explorations</h2>
+   <p class="scope"><i>Our contribution.</i> We checked our eigenvalue ratios against the published table. Our experiment compares the spread in edges per vertex across matched simulations. We selected a second set of seeds because it reverses the ordering of the two three-run ranges. This example shows that a reversal is possible. It gives no estimate of its frequency.</p>
+  </div>
  <section id="figure" tabindex="-1" class="plate-section" aria-labelledby="exp-title">
-  <h2 class="section-title" id="exp-title"><span>3.</span> Simulated growth trajectories</h2>
+  <h3 class="topic" id="exp-title">Simulated growth trajectories</h3>
   <noscript>Enable JavaScript to use this interactive figure. The results and table follow below.</noscript>
   <div id="trial" class="trial" hidden>
    <div class="trial-header"><b id="trialName"></b><a id="trialReturn" href="#explorations">Back to question ↓</a></div>
@@ -88,18 +96,18 @@
   </div>
  </section>
  <section class="reading">
-  <h2 id="results" class="section-title"><span>4.</span> Variation across three growth trajectories</h2>
+  <h3 id="results" class="topic">Variation across three growth trajectories</h3>
   <p>The eigenvalues and ratios in the first three columns of Table 1 reproduce the corresponding entries in Krapivsky and Lucas <a class="cite" href="#ref-1" aria-label="Reference 1, Table I" title="P. L. Krapivsky and M. Lucas. Random recursive simplicial complexes">[1, Table I]</a>. We obtained the last two columns from three runs at each limit, with seeds 44, 1297 and 2550. Each seed supplies the same sequence of pseudorandom numbers at both limits. The two columns sample the same growing trajectories at different sizes. Each entry is the largest observed value of <i>E</i>(<i>N</i>)/<i>N</i> minus the smallest. This range measures the spread of three trajectories. The original study plots the variance of the edge count divided by <i>N</i> over 1,000 runs <a class="cite" href="#ref-1" aria-label="Reference 1, Fig. 11b" title="P. L. Krapivsky and M. Lucas. Random recursive simplicial complexes">[1, Fig. 11b]</a>.</p><table class="results-table"><caption><b>Table 1.</b> Eigenvalues and simulated ranges of edges per vertex.</caption><thead><tr><th scope="col"><i>m</i></th><th scope="col">λ₁</th><th scope="col">ρ</th><th scope="col">2,000 vertices</th><th scope="col">5,000 vertices</th></tr></thead><tbody><tr><th scope="row">5</th><td>8.626</td><td>0.485</td><td>0.1395</td><td>0.1036</td></tr><tr><th scope="row">6</th><td>10.812</td><td>0.542</td><td>0.2075</td><td>0.1604</td></tr></tbody></table><p>Both ranges narrowed between the two endpoints. The decrease was uneven. At 2,100 vertices the ranges had initially risen to 0.1410 and 0.2100, respectively. A new attachment can widen the gap even when relative fluctuations diminish over longer intervals.</p>
   <p>At 5,000 vertices the gaps in raw edge counts are 518 and 802. At 2,000 vertices they were 279 and 415. Thus the absolute gaps grew in both examples while the gaps per member shrank. Dividing the count scales in §2 by <i>N</i> gives the predicted scales for the rates. At <i>m</i> = 5 the scale is <i>N</i><sup>−1/2</sup>. At <i>m</i> = 6 it is <i>N</i><sup>ρ−1</sup>, approximately <i>N</i><sup>−0.458</sup>.</p>
  </section>
  <section class="reading">
-  <h2 class="section-title" id="conclusion"><span>5.</span> Conclusion</h2>
+  <h3 class="topic" id="conclusion">Interpretation and limits</h3>
   <p>The larger observed range at six is consistent with the reported transition. Three trajectories provide too little information to estimate a fluctuation exponent. Distinguishing two powers this close would require many independent runs over a wider range of population sizes.</p>
-  <p>For a larger experiment, record the variance across independent runs at each of several population sizes chosen in advance. Keep the attachment limit fixed within each comparison. Observations at successive populations on one growing trajectory share a history and cannot stand in for independent runs.</p>
+
   <details class="recap"><summary><i>Quick check.</i> Fluctuations near the threshold</summary><div class="textbody"><p>Compare m = 5 and m = 6. Increase N without changing the seed. Does the spread in edges per member decrease at every step? Why might a ratio close to ½ make a transition hard to see?</p><p><i>Answer.</i> From 2,000 to 2,100 vertices the original spread rises for both limits. At six, the power for the edge count is only about 0.042 above ½. Even multiplying the population by ten changes the relative size of the two power laws by a factor of only 10<sup>0.042</sup> ≈ 1.10, before accounting for constants or sampling variation.</p><p><a href="#figure">Return to the interactive figure</a></p></div></details>
  </section>
  <section class="reading explorations" aria-labelledby="explorations">
-  <h2 class="section-title" id="explorations"><span>6.</span> Further explorations</h2>
+  <p class="group-title" id="explorations">Worked questions</p>
   <section class="investigation" id="question-a" tabindex="-1" aria-labelledby="title-a">
    <h3 id="title-a"><span>A.</span> Calculate the probabilities for run A</h3>
    <p>Use the original runs at <i>m</i> = 2 and population 100. Given run A’s edge count, how likely is the next draw to be an edge? Predict the mean number of edges added on the next step. Can you also recover the current triangle count?</p>
@@ -123,7 +131,15 @@
    <p>The ordering reverses. At <i>m</i> = 6, solving the normalized eigenvector equation <a class="cite" href="#ref-1" aria-label="Reference 1, Eq. (51)" title="P. L. Krapivsky and M. Lucas. Random recursive simplicial complexes">[1, Eq. (51)]</a> gives <i>a</i>₁ ≈ 2.957735. The gap between the limit and the largest of the three rates is 2.957735 − 2.7702 ≈ 0.188. A narrow range can coexist with a large common offset. We selected these seeds to illustrate a reversal. Estimating its frequency would require an independent sample of seed sets.</p></div>
    </details>
   </section>
-  <nav class="explore-links" aria-label="More explorations"><a href="#figure">↑ Interactive figure</a><a href="index.html#explorations">Explore all eight chapters →</a></nav>
+  <nav class="explore-links" aria-label="More explorations"><a href="#figure">↑ Interactive figure</a><a href="#further-research">Further Research ↓</a></nav>
+ </section>
+ </section>
+ <section class="reading research" aria-labelledby="further-research">
+  <h2 class="section-title" id="further-research"><span>4.</span> Further Research</h2>
+  <h3 class="research-question">How often does the three-run comparison reverse?</h3>
+  <p><i>Proposed study.</i> Choose population sizes in advance. At each size, draw many independent triples of random seeds. Use each triple for both attachment limits so that each run has a counterpart driven by the same random numbers. For each limit <i>m</i>, let <i>R</i><sub><i>m</i></sub> be the range of the three values of <i>E</i>(<i>N</i>)/<i>N</i>.</p>
+  <p>Estimate the fraction of triples with <i>R</i>₅ &gt; <i>R</i>₆ at each population and report ties separately. In a second analysis, estimate the variance of the edge count across independent runs for each limit. This separates the reliability of a three-run comparison from the fluctuation law in §2.</p>
+  <nav class="explore-links" aria-label="Related sections"><a href="#original-explorations">↑ Original Explorations</a><a href="index.html#explorations">Explore all eight chapters →</a></nav>
  </section>
  <section class="reading">
   <h2 class="refs-title" id="references">References</h2>
