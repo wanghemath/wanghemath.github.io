@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 5 · A Spectral Threshold in Recursive Simplicial Growth · Network Mathematics</title>
+<meta name="author" content="He Wang">
+<meta name="description" content="How much of a predicted change in fluctuation scale is visible in a small sample of growing complexes? We compute the leading eigenvalues of a generalized Pólya urn and compare three simulated trajectories at each of two attachment limits. Raising the limit from five to six moves the eigenvalue ratio from 0.485 to 0.542. At 5,000 vertices the range of edges per vertex rises from 0.1036 to 0.1604. Both ranges undergo temporary increases as the complexes grow.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 2 28H30L16 3 16 19 2 28 M16 19 30 28' fill='none' stroke='%23192e43' stroke-width='2'/%3E%3Ccircle cx='16' cy='19' r='4' fill='%23883625'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css">
+<script defer src="../navigation.js"></script>
+<script defer src="../experiments.js"></script>
+</head>
+<body data-page="chapter-5.html" data-chapter="5">
+<a class="skip" href="#main">Skip to text</a>
+<header>
+ <a href="../index.html" class="brand" aria-label="Mathematical Explorations home">
+ <svg viewBox="0 0 36 36" aria-hidden="true" fill="currentColor">
+ <path d="M18 4 3 29h30L18 4v16L3 29m15-9 15 9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <circle cx="18" cy="4" r="2.6"/><circle cx="3" cy="29" r="2.6"/><circle cx="33" cy="29" r="2.6"/><circle cx="18" cy="20" r="3" fill="#883625"/></svg><span>Mathematical Explorations</span></a>
+ <nav aria-label="Network Mathematics">
+ <a href="index.html">Contents</a>
+ <a href="references.html#references">References</a>
+ <span class="jump"><span id="current" aria-hidden="true">Chapter 5 of 8</span>
+ <select id="menu" aria-label="Chapter navigation"><option value="index.html">Contents</option>
+<option value="chapter-1.html">1. Face Counts in Random Recursive Simplicial Complexes</option>
+<option value="chapter-2.html">2. Commuting Generators in a Social Network</option>
+<option value="chapter-3.html">3. Betti Numbers of Neighborhoods with Equal Clustering</option>
+<option value="chapter-4.html">4. Vertex Deletion and First Resonance in Zachary’s Karate Club</option>
+<option value="chapter-5.html" selected>5. A Spectral Threshold in Recursive Simplicial Growth</option>
+<option value="chapter-6.html">6. Equal Edge Cuts and Different Predictions in Zachary’s Karate Club</option>
+<option value="chapter-7.html">7. Loop Persistence in Handwritten Digits</option>
+<option value="chapter-8.html">8. Loop Counts for Handwritten Zeros and Eights</option>
+<option value="references.html">Appendix and references</option>
+</select></span>
+</nav></header>
+<main id="main" tabindex="-1">
+<section class="manuscript" aria-labelledby="chapter-title">
+ <div class="article-heading" id="top">
+  <div class="kicker"><a href="index.html">Network Mathematics</a> &nbsp; · &nbsp; Chapter 5 of 8</div>
+  <h1 id="chapter-title">A Spectral Threshold in Recursive Simplicial Growth</h1>
+  <p class="abstract"><i>Summary.</i> How much of a predicted change in fluctuation scale is visible in a small sample of growing complexes? We compute the leading eigenvalues of a generalized Pólya urn and compare three simulated trajectories at each of two attachment limits. Raising the limit from five to six moves the eigenvalue ratio from 0.485 to 0.542. At 5,000 vertices the range of edges per vertex rises from 0.1036 to 0.1604. Both ranges undergo temporary increases as the complexes grow.</p>
+  <nav aria-label="In this chapter" class="jump-links reading">
+   <a href="#figure">Interactive figure ↓</a><a href="#results">Results</a><a href="#references">References</a>
+  </nav>
+ </div>
+ <section class="reading">
+  <h2 class="section-title" id="introduction"><span>1.</span> Introduction</h2>
+  <p>A single attachment changes the choices available to every subsequent arrival. To study this dependence, we begin with one vertex. Each newcomer chooses uniformly among existing nonempty faces with at most <i>m</i> vertices and joins all vertices of the chosen face. We include the resulting simplex and all its faces. A face of dimension <i>m</i> remains in the complex but cannot be drawn.</p><p>Krapivsky and Lucas <a class="cite" href="#ref-1" aria-label="Reference 1, §IV.E" title="P. L. Krapivsky and M. Lucas. Random recursive simplicial complexes">[1, §IV.E]</a> describe a change in the scale of edge-count fluctuations at <i>m</i> = 6. We derive the conditional mean increment and compare the two adjacent cases numerically. The comparison illustrates their asymptotic prediction at finite sizes.</p>
+ </section>
+ <section class="reading">
+  <h2 class="section-title" id="methods"><span>2.</span> A generalized Pólya urn</h2>
+  <p>We put a token in an urn for each eligible face and use its dimension as its color. A draw returns the selected token to the urn and adds one token per new eligible face. For dimensions 0 ≤ <i>d</i>, <i>k</i> &lt; <i>m</i>, the entry in row <i>d</i> and column <i>k</i> of the replacement matrix is given by their equation (50) <a class="cite" href="#ref-1" aria-label="Reference 1" title="P. L. Krapivsky and M. Lucas. Random recursive simplicial complexes">[1]</a>.</p>
+  <div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="Entry d, k of the replacement matrix equals d plus one choose k."><mrow><msub><mi>M</mi><mrow><mi>d</mi><mi>k</mi></mrow></msub><mo>=</mo><mrow><mo>(</mo><mfrac linethickness="0"><mrow><mi>d</mi><mo>+</mo><mn>1</mn></mrow><mi>k</mi></mfrac><mo>)</mo></mrow></mrow></math><span class="eqno">(5.1)</span></div>
+  <p>Let ρ = λ₂/λ₁ be the ratio of the second largest eigenvalue of <i>M</i> to the largest. Janson’s limit theorems for generalized urns distinguish the regimes on either side of ½ <a class="cite" href="#ref-2" aria-label="Reference 2, Thms. 3.22, 3.24" title="S. Janson. Functional limit theorems for multitype branching processes and generalized Pólya urns">[2, Thms. 3.22, 3.24]</a>. Let <i>E</i>(<i>N</i>) count edges at population <i>N</i>. The limiting number of edges per vertex, <i>a</i>₁, comes from the leading left eigenvector normalized to have first entry one <a class="cite" href="#ref-1" aria-label="Reference 1, Eq. (51)" title="P. L. Krapivsky and M. Lucas. Random recursive simplicial complexes">[1, Eq. (51)]</a>.</p><p>For the limits shown in Figure 2, Krapivsky and Lucas give a fluctuation scale for <i>E</i>(<i>N</i>) − <i>a</i>₁<i>N</i> of √<i>N</i> when 2 ≤ <i>m</i> ≤ 5 and <i>N</i><sup>ρ</sup> when 6 ≤ <i>m</i> ≤ 9 <a class="cite" href="#ref-1" aria-label="Reference 1, Appendix C" title="P. L. Krapivsky and M. Lucas. Random recursive simplicial complexes">[1, Appendix C]</a>. The conditional mean below follows by averaging the rows of (5.1).</p>
+  <div class="theorem"><p><b>Conditional mean.</b> If <i>C</i> is the row vector of eligible face counts by dimension and <i>S</i> is their sum, the conditional mean increment of <i>C</i> in one step is <i>CM</i>/<i>S</i>.</p></div>
+  <div class="proof"><h3><i>Proof.</i> Counting the new faces in one attachment</h3><p>Given the current complex, dimension <i>d</i> is selected with probability <i>C</i><sub><i>d</i></sub>/<i>S</i>. Every new face contains the newcomer. A new face of dimension <i>k</i> therefore corresponds to a choice of <i>k</i> distinct vertices from the <i>d</i> + 1 vertices drawn. Every such choice occurs exactly once, including the empty choice for the new vertex itself.</p><p>Restricting this count to eligible dimensions gives row <i>d</i> of <i>M</i>. The selected face remains available. Averaging the added rows with the draw probabilities gives the stated conditional mean.</p></div>
+  <details ><summary>A heuristic for the fluctuation threshold</summary><div class="textbody"><p>The argument of Krapivsky and Lucas <a class="cite" href="#ref-1" aria-label="Reference 1, Appendix C" title="P. L. Krapivsky and M. Lucas. Random recursive simplicial complexes">[1, Appendix C]</a> gives an early disturbance at time j a multiplier (N/j)<sup>ρ</sup>. Summing squared multipliers gives N<sup>2ρ</sup> times the sum of j<sup>−2ρ</sup>. Below ½ that is of order N. Above ½ the sum stays bounded, giving order N<sup>2ρ</sup>. This argument addresses the scale alone.</p></div></details>
+ </section>
+ <section id="figure" class="plate-section" aria-labelledby="exp-title">
+  <h2 class="section-title" id="exp-title"><span>3.</span> Simulated growth trajectories</h2>
+  <noscript>Enable JavaScript to use this interactive figure. The results and table follow below.</noscript>
+  <div class="lab">
+   <div class="plate">
+    <figure id="f0" aria-describedby="description"><div class="legend"><span><i style="background:#225480"></i>Run A</span> <span><i style="background:#a5452e"></i>Run B</span> <span><i style="background:#a56a09"></i>Run C</span></div></figure>
+    <p class="caption" id="description"><b>Figure 1.</b> Three realizations of the same growth process. The coordinates are log <i>N</i>, edges per vertex, and triangles per vertex. Each axis rescales with the data.</p>
+   </div>
+   <section class="controls" aria-label="Experiment">
+    <h3>Parameters</h3>
+    <label class="range">Group size limit m <span id="mVal"></span><input type="range" id="m" min="2" max="9" value="5" step="1"></label><label class="range">Population <span id="nVal"></span><input type="range" id="n" min="100" max="5000" value="2000" step="100"></label><button onclick="set('m',5)">m = 5</button><button onclick="set('m',6)">m = 6</button><button onclick="action()">New runs</button><button id="originalRuns">Original runs</button><p>Each curve starts at 10 members. The axes rescale as the population changes. Compare the numerical spread below, or point to a dot to inspect a run.</p>
+    <h3 class="results-title">Results</h3>
+    <output id="result" aria-live="polite"></output>
+    <div id="more"></div>
+   </section>
+  </div>
+ </section>
+ <section class="reading">
+  <h2 id="results" class="section-title"><span>4.</span> Variation across three growth trajectories</h2>
+  <p>The eigenvalues and ratios in the first three columns of Table 1 reproduce the corresponding entries in Krapivsky and Lucas <a class="cite" href="#ref-1" aria-label="Reference 1, Table I" title="P. L. Krapivsky and M. Lucas. Random recursive simplicial complexes">[1, Table I]</a>. We obtained the last two columns from three runs at each limit, with seeds 44, 1297 and 2550. Each entry is the largest observed value of <i>E</i>(<i>N</i>)/<i>N</i> minus the smallest. This range measures the spread of three trajectories. The original study examines variance over 1,000 runs <a class="cite" href="#ref-1" aria-label="Reference 1, Fig. 11b" title="P. L. Krapivsky and M. Lucas. Random recursive simplicial complexes">[1, Fig. 11b]</a>.</p><table class="results-table"><caption><b>Table 1.</b> Eigenvalues and simulated ranges of edges per vertex.</caption><thead><tr><th scope="col"><i>m</i></th><th scope="col">λ₁</th><th scope="col">ρ</th><th scope="col">2,000 vertices</th><th scope="col">5,000 vertices</th></tr></thead><tbody><tr><th scope="row">5</th><td>8.626</td><td>0.485</td><td>0.1395</td><td>0.1036</td></tr><tr><th scope="row">6</th><td>10.812</td><td>0.542</td><td>0.2075</td><td>0.1604</td></tr></tbody></table><p>Both ranges narrowed between the two endpoints. The decrease was uneven. At 2,100 vertices the ranges had initially risen to 0.1410 and 0.2100, respectively. A new attachment can widen the gap even when relative fluctuations diminish over longer intervals.</p>
+ </section>
+ <section class="reading">
+  <h2 class="section-title" id="conclusion"><span>5.</span> Conclusion</h2>
+  <p>The larger observed range at six is consistent with the reported transition. Three trajectories provide too little information to estimate a fluctuation exponent. Distinguishing two powers this close would require many independent runs over a wider range of population sizes.</p>
+  <details><summary><i>Further investigation.</i> Fluctuations near the threshold</summary><div class="textbody"><p>Compare m = 5 and m = 6. Increase N without changing the seed. Does the spread in edges per member decrease at every step? Why might a ratio close to ½ make a transition hard to see?</p><p><a href="#figure">Return to the interactive figure</a></p></div></details>
+ </section>
+ <section class="reading">
+  <h2 class="refs-title" id="references">References</h2>
+  <p class="sources-link"><a href="references.html#chapter-5">Data and methods for this chapter</a></p>
+  <ol class="bibliography">
+   <li id="ref-1">P. L. Krapivsky and M. Lucas. <a href="https://arxiv.org/abs/2608.26547v2">Random recursive simplicial complexes</a>. Preprint, arXiv:2608.26547v2 [math.CO], 28 November 2026. <a href="https://arxiv.org/pdf/2608.26547v2#page=7">Urn matrix and Table I</a>. <a href="https://arxiv.org/pdf/2608.26547v2#page=18">Appendix C</a>.</li>
+   <li id="ref-2">S. Janson. <a href="https://doi.org/10.1016/j.spa.2003.12.002">Functional limit theorems for multitype branching processes and generalized Pólya urns</a>. <em>Stochastic Processes and their Applications</em> <b>110</b> (2004), 177–245.</li>
+  </ol>
+  <nav class="jump-links" aria-label="Chapter navigation links"><a href="#top">Back to title ↑</a><a href="#figure">Interactive figure</a><a href="index.html">All eight chapters</a></nav>
+ </section>
+ <nav class="turn" aria-label="Chapter sequence"><a href="chapter-4.html"><small>← Previous · Chapter 4</small>Vertex Deletion and First Resonance in Zachary’s Karate Club</a><a href="chapter-6.html"><small>Next · Chapter 6 →</small>Equal Edge Cuts and Different Predictions in Zachary’s Karate Club</a></nav>
+</section>
+</main>
+<footer><span>He Wang &nbsp; · &nbsp; <a href="index.html"><i>Network Mathematics</i></a></span><a href="../index.html#collections">Article collections</a></footer>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 1 · Face Counts in Random Recursive Simplicial Complexes · Network Mathematics</title>
+<meta name="author" content="He Wang">
+<meta name="description" content="How much of a growing simplicial complex can we recover from its attachment history? We apply a clique-counting recurrence to recover every face count from the attachment sizes alone. Two simulated complexes on 25 vertices each have 40 edges. One contains 16 triangles, while the other contains 17 triangles and a tetrahedron. One attachment to a three-vertex clique accounts for the extra triangle and the tetrahedron.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 2 28H30L16 3 16 19 2 28 M16 19 30 28' fill='none' stroke='%23192e43' stroke-width='2'/%3E%3Ccircle cx='16' cy='19' r='4' fill='%23883625'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css">
+<script defer src="../navigation.js"></script>
+<script defer src="../experiments.js"></script>
+</head>
+<body data-page="chapter-1.html" data-chapter="1">
+<a class="skip" href="#main">Skip to text</a>
+<header>
+ <a href="../index.html" class="brand" aria-label="Mathematical Explorations home">
+ <svg viewBox="0 0 36 36" aria-hidden="true" fill="currentColor">
+ <path d="M18 4 3 29h30L18 4v16L3 29m15-9 15 9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <circle cx="18" cy="4" r="2.6"/><circle cx="3" cy="29" r="2.6"/><circle cx="33" cy="29" r="2.6"/><circle cx="18" cy="20" r="3" fill="#883625"/></svg><span>Mathematical Explorations</span></a>
+ <nav aria-label="Network Mathematics">
+ <a href="index.html">Contents</a>
+ <a href="references.html#references">References</a>
+ <span class="jump"><span id="current" aria-hidden="true">Chapter 1 of 8</span>
+ <select id="menu" aria-label="Chapter navigation"><option value="index.html">Contents</option>
+<option value="chapter-1.html" selected>1. Face Counts in Random Recursive Simplicial Complexes</option>
+<option value="chapter-2.html">2. Commuting Generators in a Social Network</option>
+<option value="chapter-3.html">3. Betti Numbers of Neighborhoods with Equal Clustering</option>
+<option value="chapter-4.html">4. Vertex Deletion and First Resonance in Zachary’s Karate Club</option>
+<option value="chapter-5.html">5. A Spectral Threshold in Recursive Simplicial Growth</option>
+<option value="chapter-6.html">6. Equal Edge Cuts and Different Predictions in Zachary’s Karate Club</option>
+<option value="chapter-7.html">7. Loop Persistence in Handwritten Digits</option>
+<option value="chapter-8.html">8. Loop Counts for Handwritten Zeros and Eights</option>
+<option value="references.html">Appendix and references</option>
+</select></span>
+</nav></header>
+<main id="main" tabindex="-1">
+<section class="manuscript" aria-labelledby="chapter-title">
+ <div class="article-heading" id="top">
+  <div class="kicker"><a href="index.html">Network Mathematics</a> &nbsp; · &nbsp; Chapter 1 of 8</div>
+  <h1 id="chapter-title">Face Counts in Random Recursive Simplicial Complexes</h1>
+  <p class="abstract"><i>Summary.</i> How much of a growing simplicial complex can we recover from its attachment history? We apply a clique-counting recurrence to recover every face count from the attachment sizes alone. Two simulated complexes on 25 vertices each have 40 edges. One contains 16 triangles, while the other contains 17 triangles and a tetrahedron. One attachment to a three-vertex clique accounts for the extra triangle and the tetrahedron.</p>
+  <nav aria-label="In this chapter" class="jump-links reading">
+   <a href="#figure">Interactive figure ↓</a><a href="#results">Results</a><a href="#references">References</a>
+  </nav>
+ </div>
+ <section class="reading">
+  <h2 class="section-title" id="introduction"><span>1.</span> Introduction</h2>
+  <p>An edge count records the total number of new contacts, but omits which contacts formed together. For example, a vertex that joins three mutually adjacent vertices creates a three-dimensional simplex. The same number of edges added one at a time can leave the complex one-dimensional.</p><p>We start with one vertex and retain every face created during growth. Write <i>r</i><sub><i>j</i></sub> for the number of older vertices selected by vertex <i>j</i>, numbering vertices from zero. The aim is to recover the face counts from this sequence alone.</p>
+ </section>
+ <section class="reading">
+  <h2 class="section-title" id="methods"><span>2.</span> Clique attachment</h2>
+  <p>In the model of Krapivsky and Lucas <a class="cite" href="#ref-1" aria-label="Reference 1, §I" title="P. L. Krapivsky and M. Lucas. Random recursive simplicial complexes">[1, §I]</a>, a newcomer chooses uniformly among all nonempty faces with at most <i>m</i> vertices. Equivalently, it chooses a clique, a set of mutually adjacent vertices. Each attachment adds the simplex on the newcomer and the selected vertices, together with all its faces. For a clique of size <i>r</i>, their one-step rule <a class="cite" href="#ref-1" aria-label="Reference 1, Appendix C, p. 18" title="P. L. Krapivsky and M. Lucas. Random recursive simplicial complexes">[1, Appendix C, p. 18]</a> gives the following increase in the number of triangles.</p>
+  <div class="equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="The number of new triangles is r choose two, equal to half the product of r and the quantity r minus one."><mrow><mi mathvariant="normal">Δ</mi><msub><mi>f</mi><mn>2</mn></msub><mo>=</mo><mrow><mo>(</mo><mfrac linethickness="0"><mi>r</mi><mn>2</mn></mfrac><mo>)</mo></mrow><mo>=</mo><mfrac><mrow><mi>r</mi><mo>(</mo><mi>r</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></mfrac></mrow></math><span class="eqno">(1.1)</span></div>
+  <p>The vertex-deletion recurrence of Hoede and Li <a class="cite" href="#ref-2" aria-label="Reference 2, Cor. 3.3" title="C. Hoede and X. Li. Clique polynomials and independent set polynomials of graphs">[2, Cor. 3.3]</a> gives the same count. In the clique polynomial, the new vertex contributes <i>x</i>(1 + <i>x</i>)<sup><i>r</i></sup>, since each older neighbor can be included or omitted. The coefficient of <i>x</i><sup><i>k</i>+1</sup> counts the new <i>k</i>-faces. Summing these increments gives the following corollary.</p>
+  <div class="theorem"><p><b>Corollary.</b> For a complex with <i>n</i> vertices and any <i>k</i> ≥ 1, the number of <i>k</i>-dimensional faces equals the sum, over the <i>n</i> − 1 arrivals, of the numbers of <i>k</i>-element subsets of the chosen cliques.</p></div>
+  <div class="proof"><h3><i>Proof.</i> Counting faces by their last vertex</h3><p>Assign each face to its last vertex in the arrival order. A <i>k</i>-face assigned to vertex <i>j</i> contains exactly <i>k</i> older vertices. All of them belong to the clique chosen at that arrival, since subsequent steps never add an edge between two older vertices.</p><p>Conversely, each choice of <i>k</i> vertices from those <i>r</i><sub><i>j</i></sub> vertices forms a <i>k</i>-face with <i>j</i>. This gives a bijection at each step. Summing the counts introduces no duplicates because every face has a unique last vertex.</p></div>
+  <details ><summary>The clique complex of the underlying graph</summary><div class="textbody"><p>Initially the one-vertex graph contains every clique as a face. Each new clique consists of the arriving vertex and a subset of its chosen neighbors. The rule fills all such faces and preserves the old ones. Induction gives the equivalence between choosing faces and choosing cliques at every step.</p></div></details>
+ </section>
+ <section id="figure" class="plate-section" aria-labelledby="exp-title">
+  <h2 class="section-title" id="exp-title"><span>3.</span> Growth by clique attachment</h2>
+  <noscript>Enable JavaScript to use this interactive figure. The results and table follow below.</noscript>
+  <div class="lab">
+   <div class="plate">
+    <figure id="f0" aria-describedby="description"><div class="legend"><span><i style="background:#a56a09"></i>New arrival</span> <span><i style="background:#a5452e"></i>Cut vertex</span> <span><i style="background:#225480"></i>Other member</span></div></figure>
+    <p class="caption" id="description"><b>Figure 1.</b> The first <i>n</i> vertices of a simulated complex. Positions come from the final graph. Gold edges mark the latest attachment and highlight all six edges when a tetrahedron forms.</p>
+   </div>
+   <section class="controls" aria-label="Experiment">
+    <h3>Parameters</h3>
+    <label class="choice"><span>Largest group</span><select id="m"><option value="0" >One friend</option><option value="1" >Two friends</option><option value="2" selected>Three friends</option></select></label><label class="range">Members <span id="nVal"></span><input type="range" id="n" min="1" max="25" value="4" step="1"></label><div class="steps"><button id="restart">Restart</button><button id="back">Back</button><button id="next">Next arrival →</button><button id="finalSize">Last arrival</button><button id="play" class="primary">Play</button></div><p>Advance by one vertex or play the full sequence. Restart reproduces the same realization.</p>
+    <h3 class="results-title">Results</h3>
+    <output id="result" aria-live="polite"></output>
+    <div id="more"></div>
+   </section>
+  </div>
+ </section>
+ <section class="reading">
+  <h2 id="results" class="section-title"><span>4.</span> Equal edge counts and different face counts</h2>
+  <p>We generated 24 attachments for each of three size limits. The seeds in Table 1 reproduce these examples. We chose seed 127 to show a tetrahedron early in the sequence. At each step, independent clique enumeration agreed with the counts from the attachment history. At size limit two, eight arrivals selected a single vertex and sixteen selected a pair. At size limit three, the corresponding counts were nine and fourteen, with one additional arrival selecting a triple.</p><table class="results-table"><caption><b>Table 1.</b> Final face counts after 24 arrivals.</caption><thead><tr><th scope="col">Size limit</th><th scope="col">Seed</th><th scope="col">Edges</th><th scope="col">Triangles</th><th scope="col">Tetrahedra</th></tr></thead><tbody><tr><th scope="row">1</th><td>121</td><td>24</td><td>0</td><td>0</td></tr><tr><th scope="row">2</th><td>122</td><td>40</td><td>16</td><td>0</td></tr><tr><th scope="row">3</th><td>127</td><td>40</td><td>17</td><td>1</td></tr></tbody></table><p>In the third realization, vertex 4 joined the triangle on vertices 0, 1, and 2. At that step the edge count rose from five to eight and the triangle count from two to five. This was the only step that produced a tetrahedron.</p><p>The two 40-edge graphs each have 16 independent graph cycles before any triangles are filled. Their different triangle counts illustrate why graph cycle rank alone cannot recover the face counts of the filled complex.</p>
+ </section>
+ <section class="reading">
+  <h2 class="section-title" id="conclusion"><span>5.</span> Conclusion</h2>
+  <p>The attachment sizes provide an exact accounting of the faces. They leave the incidence pattern undetermined, since different choices of vertices can have the same size. The three seeded histories illustrate this accounting rule. Estimating how frequently a tetrahedron appears would require repeated independent realizations.</p>
+  <details><summary><i>Further investigation.</i> The first tetrahedron</summary><div class="textbody"><p>Start with three friends allowed. At what population does the first tetrahedron appear? Switch to one friend. Why is the edge count always one less than the number of members?</p><p><a href="#figure">Return to the interactive figure</a></p></div></details>
+ </section>
+ <section class="reading">
+  <h2 class="refs-title" id="references">References</h2>
+  <p class="sources-link"><a href="references.html#chapter-1">Data and methods for this chapter</a></p>
+  <ol class="bibliography">
+   <li id="ref-1">P. L. Krapivsky and M. Lucas. <a href="https://arxiv.org/abs/2608.26547v2">Random recursive simplicial complexes</a>. Preprint, arXiv:2608.26547v2 [math.CO], 28 November 2026. <a href="https://arxiv.org/pdf/2608.26547v2#page=7">Urn matrix and Table I</a>. <a href="https://arxiv.org/pdf/2608.26547v2#page=18">Appendix C</a>.</li>
+   <li id="ref-2">C. Hoede and X. Li. <a href="https://doi.org/10.1016/0012-365X(94)90163-5">Clique polynomials and independent set polynomials of graphs</a>. <em>Discrete Mathematics</em> <b>125</b> (1994), 219–228. <a href="https://ris.utwente.nl/ws/files/32066349/clinique.pdf#page=6">Corollary 3.3</a>.</li>
+  </ol>
+  <nav class="jump-links" aria-label="Chapter navigation links"><a href="#top">Back to title ↑</a><a href="#figure">Interactive figure</a><a href="index.html">All eight chapters</a></nav>
+ </section>
+ <nav class="turn" aria-label="Chapter sequence"><a href="index.html"><small>← Article contents</small>Network Mathematics</a><a href="chapter-2.html"><small>Next · Chapter 2 →</small>Commuting Generators in a Social Network</a></nav>
+</section>
+</main>
+<footer><span>He Wang &nbsp; · &nbsp; <a href="index.html"><i>Network Mathematics</i></a></span><a href="../index.html#collections">Article collections</a></footer>
+</body>
+</html>
