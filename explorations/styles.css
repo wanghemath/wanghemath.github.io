@@ -533,6 +533,13 @@ a.cite:hover,.bibliography a:hover{color:var(--accent);text-decoration-color:cur
 .entries figcaption a{color:inherit}
 .kicker a{color:inherit}
 .titleblock .kicker{margin-bottom:10px}
+.landing footer{flex-wrap:wrap;row-gap:5px}
+.landing .credit{flex-basis:100%;margin:0;text-wrap:balance}
+.titleblock .pubdate,.entries .pubdate{margin:3px 0 0;color:var(--sub);font-size:17px;line-height:1.4;font-variant-numeric:lining-nums}
+.entries .pubdate{font-size:16px;font-style:italic}
+@media (max-width:379px){
+ .landing .credit{text-align:center}
+}
 @media (max-width:760px){
  .landing main,.landing footer{width:min(90%,590px)}
  .mast{padding:14px 0 22px}
