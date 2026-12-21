@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="114" viewBox="0 0 236 114" role="img" aria-labelledby="title">
+ <title id="title">After one red trip the gold robot is home in World A and in the other lobby in World B.</title>
+ <defs>
+  <g id="blue" fill="none" stroke="#255d9c" stroke-width="2.7">
+   <path d="M23 49C25 105 85 105 87 49M87 49C75 76 35 76 23 49"/>
+   <path d="M50 86l9 5-9 5zM60 64l-9 5 9 5z" fill="#255d9c" stroke="none"/>
+  </g>
+  <g id="rooms" stroke="#192f43" stroke-width="2" fill="#fffefa">
+   <circle cx="23" cy="49" r="9.5"/><circle cx="87" cy="49" r="9.5"/>
+  </g>
+  <g id="robot"><circle r="6.9" fill="#efbf54" stroke="#996427" stroke-width="1.25"/><circle r="2.6" fill="#192f43"/></g>
+ </defs>
+ <path d="M118 10V94" stroke="#ccdbda" stroke-width="1.5" stroke-dasharray="3 4"/>
+ <g transform="translate(2 0)">
+  <use href="#blue"/>
+  <path d="M23 49C-25 -6 71 -6 23 49M87 49C39 -6 135 -6 87 49" fill="none" stroke="#b53a31" stroke-width="2.9"/>
+  <path d="M18 3l10 5-10 5zM82 3l10 5-10 5z" fill="#b53a31"/>
+  <use href="#rooms"/><use href="#robot" x="23" y="49"/>
+ </g>
+ <g transform="translate(124 0)">
+  <use href="#blue"/>
+  <path d="M23 49C25 -6 85 -6 87 49M87 49C75 22 35 22 23 49" fill="none" stroke="#b53a31" stroke-width="2.9"/>
+  <path d="M50 3l9 5-9 5zM60 24l-9 5 9 5z" fill="#b53a31"/>
+  <use href="#rooms"/><use href="#robot" x="87" y="49"/>
+ </g>
+ <g fill="#192f43" font-family="Georgia,serif" font-size="15" text-anchor="middle"><text x="57" y="111">World A</text><text x="179" y="111">World B</text></g>
+</svg>
