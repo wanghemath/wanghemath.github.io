@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="114" viewBox="0 0 236 114" role="img" aria-labelledby="title desc">
+ <title id="title">A star and a path on four vertices</title>
+ <desc id="desc">On the left, A joins B, C and D. On the right, the vertices form a path from A through B and C to D.</desc>
+ <path d="M118 12V102" stroke="#d8e1df" stroke-width="1.4"/>
+ <g fill="none" stroke="#172f43" stroke-width="3.2" stroke-linejoin="round">
+  <path d="M59 18V63L19 90M59 63L99 90"/>
+  <path d="M135 87L163 27L191 87L219 27"/>
+ </g>
+ <g stroke="#fffefa" stroke-width="1.6">
+  <g fill="#087770"><circle cx="59" cy="63" r="13.5"/><circle cx="135" cy="87" r="13.5"/></g>
+  <g fill="#b45326"><circle cx="59" cy="18" r="13.5"/><circle cx="163" cy="27" r="13.5"/></g>
+  <g fill="#3366a4"><circle cx="19" cy="90" r="13.5"/><circle cx="191" cy="87" r="13.5"/></g>
+  <g fill="#884682"><circle cx="99" cy="90" r="13.5"/><circle cx="219" cy="27" r="13.5"/></g>
+ </g>
+ <g fill="white" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="bold">
+  <text x="59" y="68">A</text><text x="59" y="23">B</text><text x="19" y="95">C</text><text x="99" y="95">D</text>
+  <text x="135" y="92">A</text><text x="163" y="32">B</text><text x="191" y="92">C</text><text x="219" y="32">D</text>
+ </g>
+</svg>
