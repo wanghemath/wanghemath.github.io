@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="114" viewBox="0 0 236 114" role="img" aria-labelledby="title">
+ <title id="title">A torus and a Klein bottle with identical mod-two persistence bars</title>
+ <defs>
+  <g id="surface">
+   <path fill="currentColor" opacity=".08" d="M-35 8h70v58h-70z"/>
+   <path fill="none" stroke="currentColor" stroke-opacity=".38" stroke-width="1.1" d="M-35 37h70M0 8v58M-35 37 0 8M-35 66 35 8M0 66 35 37"/>
+   <path stroke="#203549" stroke-width="2.2" d="M-35 66V8M35 66V8"/>
+   <path fill="#203549" d="M-35 30l-5 11h10zM35 30l-5 11h10z"/>
+   <use href="#seam" y="66"/>
+   <g stroke-width="3.8" stroke-linecap="round">
+    <path stroke="#546979" d="M-45 78h31m-31 7h89"/>
+    <path stroke="#096862" d="M-14 92h45m-45 7h45"/>
+    <path stroke="#a74a2b" d="M-14 106h45"/>
+   </g>
+   <path fill="#546979" d="M49 85l-8-5v10z"/>
+  </g>
+  <g id="seam">
+   <path stroke="currentColor" stroke-width="3" d="M-36 0h72"/>
+   <path fill="currentColor" d="M8 0L-5-6V6z"/>
+  </g>
+ </defs>
+ <g transform="translate(59 0)" color="#096862"><use href="#surface"/><use href="#seam" y="8"/></g>
+ <g transform="translate(177 0)" color="#a74a2b"><use href="#surface"/><use href="#seam" y="8" transform="scale(-1 1)"/></g>
+</svg>
