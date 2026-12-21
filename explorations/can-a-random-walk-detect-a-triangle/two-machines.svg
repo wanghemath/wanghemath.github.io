@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 114" width="236" height="114" role="img" aria-labelledby="title">
+ <title id="title">A star and a triangle with an isolated vertex, each with four vertices and three edges</title>
+ <path d="M118 12V102" stroke="#d8e1df" stroke-width="1.4"/>
+ <g stroke-width="2.8" fill="none" stroke-linejoin="round">
+  <path d="M59 18V66L17 93M59 66L101 93" stroke="#a84522"/>
+  <path d="M177 18L135 93H219Z" stroke="#09615f" fill="#e1f0ec"/>
+ </g>
+ <g stroke-width="2.1" fill="#fffefa">
+  <g stroke="#a84522">
+   <circle cx="59" cy="18" r="12"/><circle cx="17" cy="93" r="12"/><circle cx="101" cy="93" r="12"/><circle cx="59" cy="66" r="12"/>
+  </g>
+  <g stroke="#09615f">
+   <circle cx="177" cy="18" r="12"/><circle cx="135" cy="93" r="12"/><circle cx="219" cy="93" r="12"/>
+  </g>
+  <circle cx="177" cy="66" r="12" stroke="#54697a" fill="#f4f6f6"/>
+ </g>
+ <g text-anchor="middle" font-family="Georgia,serif" font-size="15.5" font-weight="bold" fill="#20364b">
+  <text x="59" y="23.5">A</text><text x="17" y="98.5">B</text><text x="101" y="98.5">C</text><text x="59" y="71.5">D</text>
+  <text x="177" y="23.5">A</text><text x="135" y="98.5">B</text><text x="219" y="98.5">C</text><text x="177" y="71.5">D</text>
+ </g>
+</svg>
