@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="114" viewBox="0 0 236 114" role="img" aria-labelledby="title desc">
+<title id="title">A four-strand Brunnian braid</title>
+<desc id="desc">From left to right the orange strand traces the nested commutator around three fixed posts.</desc>
+<defs><path id="trip" d="M6 42C10 42 10 12 14 12C18 12 18 42 22 42C26 42 26 72 30 72C34 72 34 102 38 102C42 102 42 72 46 72C50 72 50 42 54 42C58 42 58 12 62 12C66 12 66 42 70 42C74 42 74 72 78 72C82 72 82 102 86 102C90 102 90 72 94 72C98 72 98 42 102 42C106 42 106 72 110 72C114 72 114 42 118 42C122 42 122 72 126 72C130 72 130 102 134 102C138 102 138 72 142 72C146 72 146 42 150 42C154 42 154 12 158 12C162 12 162 42 166 42C170 42 170 72 174 72C178 72 178 102 182 102C186 102 186 72 190 72C194 72 194 42 198 42C202 42 202 12 206 12C210 12 210 42 214 42C218 42 218 72 222 72C226 72 226 42 230 42"/></defs><g fill="none" stroke-linecap="round">
+<path stroke="#096862" stroke-width="3.6" d="M6 27H230"/>
+<path stroke="#874a77" stroke-width="3.6" d="M6 57H230"/>
+<path stroke="#366796" stroke-width="3.6" d="M6 87H230"/>
+<use href="#trip" stroke="#fffefa" stroke-width="7.2"/>
+<use href="#trip" stroke="#b55220" stroke-width="3.6"/>
+<g stroke-linecap="butt">
+<path d="M6 27h8" stroke="#fffefa" stroke-width="7.2"/><path d="M5 27h10" stroke="#096862" stroke-width="3.6"/>
+<path d="M38 87h8" stroke="#fffefa" stroke-width="7.2"/><path d="M37 87h10" stroke="#366796" stroke-width="3.6"/>
+<path d="M62 27h8" stroke="#fffefa" stroke-width="7.2"/><path d="M61 27h10" stroke="#096862" stroke-width="3.6"/>
+<path d="M78 87h8" stroke="#fffefa" stroke-width="7.2"/><path d="M77 87h10" stroke="#366796" stroke-width="3.6"/>
+<path d="M110 57h8" stroke="#fffefa" stroke-width="7.2"/><path d="M109 57h10" stroke="#874a77" stroke-width="3.6"/>
+<path d="M134 87h8" stroke="#fffefa" stroke-width="7.2"/><path d="M133 87h10" stroke="#366796" stroke-width="3.6"/>
+<path d="M150 27h8" stroke="#fffefa" stroke-width="7.2"/><path d="M149 27h10" stroke="#096862" stroke-width="3.6"/>
+<path d="M174 87h8" stroke="#fffefa" stroke-width="7.2"/><path d="M173 87h10" stroke="#366796" stroke-width="3.6"/>
+<path d="M206 27h8" stroke="#fffefa" stroke-width="7.2"/><path d="M205 27h10" stroke="#096862" stroke-width="3.6"/>
+<path d="M214 57h8" stroke="#fffefa" stroke-width="7.2"/><path d="M213 57h10" stroke="#874a77" stroke-width="3.6"/>
+</g></g>
+<g fill="#096862"><circle cx="6" cy="27" r="3.6"/><circle cx="230" cy="27" r="3.6"/></g>
+<g fill="#874a77"><circle cx="6" cy="57" r="3.6"/><circle cx="230" cy="57" r="3.6"/></g>
+<g fill="#366796"><circle cx="6" cy="87" r="3.6"/><circle cx="230" cy="87" r="3.6"/></g>
+<g fill="#b55220"><circle cx="6" cy="42" r="3.6"/><circle cx="230" cy="42" r="3.6"/></g>
+</svg>
