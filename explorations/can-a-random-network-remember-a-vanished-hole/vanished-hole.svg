@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="114" viewBox="0 0 236 114" role="img" aria-labelledby="title desc">
+ <title id="title">The light goes out</title>
+ <desc id="desc">A square has one hole. Adding a diagonal creates two filled triangles and removes the hole.</desc>
+ <g stroke-linejoin="round" stroke-linecap="round">
+  <path d="M13 9H87V83H13Z" stroke="#086c65" stroke-width="3.8" fill="#fdf3d8"/>
+  <path d="M68 52A19 19 0 1 1 62 31" fill="none" stroke="#ce8b22" stroke-width="3.2"/>
+  <path d="M56 34L63 24L68 38Z" fill="#ce8b22"/>
+  <path d="M104 46H132M123 37L132 46L123 55" fill="none" stroke="#496172" stroke-width="2.8"/>
+  <path d="M149 9H223V83Z" fill="#b9dfd6"/>
+  <path d="M149 9V83H223Z" fill="#adcedf"/>
+  <path d="M149 9H223V83H149Z" stroke="#182f43" stroke-width="3.8" fill="none"/>
+  <path d="M149 9L223 83" stroke="#aa4f29" stroke-width="4.2"/>
+ </g>
+ <g stroke="#fffefa" stroke-width="1.3">
+  <g fill="#086c65"><circle cx="13" cy="9" r="7"/><circle cx="87" cy="9" r="7"/><circle cx="87" cy="83" r="7"/><circle cx="13" cy="83" r="7"/></g>
+  <g fill="#182f43"><circle cx="149" cy="9" r="7"/><circle cx="223" cy="9" r="7"/><circle cx="223" cy="83" r="7"/><circle cx="149" cy="83" r="7"/></g>
+ </g>
+ <circle cx="50" cy="103" r="10" fill="#fcf0d1"/>
+ <circle cx="50" cy="103" r="6.5" fill="#f4bf52" stroke="#b88125" stroke-width="1.3"/>
+ <circle cx="186" cy="103" r="6.5" fill="#dce6e7" stroke="#97aab4" stroke-width="1.3"/>
+</svg>
