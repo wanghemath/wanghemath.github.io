@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="114" viewBox="0 0 236 114" role="img" aria-labelledby="title">
+ <title id="title">Two independent measurements reduced to one by rounding</title>
+ <defs>
+  <g id="axes">
+   <path d="M-40 -40V40M-20 -40V40M20 -40V40M40 -40V40M-49 -30H49M-49 -15H49M-49 15H49M-49 30H49" stroke="#d8e4e0" stroke-width="1.1"/>
+   <path d="M-51 0H50M0 45V-44" stroke="#536978" stroke-width="1.5"/>
+   <path d="M54 0l-7 -3v6zM0 -48l-3 7h6z" fill="#536978"/>
+  </g>
+ </defs>
+ <g transform="translate(58 58)">
+  <use href="#axes"/>
+  <ellipse rx="42" ry="29" fill="#096862" fill-opacity=".11" stroke="#096862" stroke-width="2.5"/>
+  <path d="M-35 -16V16M-21 -25V25M21 -25V25M35 -16V16M-36 -15H36M-36 15H36" stroke="#096862" stroke-width="1.1" opacity=".72"/>
+  <path d="M-42 0H42M0 -29V29" stroke="#096862" stroke-width="3"/>
+  <g fill="#096862"><circle cx="-42" r="3.4"/><circle cx="42" r="3.4"/></g>
+  <g fill="#f3c464" stroke="#096862" stroke-width="1.6"><circle cy="-29" r="4"/><circle cy="29" r="4"/></g>
+ </g>
+ <g transform="translate(177 58)">
+  <use href="#axes"/>
+  <path d="M-42 0H42" stroke="#a14a2e" stroke-width="4"/>
+  <g fill="#a14a2e"><circle cx="-42" r="3.6"/><circle cx="42" r="3.6"/></g>
+ </g>
+</svg>
