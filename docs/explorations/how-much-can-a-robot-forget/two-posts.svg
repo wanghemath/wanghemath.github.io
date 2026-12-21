@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="114" viewBox="0 0 236 114" role="img" aria-labelledby="title">
+ <title id="title">A robot at its dock after circling two posts in both directions</title>
+ <g fill="none" stroke="#096862" stroke-width="2.6">
+  <ellipse cx="66" cy="57" rx="52" ry="47"/>
+  <ellipse cx="74" cy="57" rx="44" ry="39"/>
+ </g>
+ <g fill="none" stroke="#a74a2b" stroke-width="2.6">
+  <ellipse cx="170" cy="57" rx="52" ry="47"/>
+  <ellipse cx="162" cy="57" rx="44" ry="39"/>
+ </g>
+ <path fill="#096862" d="M63 18l11-5v10zM56 104l11-5v10z"/>
+ <path fill="#a74a2b" d="M180 10l-11-5v10zM173 96l-11-5v10z"/>
+ <g fill="#e3eceb" stroke="#192f43" stroke-width="1.8">
+  <circle cx="70" cy="57" r="10"/><circle cx="166" cy="57" r="10"/>
+ </g>
+ <g fill="#192f43"><circle cx="70" cy="57" r="4"/><circle cx="166" cy="57" r="4"/>
+  <rect x="103" y="48" width="30" height="18" rx="4"/>
+ </g>
+ <rect x="106" y="43" width="24" height="28" rx="8" fill="#f6c553" stroke="#192f43" stroke-width="2"/>
+ <rect x="110" y="47" width="16" height="9" rx="4.5" fill="#192f43"/>
+ <g fill="#fff"><circle cx="114.5" cy="51.5" r="1.65"/><circle cx="121.5" cy="51.5" r="1.65"/></g>
+ <path d="M113 61h10m-10 4h10" stroke="#94641d" stroke-linecap="round" stroke-width="1.7"/>
+</svg>
