@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="114" viewBox="0 0 236 114" role="img" aria-labelledby="title">
+ <title id="title">The unlink and the Borromean rings with identical degree-one barcodes under successive tube fillings</title>
+ <defs>
+  <g id="loop" fill="none">
+   <circle r="24" stroke="#fffefa" stroke-width="9.4"/>
+   <circle r="24" stroke="currentColor" stroke-width="5.2"/>
+  </g>
+  <g id="pendant">
+   <use href="#loop" x="12" y="6.9282" color="#d5901c"/>
+   <use href="#loop" x="-12" y="6.9282" color="#28659f"/>
+   <use href="#loop" y="-13.8564" color="#bc4931"/>
+   <g stroke="#245c86" fill="#fffefa">
+    <path d="M-36 43h24M-36 52h48M-36 61h72" stroke-width="3.7" stroke-linecap="round"/>
+    <g stroke-width="1.35"><circle cx="-12" cy="43" r="2.3"/><circle cx="12" cy="52" r="2.3"/><circle cx="36" cy="61" r="2.3"/></g>
+   </g>
+  </g>
+  <clipPath id="gold-over-red">
+   <circle cx="24" cy="-13.8564" r="12"/>
+   <circle cx="-12" cy="6.9282" r="12"/>
+  </clipPath>
+ </defs>
+ <path d="M118 8v98" stroke="#c5d3d2" stroke-dasharray="3 4"/>
+ <use href="#pendant" x="58" y="44"/>
+ <g transform="translate(178 44)">
+  <use href="#pendant"/>
+  <g clip-path="url(#gold-over-red)"><use href="#loop" x="12" y="6.9282" color="#d5901c"/></g>
+ </g>
+</svg>
