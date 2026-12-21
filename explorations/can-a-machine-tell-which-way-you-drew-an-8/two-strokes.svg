@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="114" viewBox="0 0 236 114" role="img" aria-labelledby="title">
+ <title id="title">Two pens start at the waist of an eight and travel in opposite directions</title>
+ <path d="M118 12V102" stroke="#d8e1df" stroke-width="1.4"/>
+ <g fill="none" stroke="#c9d7da" stroke-width="4">
+  <circle cx="66" cy="34" r="23"/><circle cx="66" cy="80" r="23"/>
+  <circle cx="170" cy="34" r="23"/><circle cx="170" cy="80" r="23"/>
+  <path d="M66 57A23 23 0 1 0 43 34" stroke="#09615f"/>
+  <path d="M170 57A23 23 0 1 0 193 80" stroke="#a64220"/>
+ </g>
+ <path d="M59 11l12-6v12z" fill="#09615f"/>
+ <path d="M177 103l-12 6V97z" fill="#a64220"/>
+ <g fill="#192e43" stroke="#fffefa" stroke-width="1.4">
+  <circle cx="66" cy="57" r="4.5"/><circle cx="170" cy="57" r="4.5"/>
+ </g>
+ <g fill="#f7be41" stroke="#192e43" stroke-width="1.8">
+  <circle cx="43" cy="34" r="5.5"/><circle cx="193" cy="80" r="5.5"/>
+ </g>
+ <g fill="#192e43"><circle cx="43" cy="34" r="1.75"/><circle cx="193" cy="80" r="1.75"/></g>
+</svg>
