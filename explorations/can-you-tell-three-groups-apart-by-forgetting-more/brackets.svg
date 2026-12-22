@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="114" viewBox="0 0 236 114" role="img" aria-labelledby="title">
+ <title id="title">The bracket ranks are six, five and three. The fourth Chen ranks are fifteen, sixteen and eighteen.</title>
+ <defs>
+  <g id="base" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M0 -36 32 21H-32Z" fill="currentColor" fill-opacity=".07" stroke="none"/>
+   <path d="M-32 21 0 1 32 21Z" fill="currentColor" fill-opacity=".11"/>
+  </g>
+  <g id="vertices" fill="currentColor" stroke="#fffefa" stroke-width="1.5">
+   <circle cy="-36" r="4.5"/><circle cx="32" cy="21" r="4.5"/>
+   <circle cy="1" r="4.5"/><circle cx="-32" cy="21" r="4.5"/>
+  </g>
+ </defs>
+ <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" font-family="Georgia,serif" font-size="19" font-weight="600" text-anchor="middle">
+  <g transform="translate(40 48)" color="#096862">
+   <use href="#base"/>
+   <path d="M-32 21 0 -36 32 21M0 -36V1"/>
+   <use href="#vertices"/>
+   <text y="52" stroke="none" fill="currentColor">15</text>
+  </g>
+  <g transform="translate(118 48)" color="#365d99">
+   <use href="#base"/>
+   <path d="M-32 21 0 -36V1"/><path d="M0 -36 32 21" stroke="#82949e" stroke-width="1.6" stroke-dasharray="3 4"/>
+   <use href="#vertices"/>
+   <text y="52" stroke="none" fill="currentColor">16</text>
+  </g>
+  <g transform="translate(196 48)" color="#a64220">
+   <use href="#base"/>
+   <path d="M-32 21 0 -36 32 21M0 -36V1" stroke="#82949e" stroke-width="1.6" stroke-dasharray="3 4"/>
+   <use href="#vertices"/>
+   <text y="52" stroke="none" fill="currentColor">18</text>
+  </g>
+ </g>
+</svg>
