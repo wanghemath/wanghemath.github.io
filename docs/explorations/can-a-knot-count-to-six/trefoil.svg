@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="236" height="114" viewBox="0 0 236 114" role="img" aria-labelledby="title desc">
+ <title id="title">The trefoil and the sixth roots of unity</title>
+ <desc id="desc">The two roots of the trefoil’s Alexander polynomial lie sixty degrees above and below the positive real axis.</desc>
+ <defs>
+  <path id="knot" d="M59 48.4C64.79 48.4 70.59 49.26 75.95 50.91C81.32 52.55 86.26 54.98 90.42 57.95C94.58 60.92 97.96 64.44 100.33 68.17C102.7 71.9 104.06 75.83 104.35 79.58C104.65 83.33 103.87 86.89 102.13 89.9C100.39 92.91 97.69 95.37 94.3 96.99C90.91 98.61 86.82 99.4 82.41 99.21C78 99.02 73.26 97.86 68.61 95.74C63.95 93.62 59.38 90.56 55.27 86.73C51.16 82.9 47.52 78.32 44.62 73.3C41.73 68.28 39.58 62.83 38.32 57.36C37.06 51.89 36.69 46.4 37.18 41.31C37.68 36.22 39.04 31.54 41.08 27.62C43.12 23.7 45.85 20.56 48.95 18.43C52.05 16.31 55.52 15.2 59 15.2C62.48 15.2 65.95 16.31 69.05 18.43C72.15 20.56 74.88 23.7 76.92 27.62C78.96 31.54 80.32 36.22 80.82 41.31C81.31 46.4 80.94 51.89 79.68 57.36C78.42 62.83 76.27 68.28 73.38 73.3C70.48 78.32 66.84 82.9 62.73 86.73C58.62 90.56 54.05 93.62 49.39 95.74C44.74 97.86 40 99.02 35.59 99.21C31.18 99.4 27.09 98.61 23.7 96.99C20.31 95.37 17.61 92.91 15.87 89.9C14.13 86.89 13.35 83.33 13.65 79.58C13.94 75.83 15.3 71.9 17.67 68.17C20.04 64.44 23.42 60.92 27.58 57.95C31.74 54.98 36.68 52.55 42.05 50.91C47.41 49.26 53.21 48.4 59 48.4Z"/>
+  <path id="over" d="M71.75 97.02C67.4 95.45 63.05 93.03 59 89.9C54.95 86.77 51.22 82.91 48.05 78.57M80.36 37.95C81.17 42.5 81.26 47.48 80.56 52.55C79.87 57.62 78.4 62.78 76.23 67.69M24.89 60.03C28.43 57.05 32.7 54.49 37.44 52.55C42.17 50.61 47.38 49.31 52.72 48.73"/>
+ </defs>
+ <path d="M118 10V104" stroke="#d8e1df" stroke-width="1.4"/>
+ <g fill="none" stroke-linejoin="round">
+  <use xlink:href="#knot" stroke="#153d4b" stroke-width="9"/>
+  <use xlink:href="#knot" stroke="#118379" stroke-width="5.8"/>
+  <use xlink:href="#over" stroke="#fffefa" stroke-width="15"/>
+  <use xlink:href="#over" stroke="#153d4b" stroke-width="9"/>
+  <use xlink:href="#over" stroke="#118379" stroke-width="5.8"/>
+ </g>
+ <g transform="translate(178 57)">
+  <path d="M-52 0H52M0 -51V51" stroke="#c2cfce" stroke-width="1.6"/>
+  <circle r="44" fill="none" stroke="#193b53" stroke-width="2.6"/>
+  <path d="M44 0 22 -38.105H-22L-44 0 -22 38.105H22Z" fill="none" stroke="#87a1b6" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <path d="M22 -38.105 0 0 22 38.105" fill="none" stroke="#b44c20" stroke-width="2.6"/>
+  <circle r="3" fill="#193b53"/>
+  <g fill="#385b93" stroke="#fffefa" stroke-width="1.5">
+   <circle cx="-44" r="5.6"/><circle cx="44" r="5.6"/>
+   <circle cx="-22" cy="38.105" r="5.6"/><circle cx="-22" cy="-38.105" r="5.6"/>
+  </g>
+  <g fill="#c15421" stroke="#fffefa" stroke-width="2">
+   <circle cx="22" cy="-38.105" r="8.3"/><circle cx="22" cy="38.105" r="8.3"/>
+  </g>
+ </g>
+</svg>
