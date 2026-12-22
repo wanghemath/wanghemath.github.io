@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="114" viewBox="0 0 236 114" role="img" aria-labelledby="title desc">
+ <title id="title">Two Brownian paths and their braid</title>
+ <desc id="desc">A sample of the two particle trails on the left, with dashed trips home. On the right the same winding survives as a single clockwise twist.</desc>
+ <path d="M118 9V105" stroke="#d8e1df" stroke-width="1.4"/>
+ <g stroke="#e2e9e5" stroke-width="1" fill="none">
+  <path d="M13 12V102M36 12V102M59 12V102M82 12V102M105 12V102M9 12H109M9 34H109M9 56H109M9 78H109M9 100H109"/>
+ </g>
+ <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M25,44 33,52 18,60 17,57 14,56 16,63 18,61 17,60 25,48 27,45 32,52 43,57 50,45 53,51 46,53 46,61 45,62 51,60 74,63 76,64 83,60 63,60 49,62 48,72 18,71 19,75 16,81 22,84 27,82 17,91" stroke="#08766e" stroke-width="3.35"/>
+  <path d="M17,91L25,44" stroke="#08766e" stroke-width="1.9" stroke-dasharray="4 4"/>
+  <path d="M71,44 70,53 60,71 38,70 39,65 41,64 39,68 43,71 40,64 37,66 35,69 31,75 34,77 27,60 12,56 12,58 16,55 14,45 21,62 20,41 18,24 36,29 26,23 59,37 59,43 71,46 76,49 78,63 87,71 106,68" stroke="#bf5427" stroke-width="3.35"/>
+  <path d="M106,68L71,44" stroke="#bf5427" stroke-width="1.9" stroke-dasharray="4 4"/>
+  <circle cx="25" cy="44" r="5.1" fill="#fffefa" stroke="#08766e" stroke-width="2.9"/>
+  <circle cx="17" cy="91" r="5.9" fill="#08766e" stroke="#fffefa" stroke-width="1.6"/>
+  <circle cx="71" cy="44" r="5.1" fill="#fffefa" stroke="#bf5427" stroke-width="2.9"/>
+  <circle cx="106" cy="68" r="5.9" fill="#bf5427" stroke="#fffefa" stroke-width="1.6"/>
+ </g>
+ <g fill="none">
+  <path d="M139 13H215M139 101H215" stroke="#becfcd" stroke-width="2"/>
+  <path d="M150 101C150 83 204 75 204 57S150 31 150 13" stroke="#08766e" stroke-width="8"/>
+  <path d="M204 101C204 83 150 75 150 57S204 31 204 13" stroke="#fffefa" stroke-width="14"/>
+  <path d="M204 101C204 83 150 75 150 57S204 31 204 13" stroke="#bf5427" stroke-width="8"/>
+  <path d="M204 57C204 39 150 31 150 13" stroke="#fffefa" stroke-width="14"/>
+  <path d="M204 57C204 39 150 31 150 13" stroke="#08766e" stroke-width="8"/>
+ </g>
+ <g stroke="#fffefa" stroke-width="1.6">
+  <g fill="#08766e"><circle cx="150" cy="101" r="6.5"/><circle cx="150" cy="13" r="6.5"/></g>
+  <g fill="#bf5427"><circle cx="204" cy="101" r="6.5"/><circle cx="204" cy="13" r="6.5"/></g>
+ </g>
+</svg>
