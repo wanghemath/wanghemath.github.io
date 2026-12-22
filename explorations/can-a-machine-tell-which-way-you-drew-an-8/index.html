@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="author" content="He Wang">
 <meta name="description" content="Draw an eight, reverse the stroke, and train a classifier. Explore how signed area, path signatures, and Lie brackets capture the order of a gesture.">
-<title>Can a Machine Tell Which Way You Drew an 8? · He Wang</title>
+<title>Which Way Did You Draw the 8? · He Wang</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 2 28H30L16 3 16 19 2 28 M16 19 30 28' fill='none' stroke='%23192e43' stroke-width='2'/%3E%3Ccircle cx='16' cy='19' r='4' fill='%23883625'/%3E%3C/svg%3E">
 <style>
 /*
@@ -450,7 +450,7 @@ h1 span{white-space:nowrap}
 <main><article>
 <div class="title">
 <a class="kicker" href="https://wanghemath.github.io/explorations/#machine-learning">Mathematics of Machine Learning</a>
-<h1>Can a Machine Tell <span>Which Way</span> You Drew an 8?</h1>
+<h1><span>Which Way</span> Did You Draw the 8?</h1>
 <p class="subtitle">From handwritten gestures to path signatures, Lie algebras, and machine learning</p>
 <p class="byline">By <a href="https://wanghemath.github.io/" rel="author">He Wang</a></p></div>
 <p class="opening">Two pens start at the waist of an eight. They trace the very same curve in opposite directions. When the ink dries, can you tell which pen went counterclockwise around the upper loop?</p>
@@ -465,7 +465,7 @@ h1 span{white-space:nowrap}
 <figcaption>Each pen draws the entire eight without lifting. The gray line is the route still to come. The finished images use the same ink width and contain no arrows, timestamps, or pressure marks.</figcaption>
 </figure>
 <div class="prose">
-<p>In <a href="https://wanghemath.github.io/explorations/reading-digits/">Can a computer tell 0 from 8?</a> we looked at holes in a finished image. Here we know the digit already. Our question concerns the hand that drew it.</p>
+<p>In <a href="https://wanghemath.github.io/explorations/reading-digits/">How a Computer Reads 0 and 8</a>, we looked at holes in a finished image. Here we know the digit already. Our question concerns the hand that drew it.</p>
 <p>You will train a classifier, inspect the numbers it uses, and see how a model that learns every training example can get every test example wrong. The figures tell the main story. Open the proofs for the calculus and algebra behind them.</p>
 </div>
 <nav class="contents" id="contents" aria-label="Eight sections"><h2>In this article</h2>
@@ -584,7 +584,7 @@ h1 span{white-space:nowrap}
 <div class="prose">
 <h3>Two descriptions of a walk</h3>
 <p>In the <em>free group</em> on <i>a</i> and <i>b</i>, we can erase adjacent inverse pairs. A step followed immediately by its reversal leaves no trace in the reduced word. The square word has no such pair, so it remains nontrivial. In the additive group ℤ², recording the displacement also imposes <i>ab</i> = <i>ba</i>. The commutator disappears.</p>
-<p>We met these two descriptions in <a href="https://wanghemath.github.io/explorations/can-a-random-walk-detect-a-triangle/#four">Can a Random Walk Detect a Triangle?</a> Here we want a sequence of numerical features between those extremes. The first should give the endpoint relative to the start. The next should remember the difference between the two orders.</p>
+<p>We met these two descriptions in <a href="https://wanghemath.github.io/explorations/can-a-random-walk-detect-a-triangle/#four">Counting Triangles with Random Walks</a>. Here we want a sequence of numerical features between those extremes. The first should give the endpoint relative to the start. The next should remember the difference between the two orders.</p>
 <details class="proof"><summary>What does it mean to invert a word?</summary>
 <p>To undo <i>ab</i>, step south and then west. The inverse is <i>b</i><sup>−1</sup><i>a</i><sup>−1</sup>. For any word, reverse the list and invert every letter. Drawing the inverse from the origin gives the reversed route translated so it starts at zero. For a closed word the translation is zero.</p></details>
 </div></section>
