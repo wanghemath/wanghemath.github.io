@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="114" viewBox="0 0 236 114" role="img" aria-labelledby="title desc">
+ <title id="title">Five clocks at two link strengths</title>
+ <desc id="desc">Starting one fifth of a turn apart, the five hands settle into an uneven twist at 92% strength and align at 91%. The top link is shown in copper.</desc>
+ <path d="M118 8V106" fill="none" stroke="#d8e1df" stroke-width="1.4"/>
+ <g>
+  <path d="M32.73,18.21 L17.10,66.29 L58.00,96.00 L98.90,66.29 L83.27,18.21" fill="none" stroke="#769b96" stroke-width="3.2"/>
+  <path d="M32.73,18.21 L83.27,18.21" stroke="#b24c22" stroke-width="3.1"/>
+  <g transform="translate(32.73,18.21)">
+   <circle r="12.7" fill="#fffefa" stroke="#172f43" stroke-width="1.7"/>
+   <path d="M0 -11v2 M0 11v-2 M11 0h-2 M-11 0h2" stroke="#75908e" stroke-width="1.25"/>
+   <g transform="rotate(-10.5298)" fill="#07675f">
+    <path d="M-1.6 -1.25H5.4V-3L10.4 0 5.4 3V1.25H-1.6Z"/><circle r="2.05"/>
+   </g>
+  </g>
+  <g transform="translate(17.10,66.29)">
+   <circle r="12.7" fill="#fffefa" stroke="#172f43" stroke-width="1.7"/>
+   <path d="M0 -11v2 M0 11v-2 M11 0h-2 M-11 0h2" stroke="#75908e" stroke-width="1.25"/>
+   <g transform="rotate(-77.2649)" fill="#07675f">
+    <path d="M-1.6 -1.25H5.4V-3L10.4 0 5.4 3V1.25H-1.6Z"/><circle r="2.05"/>
+   </g>
+  </g>
+  <g transform="translate(58.00,96.00)">
+   <circle r="12.7" fill="#fffefa" stroke="#172f43" stroke-width="1.7"/>
+   <path d="M0 -11v2 M0 11v-2 M11 0h-2 M-11 0h2" stroke="#75908e" stroke-width="1.25"/>
+   <g transform="rotate(-144.0000)" fill="#07675f">
+    <path d="M-1.6 -1.25H5.4V-3L10.4 0 5.4 3V1.25H-1.6Z"/><circle r="2.05"/>
+   </g>
+  </g>
+  <g transform="translate(98.90,66.29)">
+   <circle r="12.7" fill="#fffefa" stroke="#172f43" stroke-width="1.7"/>
+   <path d="M0 -11v2 M0 11v-2 M11 0h-2 M-11 0h2" stroke="#75908e" stroke-width="1.25"/>
+   <g transform="rotate(-210.7351)" fill="#07675f">
+    <path d="M-1.6 -1.25H5.4V-3L10.4 0 5.4 3V1.25H-1.6Z"/><circle r="2.05"/>
+   </g>
+  </g>
+  <g transform="translate(83.27,18.21)">
+   <circle r="12.7" fill="#fffefa" stroke="#172f43" stroke-width="1.7"/>
+   <path d="M0 -11v2 M0 11v-2 M11 0h-2 M-11 0h2" stroke="#75908e" stroke-width="1.25"/>
+   <g transform="rotate(-277.4702)" fill="#07675f">
+    <path d="M-1.6 -1.25H5.4V-3L10.4 0 5.4 3V1.25H-1.6Z"/><circle r="2.05"/>
+   </g>
+  </g>
+  <text x="58" y="61" fill="#944020" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="16">92%</text>
+ </g>
+ <g>
+  <path d="M152.73,18.21 L137.10,66.29 L178.00,96.00 L218.90,66.29 L203.27,18.21" fill="none" stroke="#769b96" stroke-width="3.2"/>
+  <path d="M152.73,18.21 L203.27,18.21" stroke="#b24c22" stroke-width="3.1"/>
+  <g transform="translate(152.73,18.21)">
+   <circle r="12.7" fill="#fffefa" stroke="#172f43" stroke-width="1.7"/>
+   <path d="M0 -11v2 M0 11v-2 M11 0h-2 M-11 0h2" stroke="#75908e" stroke-width="1.25"/>
+   <g transform="rotate(-144.0000)" fill="#07675f">
+    <path d="M-1.6 -1.25H5.4V-3L10.4 0 5.4 3V1.25H-1.6Z"/><circle r="2.05"/>
+   </g>
+  </g>
+  <g transform="translate(137.10,66.29)">
+   <circle r="12.7" fill="#fffefa" stroke="#172f43" stroke-width="1.7"/>
+   <path d="M0 -11v2 M0 11v-2 M11 0h-2 M-11 0h2" stroke="#75908e" stroke-width="1.25"/>
+   <g transform="rotate(-144.0000)" fill="#07675f">
+    <path d="M-1.6 -1.25H5.4V-3L10.4 0 5.4 3V1.25H-1.6Z"/><circle r="2.05"/>
+   </g>
+  </g>
+  <g transform="translate(178.00,96.00)">
+   <circle r="12.7" fill="#fffefa" stroke="#172f43" stroke-width="1.7"/>
+   <path d="M0 -11v2 M0 11v-2 M11 0h-2 M-11 0h2" stroke="#75908e" stroke-width="1.25"/>
+   <g transform="rotate(-144.0000)" fill="#07675f">
+    <path d="M-1.6 -1.25H5.4V-3L10.4 0 5.4 3V1.25H-1.6Z"/><circle r="2.05"/>
+   </g>
+  </g>
+  <g transform="translate(218.90,66.29)">
+   <circle r="12.7" fill="#fffefa" stroke="#172f43" stroke-width="1.7"/>
+   <path d="M0 -11v2 M0 11v-2 M11 0h-2 M-11 0h2" stroke="#75908e" stroke-width="1.25"/>
+   <g transform="rotate(-144.0000)" fill="#07675f">
+    <path d="M-1.6 -1.25H5.4V-3L10.4 0 5.4 3V1.25H-1.6Z"/><circle r="2.05"/>
+   </g>
+  </g>
+  <g transform="translate(203.27,18.21)">
+   <circle r="12.7" fill="#fffefa" stroke="#172f43" stroke-width="1.7"/>
+   <path d="M0 -11v2 M0 11v-2 M11 0h-2 M-11 0h2" stroke="#75908e" stroke-width="1.25"/>
+   <g transform="rotate(-144.0000)" fill="#07675f">
+    <path d="M-1.6 -1.25H5.4V-3L10.4 0 5.4 3V1.25H-1.6Z"/><circle r="2.05"/>
+   </g>
+  </g>
+  <text x="178" y="61" fill="#944020" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="16">91%</text>
+ </g>
+</svg>
