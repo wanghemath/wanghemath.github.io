@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="114" viewBox="0 0 236 114" role="img" aria-labelledby="title desc">
+ <title id="title">One dance filmed with sixteen frames and with four</title>
+ <desc id="desc">Dancer A in teal and dancer B in rust stand side by side. A third dancer runs once round A and once round B, then round each again the other way; its path is drawn as two faint circles. Left: sixteen frames joined by straight lines follow both loops, so the film keeps the dance’s braid. Right: four frames joined by straight lines cut across in an hourglass that goes round neither A nor B, so the film loses the tangle.</desc>
+ <path d="M118 8V106" stroke="#d8e1df" stroke-width="1.4"/>
+ <g transform="translate(8 0)">
+  <circle cx="27" cy="57" r="24" fill="none" stroke="#5f7f9c" stroke-opacity=".4" stroke-width="1.5"/>
+  <circle cx="75" cy="57" r="24" fill="none" stroke="#5f7f9c" stroke-opacity=".4" stroke-width="1.5"/>
+  <path d="M43.97 40.03L10.03 40.03L10.03 73.97L43.97 73.97L58.03 73.97L91.97 73.97L91.97 40.03L58.03 40.03L43.97 73.97L10.03 73.97L10.03 40.03L43.97 40.03L58.03 40.03L91.97 40.03L91.97 73.97L58.03 73.97Z" fill="none" stroke="#5f7f9c" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="43.97" cy="40.03" r="2.7" fill="#fffefa" stroke="#5f7f9c" stroke-width="1.5"/>
+  <circle cx="10.03" cy="40.03" r="2.7" fill="#fffefa" stroke="#5f7f9c" stroke-width="1.5"/>
+  <circle cx="10.03" cy="73.97" r="2.7" fill="#fffefa" stroke="#5f7f9c" stroke-width="1.5"/>
+  <circle cx="43.97" cy="73.97" r="2.7" fill="#fffefa" stroke="#5f7f9c" stroke-width="1.5"/>
+  <circle cx="58.03" cy="73.97" r="2.7" fill="#fffefa" stroke="#5f7f9c" stroke-width="1.5"/>
+  <circle cx="91.97" cy="73.97" r="2.7" fill="#fffefa" stroke="#5f7f9c" stroke-width="1.5"/>
+  <circle cx="91.97" cy="40.03" r="2.7" fill="#fffefa" stroke="#5f7f9c" stroke-width="1.5"/>
+  <circle cx="58.03" cy="40.03" r="2.7" fill="#fffefa" stroke="#5f7f9c" stroke-width="1.5"/>
+  <circle cx="27" cy="57" r="7.5" fill="#0c7069" stroke="#192e43" stroke-opacity=".55" stroke-width="1.2"/>
+  <circle cx="75" cy="57" r="7.5" fill="#b24c26" stroke="#192e43" stroke-opacity=".55" stroke-width="1.2"/>
+ </g>
+ <g transform="translate(126 0)">
+  <circle cx="27" cy="57" r="24" fill="none" stroke="#5f7f9c" stroke-opacity=".4" stroke-width="1.5"/>
+  <circle cx="75" cy="57" r="24" fill="none" stroke="#5f7f9c" stroke-opacity=".4" stroke-width="1.5"/>
+  <path d="M19.58 34.17L82.42 79.83L19.58 79.83L82.42 34.17Z" fill="none" stroke="#5f7f9c" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="19.58" cy="34.17" r="2.7" fill="#fffefa" stroke="#5f7f9c" stroke-width="1.5"/>
+  <circle cx="82.42" cy="79.83" r="2.7" fill="#fffefa" stroke="#5f7f9c" stroke-width="1.5"/>
+  <circle cx="19.58" cy="79.83" r="2.7" fill="#fffefa" stroke="#5f7f9c" stroke-width="1.5"/>
+  <circle cx="82.42" cy="34.17" r="2.7" fill="#fffefa" stroke="#5f7f9c" stroke-width="1.5"/>
+  <circle cx="27" cy="57" r="7.5" fill="#0c7069" stroke="#192e43" stroke-opacity=".55" stroke-width="1.2"/>
+  <circle cx="75" cy="57" r="7.5" fill="#b24c26" stroke="#192e43" stroke-opacity=".55" stroke-width="1.2"/>
+ </g>
+</svg>

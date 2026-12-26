@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="114" viewBox="0 0 236 114" role="img" aria-labelledby="title desc">
+ <title id="title">Two short records, each with one large jump</title>
+ <desc id="desc">Left, machine A: the jump is followed by a half-size echo. Right, machine B: the same values in reverse order, so a half-size copy comes before the jump.</desc>
+ <path d="M118 8V106" stroke="#d8e1df" stroke-width="1.4"/>
+ <g stroke="#c9d6d3" stroke-width="1.6" fill="none">
+  <path d="M7 88H110M104.5 84L110 88L104.5 92"/>
+  <path d="M126 88H229M223.5 84L229 88L223.5 92"/>
+ </g>
+ <g stroke-linecap="round">
+  <path d="M15.0 88V81.0" stroke="#8a9ba6" stroke-width="2.6"/><circle cx="15.0" cy="81.0" r="3.4" fill="#8a9ba6"/>
+  <path d="M29.5 88V97.4" stroke="#8a9ba6" stroke-width="2.6"/><circle cx="29.5" cy="97.4" r="3.4" fill="#8a9ba6"/>
+  <path d="M44.0 88V83.3" stroke="#8a9ba6" stroke-width="2.6"/><circle cx="44.0" cy="83.3" r="3.4" fill="#8a9ba6"/>
+  <path d="M58.5 88V17.5" stroke="#0c7069" stroke-width="3.6"/><circle cx="58.5" cy="17.5" r="5" fill="#0c7069"/>
+  <path d="M73.0 88V52.8" stroke="#0c7069" stroke-width="3.6"/><circle cx="73.0" cy="52.8" r="5" fill="#0c7069"/>
+  <path d="M87.5 88V95.0" stroke="#8a9ba6" stroke-width="2.6"/><circle cx="87.5" cy="95.0" r="3.4" fill="#8a9ba6"/>
+  <path d="M102.0 88V82.1" stroke="#8a9ba6" stroke-width="2.6"/><circle cx="102.0" cy="82.1" r="3.4" fill="#8a9ba6"/>
+  <path d="M133.0 88V82.1" stroke="#8a9ba6" stroke-width="2.6"/><circle cx="133.0" cy="82.1" r="3.4" fill="#8a9ba6"/>
+  <path d="M147.5 88V95.0" stroke="#8a9ba6" stroke-width="2.6"/><circle cx="147.5" cy="95.0" r="3.4" fill="#8a9ba6"/>
+  <path d="M162.0 88V52.8" stroke="#b24c26" stroke-width="3.6"/><circle cx="162.0" cy="52.8" r="5" fill="#b24c26"/>
+  <path d="M176.5 88V17.5" stroke="#b24c26" stroke-width="3.6"/><circle cx="176.5" cy="17.5" r="5" fill="#b24c26"/>
+  <path d="M191.0 88V83.3" stroke="#8a9ba6" stroke-width="2.6"/><circle cx="191.0" cy="83.3" r="3.4" fill="#8a9ba6"/>
+  <path d="M205.5 88V97.4" stroke="#8a9ba6" stroke-width="2.6"/><circle cx="205.5" cy="97.4" r="3.4" fill="#8a9ba6"/>
+  <path d="M220.0 88V81.0" stroke="#8a9ba6" stroke-width="2.6"/><circle cx="220.0" cy="81.0" r="3.4" fill="#8a9ba6"/>
+ </g>
+ <g font-family="Georgia,serif" font-size="17" font-weight="bold">
+  <text x="9" y="25" fill="#0c7069">A</text><text x="127" y="25" fill="#b24c26">B</text>
+ </g>
+</svg>

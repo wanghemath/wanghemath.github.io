@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="114" viewBox="0 0 236 114" role="img" aria-labelledby="title desc">
+ <title id="title">Two diagrams of three rings with the same shadow</title>
+ <desc id="desc">In both diagrams every pair of rings is unlinked. Left: each ring passes over the next around a cycle, and the three rings hold together as the Borromean rings. Right: one ring lies above the other two, and the rings come apart.</desc>
+ <defs>
+  <circle id="r1" cx="0" cy="-12" r="26"/>
+  <circle id="r2" cx="-13.86" cy="12" r="26"/>
+  <circle id="r3" cx="13.86" cy="12" r="26"/>
+  <clipPath id="h0"><circle cx="-25.98" cy="-11" r="6.6"/></clipPath><clipPath id="c0"><circle cx="-25.98" cy="-11" r="8.2"/></clipPath>
+  <clipPath id="h1"><circle cx="12.12" cy="11" r="6.6"/></clipPath><clipPath id="c1"><circle cx="12.12" cy="11" r="8.2"/></clipPath>
+  <clipPath id="h2"><circle cx="-12.12" cy="11" r="6.6"/></clipPath><clipPath id="c2"><circle cx="-12.12" cy="11" r="8.2"/></clipPath>
+  <clipPath id="h3"><circle cx="25.98" cy="-11" r="6.6"/></clipPath><clipPath id="c3"><circle cx="25.98" cy="-11" r="8.2"/></clipPath>
+  <clipPath id="h4"><circle cx="-0" cy="34" r="6.6"/></clipPath><clipPath id="c4"><circle cx="-0" cy="34" r="8.2"/></clipPath>
+  <clipPath id="h5"><circle cx="0" cy="-10" r="6.6"/></clipPath><clipPath id="c5"><circle cx="0" cy="-10" r="8.2"/></clipPath>
+ </defs>
+ <path d="M118 10V104" stroke="#d8e1df" stroke-width="1.4"/>
+ <g fill="none" transform="translate(59 57)">
+  <use href="#r1" stroke="#fffefa" stroke-width="9.4"/><use href="#r1" stroke="#0c7069" stroke-width="5.2"/>
+  <use href="#r2" stroke="#fffefa" stroke-width="9.4"/><use href="#r2" stroke="#b24c26" stroke-width="5.2"/>
+  <use href="#r3" stroke="#fffefa" stroke-width="9.4"/><use href="#r3" stroke="#3a5e98" stroke-width="5.2"/>
+  <use href="#r1" clip-path="url(#h0)" stroke="#fffefa" stroke-width="9.4"/><use href="#r1" clip-path="url(#c0)" stroke="#0c7069" stroke-width="5.2"/>
+  <use href="#r1" clip-path="url(#h1)" stroke="#fffefa" stroke-width="9.4"/><use href="#r1" clip-path="url(#c1)" stroke="#0c7069" stroke-width="5.2"/>
+  <use href="#r3" clip-path="url(#h2)" stroke="#fffefa" stroke-width="9.4"/><use href="#r3" clip-path="url(#c2)" stroke="#3a5e98" stroke-width="5.2"/>
+  <use href="#r3" clip-path="url(#h3)" stroke="#fffefa" stroke-width="9.4"/><use href="#r3" clip-path="url(#c3)" stroke="#3a5e98" stroke-width="5.2"/>
+  <use href="#r2" clip-path="url(#h4)" stroke="#fffefa" stroke-width="9.4"/><use href="#r2" clip-path="url(#c4)" stroke="#b24c26" stroke-width="5.2"/>
+  <use href="#r2" clip-path="url(#h5)" stroke="#fffefa" stroke-width="9.4"/><use href="#r2" clip-path="url(#c5)" stroke="#b24c26" stroke-width="5.2"/>
+ </g>
+ <g fill="none" transform="translate(177 57)">
+  <use href="#r1" stroke="#fffefa" stroke-width="9.4"/><use href="#r1" stroke="#0c7069" stroke-width="5.2"/>
+  <use href="#r2" stroke="#fffefa" stroke-width="9.4"/><use href="#r2" stroke="#b24c26" stroke-width="5.2"/>
+  <use href="#r3" stroke="#fffefa" stroke-width="9.4"/><use href="#r3" stroke="#3a5e98" stroke-width="5.2"/>
+  <use href="#r1" clip-path="url(#h0)" stroke="#fffefa" stroke-width="9.4"/><use href="#r1" clip-path="url(#c0)" stroke="#0c7069" stroke-width="5.2"/>
+  <use href="#r1" clip-path="url(#h1)" stroke="#fffefa" stroke-width="9.4"/><use href="#r1" clip-path="url(#c1)" stroke="#0c7069" stroke-width="5.2"/>
+  <use href="#r1" clip-path="url(#h2)" stroke="#fffefa" stroke-width="9.4"/><use href="#r1" clip-path="url(#c2)" stroke="#0c7069" stroke-width="5.2"/>
+  <use href="#r1" clip-path="url(#h3)" stroke="#fffefa" stroke-width="9.4"/><use href="#r1" clip-path="url(#c3)" stroke="#0c7069" stroke-width="5.2"/>
+  <use href="#r2" clip-path="url(#h4)" stroke="#fffefa" stroke-width="9.4"/><use href="#r2" clip-path="url(#c4)" stroke="#b24c26" stroke-width="5.2"/>
+  <use href="#r2" clip-path="url(#h5)" stroke="#fffefa" stroke-width="9.4"/><use href="#r2" clip-path="url(#c5)" stroke="#b24c26" stroke-width="5.2"/>
+ </g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="114" viewBox="0 0 236 114" role="img" aria-labelledby="title desc">
+ <title id="title">Two bus days with the same average gap</title>
+ <desc id="desc">Left: evenly spaced buses, so every gap gives the same small triangle of waits. Right: bunched buses with one long gap, whose large triangle holds most of the passengers and their longest waits.</desc>
+ <path d="M118 8V106" stroke="#d8e1df" stroke-width="1.4"/>
+ <g stroke="#c9d6d3" stroke-width="1.6">
+  <path d="M6 92H112"/>
+  <path d="M124 92H230"/>
+ </g>
+ <g fill="#0c7069" fill-opacity=".14" stroke="#0c7069" stroke-width="1.6" stroke-linejoin="round">
+  <path d="M9 92V72L29 92Z"/><path d="M29 92V72L49 92Z"/><path d="M49 92V72L69 92Z"/><path d="M69 92V72L89 92Z"/><path d="M89 92V72L109 92Z"/>
+  <path d="M127 92V87L132 92Z"/><path d="M132 92V88L136 92Z"/><path d="M208 92V86L214 92Z"/><path d="M214 92V79L227 92Z"/>
+ </g>
+ <path d="M136 92V20L208 92Z" fill="#b24c26" fill-opacity=".16" stroke="#b24c26" stroke-width="1.8" stroke-linejoin="round"/>
+ <g stroke="#172f43" stroke-width="2.2" stroke-linecap="round">
+  <path d="M9 93V99M29 93V99M49 93V99M69 93V99M89 93V99M109 93V99"/>
+  <path d="M127 93V99M132 93V99M136 93V99M208 93V99M214 93V99M227 93V99"/>
+ </g>
+ <g fill="#b24c26" stroke="#fff" stroke-width="1.2">
+  <circle cx="15" cy="78" r="3.4"/><circle cx="43" cy="86" r="3.4"/><circle cx="59" cy="82" r="3.4"/><circle cx="73" cy="76" r="3.4"/><circle cx="101" cy="84" r="3.4"/>
+  <circle cx="129" cy="89" r="3.4"/><circle cx="150" cy="34" r="3.4"/><circle cx="172" cy="56" r="3.4"/><circle cx="195" cy="79" r="3.4"/><circle cx="220" cy="85" r="3.4"/>
+ </g>
+ <g font-family="Georgia,serif" font-size="16" font-weight="bold" text-anchor="end">
+  <text x="110" y="26" fill="#0c7069">Even</text><text x="229" y="26" fill="#b24c26">Bunched</text>
+ </g>
+</svg>

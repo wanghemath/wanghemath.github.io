@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="114" viewBox="0 0 236 114" role="img" aria-labelledby="title desc">
+ <title id="title">Two networks with the same number of links</title>
+ <desc id="desc">Two networks with eight nodes and ten links each. Left, built from distance: nearby nodes are linked, and the links close four triangles, shaded gold. Right, built from coin flips: the links close no triangle.</desc>
+ <path d="M118 8V106" stroke="#d8e1df" stroke-width="1.4"/>
+ <g fill="#c68120" fill-opacity=".2"><path d="M17.3 101L40.7 87.3L12.1 78.7Z"/><path d="M60.8 69.3L40.7 87.3L67.3 98.6Z"/><path d="M60.8 69.3L40.7 87.3L37.3 58.4Z"/><path d="M40.7 87.3L12.1 78.7L37.3 58.4Z"/></g>
+ <path d="M92.8 37.8L106.5 63.2" stroke="#9aaeb0" stroke-width="1.5" stroke-linecap="round"/>
+ <path d="M17.3 101L40.7 87.3M17.3 101L12.1 78.7M60.8 69.3L40.7 87.3M60.8 69.3L67.3 98.6M60.8 69.3L37.3 58.4M40.7 87.3L67.3 98.6M40.7 87.3L12.1 78.7M40.7 87.3L37.3 58.4M12.1 78.7L37.3 58.4" stroke="#c68120" stroke-width="2" stroke-linecap="round"/>
+ <g fill="#0c7069" stroke="#fff" stroke-width="1.2"><circle cx="17.3" cy="101" r="3.6"/><circle cx="60.8" cy="69.3" r="3.6"/><circle cx="92.8" cy="37.8" r="3.6"/><circle cx="40.7" cy="87.3" r="3.6"/><circle cx="106.5" cy="63.2" r="3.6"/><circle cx="67.3" cy="98.6" r="3.6"/><circle cx="12.1" cy="78.7" r="3.6"/><circle cx="37.3" cy="58.4" r="3.6"/></g>
+ <path d="M199.4 103.2L133.9 99.3M165.5 89.7L155.5 40.6M165.5 89.7L133.9 99.3M138 69.4L133.9 99.3M133.9 99.3L189.1 64.9M193.4 43L155.5 40.6M207.9 78.4L189.1 64.9M199.4 103.2L155.5 40.6M193.4 43L138 69.4M207.9 78.4L199.4 103.2" stroke="#9aaeb0" stroke-width="1.5" stroke-linecap="round"/>
+ <g fill="#b24c26" stroke="#fff" stroke-width="1.2"><circle cx="207.9" cy="78.4" r="3.6"/><circle cx="165.5" cy="89.7" r="3.6"/><circle cx="193.4" cy="43" r="3.6"/><circle cx="199.4" cy="103.2" r="3.6"/><circle cx="155.5" cy="40.6" r="3.6"/><circle cx="138" cy="69.4" r="3.6"/><circle cx="133.9" cy="99.3" r="3.6"/><circle cx="189.1" cy="64.9" r="3.6"/></g>
+ <g font-family="Georgia,serif" font-size="16" font-weight="bold" text-anchor="end">
+  <text x="110" y="26" fill="#0c7069">Distance</text><text x="229" y="26" fill="#b24c26">Coin flips</text>
+ </g>
+</svg>

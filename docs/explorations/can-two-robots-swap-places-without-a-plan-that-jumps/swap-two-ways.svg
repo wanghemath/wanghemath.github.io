@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="114" viewBox="0 0 236 114" role="img" aria-labelledby="title desc">
+ <title id="title">One swap of two robots, turned counterclockwise and turned clockwise</title>
+ <desc id="desc">Robot A in teal starts on the left and robot B in rust on the right, and they swap places by turning half a turn about their midpoint, drawn as a dot. Left: they turn counterclockwise, so A passes below and B above. Right: they turn clockwise, so A passes above and B below. Both half-turns are equally short, so a planner that always takes the shorter turn has no reason to prefer either.</desc>
+ <path d="M118 8V106" stroke="#d8e1df" stroke-width="1.4"/>
+ <g transform="translate(8 0)">
+  <path d="M13.4 70.7A40 40 0 0 0 86.2 76.1" fill="none" stroke="#0c7069" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M88.8 70L89.5 79.6L81 75.6Z" fill="#0c7069"/>
+  <path d="M88.6 43.3A40 40 0 0 0 15.8 37.9" fill="none" stroke="#b24c26" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M13.2 44L12.5 34.4L21 38.4Z" fill="#b24c26"/>
+  <circle cx="51" cy="57" r="2" fill="#192e43"/>
+  <circle cx="11" cy="57" r="9.5" fill="#0c7069" stroke="#192e43" stroke-opacity=".55" stroke-width="1.2"/>
+  <circle cx="91" cy="57" r="9.5" fill="#b24c26" stroke="#192e43" stroke-opacity=".55" stroke-width="1.2"/>
+ </g>
+ <g transform="translate(126 0)">
+  <path d="M13.4 43.3A40 40 0 0 1 86.2 37.9" fill="none" stroke="#0c7069" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M88.8 44L81 38.4L89.5 34.4Z" fill="#0c7069"/>
+  <path d="M88.6 70.7A40 40 0 0 1 15.8 76.1" fill="none" stroke="#b24c26" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M13.2 70L21 75.6L12.5 79.6Z" fill="#b24c26"/>
+  <circle cx="51" cy="57" r="2" fill="#192e43"/>
+  <circle cx="11" cy="57" r="9.5" fill="#0c7069" stroke="#192e43" stroke-opacity=".55" stroke-width="1.2"/>
+  <circle cx="91" cy="57" r="9.5" fill="#b24c26" stroke="#192e43" stroke-opacity=".55" stroke-width="1.2"/>
+ </g>
+</svg>

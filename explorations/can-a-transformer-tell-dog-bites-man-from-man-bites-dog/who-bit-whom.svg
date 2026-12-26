@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="114" viewBox="0 0 236 114" role="img" aria-labelledby="title desc">
+ <title id="title">The same three words in two orders, with an arrow from the biter to the bitten</title>
+ <desc id="desc">Left, “dog bites man”: an arrow in the dog’s colour runs from dog, the first word, over bites to man, the third. Right, “man bites dog”: the same words with dog and man exchanged, so the arrow runs from man to dog. Only the positions, numbered 1 to 3 under the words, say who bit whom.</desc>
+ <path d="M118 8V106" stroke="#d8e1df" stroke-width="1.4"/>
+ <path d="M20 51C30 17 88 17 96.7 46.7" fill="none" stroke="#0c7069" stroke-width="2.4" stroke-linecap="round"/>
+ <path d="M98.7 53.4L91.8 46.1L100.6 43.5Z" fill="#0c7069"/>
+ <path d="M138 51C148 17 206 17 214.7 46.7" fill="none" stroke="#b24c26" stroke-width="2.4" stroke-linecap="round"/>
+ <path d="M216.7 53.4L209.8 46.1L218.6 43.5Z" fill="#b24c26"/>
+ <g font-family="Georgia,serif" font-style="italic" font-size="15" text-anchor="middle"><text x="20" y="69" fill="#0c7069">dog</text><text x="59" y="69" fill="#192e43">bites</text><text x="98" y="69" fill="#b24c26">man</text><text x="138" y="69" fill="#b24c26">man</text><text x="177" y="69" fill="#192e43">bites</text><text x="216" y="69" fill="#0c7069">dog</text></g>
+ <g font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#8a9ba6" text-anchor="middle"><text x="20" y="93">1</text><text x="59" y="93">2</text><text x="98" y="93">3</text><text x="138" y="93">1</text><text x="177" y="93">2</text><text x="216" y="93">3</text></g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="114" viewBox="0 0 236 114" role="img" aria-labelledby="title desc">
+ <title id="title">Eight points on a circle span a 3-sphere, and as the scale grows the Vietoris–Rips complex of the circle climbs through the odd spheres</title>
+ <desc id="desc">Left: eight evenly spaced points on a circle, in rust, joined by all 24 chords except the four diameters; the drawing is the shadow of the four-dimensional cross-polytope, whose boundary is a 3-sphere. Right: a staircase of teal steps against the scale from one quarter to one half, one step for each odd dimension from 1 to 13, each shorter than the last as the steps crowd toward one half. A rust dot on the step of dimension 3, above a dashed rust line, marks the scale 3/8 of the eight points.</desc>
+ <path d="M118 8V106" stroke="#d8e1df" stroke-width="1.4"/>
+ <g transform="translate(8 0)">
+  <circle cx="51" cy="57" r="40" fill="none" stroke="#d8e1df" stroke-width="1.2"/>
+  <path d="M66.31 20.04 87.96 41.69M66.31 20.04 87.96 72.31M66.31 20.04 66.31 93.96M66.31 20.04 14.04 72.31M66.31 20.04 14.04 41.69M66.31 20.04 35.69 20.04M87.96 41.69 87.96 72.31M87.96 41.69 66.31 93.96M87.96 41.69 35.69 93.96M87.96 41.69 14.04 41.69M87.96 41.69 35.69 20.04M87.96 72.31 66.31 93.96M87.96 72.31 35.69 93.96M87.96 72.31 14.04 72.31M87.96 72.31 35.69 20.04M66.31 93.96 35.69 93.96M66.31 93.96 14.04 72.31M66.31 93.96 14.04 41.69M35.69 93.96 14.04 72.31M35.69 93.96 14.04 41.69M35.69 93.96 35.69 20.04M14.04 72.31 14.04 41.69M14.04 72.31 35.69 20.04M14.04 41.69 35.69 20.04" fill="none" stroke="#0c7069" stroke-opacity=".72" stroke-width="1.1"/>
+  <circle cx="66.31" cy="20.04" r="3.4" fill="#b24c26" stroke="#fffefa" stroke-width="1.4"/>
+  <circle cx="87.96" cy="41.69" r="3.4" fill="#b24c26" stroke="#fffefa" stroke-width="1.4"/>
+  <circle cx="87.96" cy="72.31" r="3.4" fill="#b24c26" stroke="#fffefa" stroke-width="1.4"/>
+  <circle cx="66.31" cy="93.96" r="3.4" fill="#b24c26" stroke="#fffefa" stroke-width="1.4"/>
+  <circle cx="35.69" cy="93.96" r="3.4" fill="#b24c26" stroke="#fffefa" stroke-width="1.4"/>
+  <circle cx="14.04" cy="72.31" r="3.4" fill="#b24c26" stroke="#fffefa" stroke-width="1.4"/>
+  <circle cx="14.04" cy="41.69" r="3.4" fill="#b24c26" stroke="#fffefa" stroke-width="1.4"/>
+  <circle cx="35.69" cy="20.04" r="3.4" fill="#b24c26" stroke="#fffefa" stroke-width="1.4"/>
+ </g>
+ <g transform="translate(126 0)">
+  <path d="M6 102H96" stroke="#d8e1df" stroke-width="1.2"/>
+  <path d="M96 12V102" stroke="#d8e1df" stroke-width="1.1" stroke-dasharray="2 3"/>
+  <path d="M36 93.6 V80.8M60 80.8 V68M70.29 68 V55.2M76 55.2 V42.4M79.64 42.4 V29.6M82.15 29.6 V16.8" stroke="#b9c8c5" stroke-width="1"/>
+  <path d="M36 80.8 H60M60 68 H70.29M70.29 55.2 H76M76 42.4 H79.64M79.64 29.6 H82.15M82.15 16.8 H84" stroke="#0c7069" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M6 93.6 H34.3" stroke="#0c7069" stroke-width="3.4"/>
+  <circle cx="34.3" cy="93.6" r="1.7" fill="#0c7069"/>
+  <path d="M51 102V84.8" stroke="#b24c26" stroke-width="1.1" stroke-dasharray="2 2"/>
+  <circle cx="51" cy="80.8" r="3.4" fill="#b24c26" stroke="#fffefa" stroke-width="1.4"/>
+ </g>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="114" viewBox="0 0 236 114" role="img" aria-labelledby="title desc">
+ <title id="title">Two routes into one course, drawn from pairs and from plans</title>
+ <desc id="desc">Five courses drawn twice. In both drawings the two shaded wings are the two plans of three that contain Machine Learning, one for each of its routes. Left, built from the pairs that fit: every two of Machine Learning, Probability and Linear Algebra fit, so the triangle between the wings is filled in. Right, built from the plans: no plan holds all three, so the triangle stays empty, a loop around a hole.</desc>
+ <path d="M118 8V106" stroke="#d8e1df" stroke-width="1.4"/>
+ <g fill="#c68120" fill-opacity=".2"><path d="M28 44L11 86L59 100Z"/><path d="M90 44L107 86L59 100Z"/><path d="M146 44L129 86L177 100Z"/><path d="M208 44L225 86L177 100Z"/></g>
+ <path d="M28 44L90 44L59 100Z" fill="#0c7069" fill-opacity=".22"/>
+ <path d="M28 44L11 86L59 100M90 44L107 86L59 100M146 44L129 86L177 100M208 44L225 86L177 100" fill="none" stroke="#c68120" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M28 44L90 44L59 100Z" fill="none" stroke="#0c7069" stroke-width="2" stroke-linejoin="round"/>
+ <path d="M146 44L208 44L177 100Z" fill="none" stroke="#b24c26" stroke-width="2" stroke-dasharray="5 3.5" stroke-linejoin="round"/>
+ <g fill="#0c7069" stroke="#fff" stroke-width="1.2"><circle cx="28" cy="44" r="3.6"/><circle cx="90" cy="44" r="3.6"/><circle cx="59" cy="100" r="3.6"/><circle cx="11" cy="86" r="3.6"/><circle cx="107" cy="86" r="3.6"/></g>
+ <g fill="#b24c26" stroke="#fff" stroke-width="1.2"><circle cx="146" cy="44" r="3.6"/><circle cx="208" cy="44" r="3.6"/><circle cx="177" cy="100" r="3.6"/><circle cx="129" cy="86" r="3.6"/><circle cx="225" cy="86" r="3.6"/></g>
+ <g font-family="Georgia,serif" font-size="16" font-weight="bold" text-anchor="end">
+  <text x="110" y="26" fill="#0c7069">Pairs</text><text x="229" y="26" fill="#b24c26">Plans</text>
+ </g>
+</svg>

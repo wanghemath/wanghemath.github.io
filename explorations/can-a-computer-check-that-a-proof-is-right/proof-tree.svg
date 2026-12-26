@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="236" height="114" viewBox="0 0 236 114" role="img" aria-labelledby="title desc">
+ <title id="title">Where an identity holds, and a proof as a tree</title>
+ <desc id="desc">Left: a six-by-six grid of pairs (a, b), with a running across and b up. The cells on and below the dashed diagonal, where b is at most a, are filled teal: there (a − b) + b = a holds for natural numbers whose subtraction stops at zero. The cells above the diagonal are hatched, and one of them is outlined. Right: a proof tree with the conclusion at the bottom. An axiom S in rust and an axiom K in teal meet at a dark fork, a step of modus ponens; that fork and a second K meet at the root, and a teal tick beside the root marks the proof as checked.</desc>
+ <defs>
+  <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#eef2f1"/><path d="M0 0V4" stroke="#5f7f9c" stroke-opacity=".4" stroke-width="1.2"/></pattern>
+ </defs>
+ <path d="M118 8V106" stroke="#d8e1df" stroke-width="1.4"/>
+ <g transform="translate(8 0)">
+  <rect x="9.6" y="85.6" width="12.8" height="12.8" fill="#0c7069" fill-opacity=".5"/>
+  <rect x="9.6" y="71.6" width="12.8" height="12.8" fill="url(#hatch)"/>
+  <rect x="9.6" y="57.6" width="12.8" height="12.8" fill="url(#hatch)"/>
+  <rect x="9.6" y="43.6" width="12.8" height="12.8" fill="url(#hatch)"/>
+  <rect x="9.6" y="29.6" width="12.8" height="12.8" fill="url(#hatch)"/>
+  <rect x="9.6" y="15.6" width="12.8" height="12.8" fill="url(#hatch)"/>
+  <rect x="23.6" y="85.6" width="12.8" height="12.8" fill="#0c7069" fill-opacity=".5"/>
+  <rect x="23.6" y="71.6" width="12.8" height="12.8" fill="#0c7069" fill-opacity=".5"/>
+  <rect x="23.6" y="57.6" width="12.8" height="12.8" fill="url(#hatch)"/>
+  <rect x="23.6" y="43.6" width="12.8" height="12.8" fill="url(#hatch)"/>
+  <rect x="23.6" y="29.6" width="12.8" height="12.8" fill="url(#hatch)"/>
+  <rect x="23.6" y="15.6" width="12.8" height="12.8" fill="url(#hatch)"/>
+  <rect x="37.6" y="85.6" width="12.8" height="12.8" fill="#0c7069" fill-opacity=".5"/>
+  <rect x="37.6" y="71.6" width="12.8" height="12.8" fill="#0c7069" fill-opacity=".5"/>
+  <rect x="37.6" y="57.6" width="12.8" height="12.8" fill="#0c7069" fill-opacity=".5"/>
+  <rect x="37.6" y="43.6" width="12.8" height="12.8" fill="url(#hatch)"/>
+  <rect x="37.6" y="29.6" width="12.8" height="12.8" fill="url(#hatch)"/>
+  <rect x="37.6" y="15.6" width="12.8" height="12.8" fill="url(#hatch)"/>
+  <rect x="51.6" y="85.6" width="12.8" height="12.8" fill="#0c7069" fill-opacity=".5"/>
+  <rect x="51.6" y="71.6" width="12.8" height="12.8" fill="#0c7069" fill-opacity=".5"/>
+  <rect x="51.6" y="57.6" width="12.8" height="12.8" fill="#0c7069" fill-opacity=".5"/>
+  <rect x="51.6" y="43.6" width="12.8" height="12.8" fill="#0c7069" fill-opacity=".5"/>
+  <rect x="51.6" y="29.6" width="12.8" height="12.8" fill="url(#hatch)"/>
+  <rect x="51.6" y="15.6" width="12.8" height="12.8" fill="url(#hatch)"/>
+  <rect x="65.6" y="85.6" width="12.8" height="12.8" fill="#0c7069" fill-opacity=".5"/>
+  <rect x="65.6" y="71.6" width="12.8" height="12.8" fill="#0c7069" fill-opacity=".5"/>
+  <rect x="65.6" y="57.6" width="12.8" height="12.8" fill="#0c7069" fill-opacity=".5"/>
+  <rect x="65.6" y="43.6" width="12.8" height="12.8" fill="#0c7069" fill-opacity=".5"/>
+  <rect x="65.6" y="29.6" width="12.8" height="12.8" fill="#0c7069" fill-opacity=".5"/>
+  <rect x="65.6" y="15.6" width="12.8" height="12.8" fill="url(#hatch)"/>
+  <rect x="79.6" y="85.6" width="12.8" height="12.8" fill="#0c7069" fill-opacity=".5"/>
+  <rect x="79.6" y="71.6" width="12.8" height="12.8" fill="#0c7069" fill-opacity=".5"/>
+  <rect x="79.6" y="57.6" width="12.8" height="12.8" fill="#0c7069" fill-opacity=".5"/>
+  <rect x="79.6" y="43.6" width="12.8" height="12.8" fill="#0c7069" fill-opacity=".5"/>
+  <rect x="79.6" y="29.6" width="12.8" height="12.8" fill="#0c7069" fill-opacity=".5"/>
+  <rect x="79.6" y="15.6" width="12.8" height="12.8" fill="#0c7069" fill-opacity=".5"/>
+  <path d="M9 99L93 15" stroke="#192e43" stroke-width="1.3" stroke-dasharray="3 2.6"/>
+  <rect x="37" y="29" width="14" height="14" fill="none" stroke="#192e43" stroke-width="2.2"/>
+ </g>
+ <g transform="translate(126 0)" stroke-linecap="round">
+  <path d="M16 22L33 54L58 88M50 22L33 54M84 50L58 88" fill="none" stroke="#192e43" stroke-width="1.6"/>
+  <circle cx="16" cy="22" r="6.5" fill="#b24c26"/>
+  <circle cx="50" cy="22" r="6.5" fill="#0c7069"/>
+  <circle cx="84" cy="50" r="6.5" fill="#0c7069"/>
+  <circle cx="33" cy="54" r="3.6" fill="#192e43"/>
+  <circle cx="58" cy="88" r="4.4" fill="#192e43"/>
+  <path d="M70 87L75 92L86 79" fill="none" stroke="#0c7069" stroke-width="3" stroke-linejoin="round"/>
+ </g>
+</svg>
